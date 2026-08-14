@@ -1,0 +1,670 @@
+{
+  "departments": {
+    "2d9115a0-3a41-4cfb-a548-63b06d4dc668": {
+      "id": "2d9115a0-3a41-4cfb-a548-63b06d4dc668",
+      "name": "Artificial Intelligence and Data Science",
+      "code": "ARTI"
+    },
+    "525040dd-0e01-4cab-a28e-ba5a45599093": {
+      "id": "525040dd-0e01-4cab-a28e-ba5a45599093",
+      "name": "Artificial Intelligence and Data Science",
+      "code": "ARTI"
+    },
+    "c2dc2041-f8f9-44fc-9687-b727cc591b47": {
+      "id": "c2dc2041-f8f9-44fc-9687-b727cc591b47",
+      "name": "Artificial Intelligence and Data Science",
+      "code": "ARTI"
+    },
+    "94bd861a-321a-47c9-8773-3850aa7aa157": {
+      "id": "94bd861a-321a-47c9-8773-3850aa7aa157",
+      "name": "Artificial Intelligence and Data Science",
+      "code": "ARTI"
+    },
+    "fd125f42-3db4-4aba-914c-c5d84b67d4e2": {
+      "id": "fd125f42-3db4-4aba-914c-c5d84b67d4e2",
+      "name": "Artificial Intelligence and Data science",
+      "code": "ARTI"
+    },
+    "a2127c68-319f-4e14-b053-fe90dc2f3168": {
+      "id": "a2127c68-319f-4e14-b053-fe90dc2f3168",
+      "name": "Artificial Intelligence and Data science",
+      "code": "ARTI"
+    }
+  },
+  "courses": {
+    "346464f7-0283-418a-ad0c-5cb78c4dc480": {
+      "id": "346464f7-0283-418a-ad0c-5cb78c4dc480",
+      "department_name": "Artificial Intelligence and Data Science",
+      "course_code": "23ADR507",
+      "course_name": "Data Visualization"
+    },
+    "dee2b4d2-6437-43a9-9bb7-78d2b5feec4a": {
+      "id": "dee2b4d2-6437-43a9-9bb7-78d2b5feec4a",
+      "department_name": "Artificial Intelligence and Data Science",
+      "course_code": "23ADR507",
+      "course_name": "Data Visualization"
+    },
+    "aa67c953-f840-4310-83d0-702089b86e79": {
+      "id": "aa67c953-f840-4310-83d0-702089b86e79",
+      "department_id": "c2dc2041-f8f9-44fc-9687-b727cc591b47",
+      "course_code": "23ADR507",
+      "course_name": "Data Visualization",
+      "semester": 5
+    },
+    "cd0c566f-9ca1-4381-9402-586059c99b84": {
+      "id": "cd0c566f-9ca1-4381-9402-586059c99b84",
+      "department_id": "94bd861a-321a-47c9-8773-3850aa7aa157",
+      "course_code": "23ADR507",
+      "course_name": "Data Visualization",
+      "semester": 5
+    },
+    "572e0de7-c192-44bf-9bb7-767d39a84a9b": {
+      "id": "572e0de7-c192-44bf-9bb7-767d39a84a9b",
+      "department_id": "fd125f42-3db4-4aba-914c-c5d84b67d4e2",
+      "course_code": "23ADR507",
+      "course_name": "Data Visualization",
+      "semester": 5
+    },
+    "afad1e7c-4bf1-4eed-99cf-b730fef28e26": {
+      "id": "afad1e7c-4bf1-4eed-99cf-b730fef28e26",
+      "department_id": "a2127c68-319f-4e14-b053-fe90dc2f3168",
+      "course_code": "23ADR507",
+      "course_name": "Data Visualization",
+      "semester": 5
+    }
+  },
+  "units": {
+    "aa67c953-f840-4310-83d0-702089b86e79": [
+      {
+        "unit_number": 1,
+        "unit_title": "Definition and Methodology of Data Visualization",
+        "topics": [
+          "Context of data visualization",
+          "Visualization function and tone",
+          "Seven stages of data visualization"
+        ],
+        "hours": 9
+      },
+      {
+        "unit_number": 2,
+        "unit_title": "Visualization Techniques",
+        "topics": [
+          "Mapping - Time series - Connections and correlations - Indicator - Area chart - Pivot table - Scatter charts, Scatter maps - Tree maps, Space filling and non-space filling methods"
+        ],
+        "hours": 9
+      },
+      {
+        "unit_number": 3,
+        "unit_title": "Python Visualization",
+        "topics": [
+          "importing Matplotlib - Line plots - Scatter plots - visualizing errors - density and contour plots - Histograms - legends - colors - subplots - text and annotation - customization - three dimensional plotting"
+        ],
+        "hours": 9
+      },
+      {
+        "unit_number": 4,
+        "unit_title": "Handling Visualization",
+        "topics": [
+          "Drawing with data - Scales - Axes - Updates, Transition and Motion - Interactivity - Calculating fields Creating custom calculations and fields - Customizing Tooltips - Forecasting - Trend lines - Data Color Formatting"
+        ],
+        "hours": 9
+      },
+      {
+        "unit_number": 5,
+        "unit_title": "Inheritance, Abstraction and Exception Handling",
+        "topics": [
+          "Workbooks Formatting - Tableau Dashboard visualization - Tableau Storyboard visualization - BI visualization - Exporting Reports - Dashboard publishing"
+        ],
+        "hours": 9
+      }
+    ],
+    "cd0c566f-9ca1-4381-9402-586059c99b84": [
+      {
+        "unit_number": 1,
+        "unit_title": "Definition and Methodology of Data Visualization",
+        "topics": [
+          "Context of data visualization",
+          "Visualization function and tone",
+          "Visualization design options"
+        ],
+        "hours": 9
+      },
+      {
+        "unit_number": 2,
+        "unit_title": "Visualization Techniques",
+        "topics": [
+          "Mapping - Time series - Connections and correlations",
+          "Scatter maps - Tree maps - Space filling and non-space filling methods"
+        ],
+        "hours": 9
+      },
+      {
+        "unit_number": 3,
+        "unit_title": "Python Visualization",
+        "topics": [
+          "Importing Matplotlib - Line plots - Scatter plots - visualizing errors - density and contour plots"
+        ],
+        "hours": 9
+      },
+      {
+        "unit_number": 4,
+        "unit_title": "Handling Visualization",
+        "topics": [
+          "Drawing with data - Scales - Axes - Updates, Transition and Motion - Interactivity - Calculating fields"
+        ],
+        "hours": 9
+      },
+      {
+        "unit_number": 5,
+        "unit_title": "Inheritance, Abstraction and Exception Handling",
+        "topics": [
+          "Workbooks Formatting - Tableau Dashboard visualization - BI visualization - Exporting Reports"
+        ],
+        "hours": 9
+      }
+    ],
+    "572e0de7-c192-44bf-9bb7-767d39a84a9b": [
+      {
+        "unit_number": 1,
+        "unit_title": "Definition and Methodology of Data Visualization",
+        "topics": [
+          "Context of data visualization",
+          "Visualization function and tone"
+        ],
+        "hours": 9
+      },
+      {
+        "unit_number": 2,
+        "unit_title": "Visualization Techniques",
+        "topics": [
+          "Mapping - Time series - Connections and correlations",
+          "Scatter maps - Tree maps - Space filling and non-space filling methods"
+        ],
+        "hours": 9
+      },
+      {
+        "unit_number": 3,
+        "unit_title": "Python Visualization",
+        "topics": [
+          "Importing Matplotlib - Line plots - Scatter plots - visualizing errors"
+        ],
+        "hours": 9
+      },
+      {
+        "unit_number": 4,
+        "unit_title": "Handling Visualization",
+        "topics": [
+          "Drawing with data - Scales - Axes - Updates, Transition and Motion",
+          "Customizing calculations fields"
+        ],
+        "hours": 9
+      },
+      {
+        "unit_number": 5,
+        "unit_title": "Inheritance, Abstraction and Exception Handling",
+        "topics": [
+          "Workbooks Formatting - Tableau Dashboard visualization - BI visualization"
+        ],
+        "hours": 9
+      }
+    ],
+    "afad1e7c-4bf1-4eed-99cf-b730fef28e26": [
+      {
+        "unit_number": 1,
+        "unit_title": "Definition and Methodology of Data Visualization",
+        "topics": [
+          "Context of data visualization",
+          "Visualization function and tone",
+          "Seven stages of data visualization"
+        ],
+        "hours": 9
+      },
+      {
+        "unit_number": 2,
+        "unit_title": "Visualization Techniques",
+        "topics": [
+          "Mapping - Time series - Connections and correlations - Indicator - Area chart - Pivot table - Scatter charts, Scatter maps, Tree maps, Space filling and non-space filling methods"
+        ],
+        "hours": 9
+      },
+      {
+        "unit_number": 3,
+        "unit_title": "Python Visualization",
+        "topics": [
+          "Importing Matplotlib - Line plots - Scatter plots - visualizing errors - density and contour plots - Histograms - legends - colors - subplots - text and annotation - customization - three dimensional plotting"
+        ],
+        "hours": 9
+      },
+      {
+        "unit_number": 4,
+        "unit_title": "Handling Visualization",
+        "topics": [
+          "Drawing with data - Scales - Axes - Updates, Transition and Motion - Interactivity - Calculating fields Creating custom calculations and fields - Customizing Tooltips - Forecasting"
+        ],
+        "hours": 9
+      },
+      {
+        "unit_number": 5,
+        "unit_title": "Inheritance, Abstraction and Exception Handling",
+        "topics": [
+          "Workbooks Formatting - Tableau Dashboard visualization - Tableau Storyboard visualization - BI visualization - Exporting Reports - Dashboard publishing"
+        ],
+        "hours": 9
+      }
+    ]
+  },
+  "outcomes": {
+    "aa67c953-f840-4310-83d0-702089b86e79": [
+      {
+        "co_number": 1,
+        "max_k_level": 3,
+        "description": "outline about data visualization is and its importance in simplifying complex data"
+      },
+      {
+        "co_number": 2,
+        "max_k_level": 3,
+        "description": "develop skills to visualize geographical data and time series, understanding trends and patterns over time"
+      },
+      {
+        "co_number": 3,
+        "max_k_level": 3,
+        "description": "build the use of area charts to show quantities over a range"
+      },
+      {
+        "co_number": 4,
+        "max_k_level": 3,
+        "description": "make use customized calculations fields for tailor visualizations task"
+      },
+      {
+        "co_number": 5,
+        "max_k_level": 3,
+        "description": "inspect BI tools to create visualizations that support decision-making processes"
+      }
+    ],
+    "cd0c566f-9ca1-4381-9402-586059c99b84": [
+      {
+        "co_number": 1,
+        "max_k_level": 3,
+        "description": "Outline about data visualization and its importance in simplifying complex data"
+      },
+      {
+        "co_number": 2,
+        "max_k_level": 3,
+        "description": "Develop skills to visualize geographical data and time series, understanding trends and patterns over time"
+      },
+      {
+        "co_number": 3,
+        "max_k_level": 3,
+        "description": "Build the use of area charts to show quantities over a range"
+      },
+      {
+        "co_number": 4,
+        "max_k_level": 3,
+        "description": "Make use of customized calculations fields for tailor visualizations task"
+      },
+      {
+        "co_number": 5,
+        "max_k_level": 3,
+        "description": "Inspect BI tools to create visualizations that support decision-making processes"
+      }
+    ],
+    "572e0de7-c192-44bf-9bb7-767d39a84a9b": [
+      {
+        "co_number": 1,
+        "max_k_level": 3,
+        "description": "outline about data visualization is and its importance in simplifying complex data"
+      },
+      {
+        "co_number": 2,
+        "max_k_level": 3,
+        "description": "develop skills to visualize geographical data and time series, understanding trends and patterns over time"
+      },
+      {
+        "co_number": 3,
+        "max_k_level": 4,
+        "description": "build the use of area charts to show quantities over a range"
+      },
+      {
+        "co_number": 4,
+        "max_k_level": 5,
+        "description": "make use customized calculations fields for tailor visualizations task"
+      },
+      {
+        "co_number": 5,
+        "max_k_level": 6,
+        "description": "inspect BI tools to create visualizations that support decision-making processes"
+      }
+    ],
+    "afad1e7c-4bf1-4eed-99cf-b730fef28e26": [
+      {
+        "co_number": 1,
+        "max_k_level": 3,
+        "description": "outline about data visualization is and its importance in simplifying complex data"
+      },
+      {
+        "co_number": 2,
+        "max_k_level": 3,
+        "description": "develop skills to visualize geographical data and time series, understanding trends and patterns over time"
+      },
+      {
+        "co_number": 3,
+        "max_k_level": 3,
+        "description": "build the use of area charts to show quantities over a range"
+      },
+      {
+        "co_number": 4,
+        "max_k_level": 3,
+        "description": "make use of customized calculations fields for tailor visualizations task"
+      },
+      {
+        "co_number": 5,
+        "max_k_level": 3,
+        "description": "inspect BI tools to create visualizations that support decision-making processes"
+      }
+    ]
+  },
+  "uploads": {
+    "9de22d72-693e-4fd3-95e4-1e391bca7557": {
+      "id": "9de22d72-693e-4fd3-95e4-1e391bca7557",
+      "course_id": "aa67c953-f840-4310-83d0-702089b86e79",
+      "status": "confirmed"
+    },
+    "eda1389a-eb21-4d20-ab70-8df0b75bf3e3": {
+      "id": "eda1389a-eb21-4d20-ab70-8df0b75bf3e3",
+      "course_id": "cd0c566f-9ca1-4381-9402-586059c99b84",
+      "status": "confirmed"
+    },
+    "706f36ad-ac2d-4759-9440-49f24236efda": {
+      "id": "706f36ad-ac2d-4759-9440-49f24236efda",
+      "course_id": "572e0de7-c192-44bf-9bb7-767d39a84a9b",
+      "status": "confirmed"
+    },
+    "3b8cb532-0c10-4c75-869f-54c5badd760a": {
+      "id": "3b8cb532-0c10-4c75-869f-54c5badd760a",
+      "course_id": "afad1e7c-4bf1-4eed-99cf-b730fef28e26",
+      "status": "confirmed"
+    }
+  },
+  "chat_sessions": {
+    "6715ea90-c675-4595-baba-ffac86854e1d": {
+      "id": "6715ea90-c675-4595-baba-ffac86854e1d",
+      "title": "23ADR507 Data Visualization",
+      "category": "syllabus",
+      "messages": [
+        {
+          "sender": "bot",
+          "text": "Which department is this for?"
+        },
+        {
+          "sender": "user",
+          "text": "Artificial Intelligence and Data Science"
+        },
+        {
+          "sender": "bot",
+          "text": "Got it \u2014 <strong>Artificial Intelligence and Data Science</strong>. Now enter the course code (e.g. 23ADR507):"
+        },
+        {
+          "sender": "user",
+          "text": "23ADR507"
+        },
+        {
+          "sender": "bot",
+          "text": "Checking that course code..."
+        },
+        {
+          "sender": "bot",
+          "text": "Found <strong>Data Visualization</strong>, but no syllabus is uploaded yet. Please upload the syllabus PDF:"
+        },
+        {
+          "sender": "bot",
+          "text": "Parsing <strong>Syllabus.pdf</strong> with Ollama local model... this will take ~30 seconds \u23f3"
+        },
+        {
+          "sender": "bot",
+          "text": "Parsed syllabus for <strong>23ADR507 Data Visualization</strong>!\n\nUnits extracted:\n\u2022 Unit 1: Definition and Methodology of Data Visualization\n\u2022 Unit 2: Visualization Techniques\n\u2022 Unit 3: Python Visualization\n\u2022 Unit 4: Handling Visualization\n\u2022 Unit 5: Inheritance, Abstraction and Exception Handling\n\nProceed to paper generation?"
+        },
+        {
+          "sender": "bot",
+          "text": "Syllabus confirmed! Which exam paper would you like to generate?"
+        },
+        {
+          "sender": "bot",
+          "text": "Fetching Unit 3 topics..."
+        },
+        {
+          "sender": "bot",
+          "text": "Generating paper for CIA 1..."
+        },
+        {
+          "sender": "bot",
+          "text": "Generating full <strong>CIA2</strong> question paper with local Ollama... this will take ~3 seconds \u23f3"
+        },
+        {
+          "sender": "bot",
+          "text": "\u2705 <strong>CIA2</strong> Paper generated! Scroll down to preview and edit questions."
+        }
+      ],
+      "updated_at": "2026-08-14T04:07:22.362017+00:00"
+    },
+    "6ad95c40-4079-4f22-bec4-ebb54caae539": {
+      "id": "6ad95c40-4079-4f22-bec4-ebb54caae539",
+      "title": "23ADR507 Data Visualization",
+      "category": "syllabus",
+      "messages": [
+        {
+          "sender": "bot",
+          "text": "Which department is this for?"
+        },
+        {
+          "sender": "user",
+          "text": "Artificial Intelligence and Data Science"
+        },
+        {
+          "sender": "bot",
+          "text": "Got it \u2014 <strong>Artificial Intelligence and Data Science</strong>. Now enter the course code (e.g. 23ADR507):"
+        },
+        {
+          "sender": "user",
+          "text": "23ADR507"
+        },
+        {
+          "sender": "bot",
+          "text": "Checking that course code..."
+        },
+        {
+          "sender": "bot",
+          "text": "Found <strong>Data Visualization</strong>, but no syllabus is uploaded yet. Please upload the syllabus PDF:"
+        },
+        {
+          "sender": "bot",
+          "text": "Parsing <strong>Syllabus.pdf</strong> with Ollama local model... this will take ~30 seconds \u23f3"
+        },
+        {
+          "sender": "bot",
+          "text": "Parsed syllabus for <strong>23ADR507 Data Visualization</strong>!\n\nUnits extracted:\n\u2022 Unit 1: Definition and Methodology of Data Visualization\n\u2022 Unit 2: Visualization Techniques\n\u2022 Unit 3: Python Visualization\n\u2022 Unit 4: Handling Visualization\n\u2022 Unit 5: Inheritance, Abstraction and Exception Handling\n\nProceed to paper generation?"
+        },
+        {
+          "sender": "bot",
+          "text": "Syllabus confirmed! Which exam paper would you like to generate?"
+        },
+        {
+          "sender": "bot",
+          "text": "Fetching Unit 3 topics..."
+        },
+        {
+          "sender": "bot",
+          "text": "<strong>Unit 3 Topics:</strong> Select the FIRST topic to start from in CIA 2 (where to begin):"
+        },
+        {
+          "sender": "bot",
+          "text": "Generating full <strong>CIA2</strong> question paper with local Ollama... this will take ~3 seconds \u23f3"
+        },
+        {
+          "sender": "bot",
+          "text": "\u2705 <strong>CIA2</strong> Paper generated! Scroll down to preview and edit questions."
+        }
+      ],
+      "updated_at": "2026-08-14T04:18:26.180764+00:00"
+    },
+    "8e8f1d60-9dae-4407-9865-4d11525f0634": {
+      "id": "8e8f1d60-9dae-4407-9865-4d11525f0634",
+      "title": "23ADR507 Data Visualization",
+      "category": "syllabus",
+      "messages": [
+        {
+          "sender": "bot",
+          "text": "Which department is this for?"
+        },
+        {
+          "sender": "user",
+          "text": "Artificial Intelligence and Data science"
+        },
+        {
+          "sender": "bot",
+          "text": "Got it \u2014 <strong>Artificial Intelligence and Data science</strong>. Now enter the course code (e.g. 23ADR507):"
+        },
+        {
+          "sender": "user",
+          "text": "23ADR507"
+        },
+        {
+          "sender": "bot",
+          "text": "Checking that course code..."
+        },
+        {
+          "sender": "bot",
+          "text": "Found <strong>Data Visualization</strong>, but no syllabus is uploaded yet. Please upload the syllabus PDF:"
+        },
+        {
+          "sender": "bot",
+          "text": "Parsing <strong>Syllabus.pdf</strong> with Ollama local model... this will take ~30 seconds \u23f3"
+        },
+        {
+          "sender": "bot",
+          "text": "Parsed syllabus for <strong>23ADR507 Data Visualization</strong>!\n\nUnits extracted:\n\u2022 Unit 1: Definition and Methodology of Data Visualization\n\u2022 Unit 2: Visualization Techniques\n\u2022 Unit 3: Python Visualization\n\u2022 Unit 4: Handling Visualization\n\u2022 Unit 5: Inheritance, Abstraction and Exception Handling\n\nProceed to paper generation?"
+        },
+        {
+          "sender": "bot",
+          "text": "Syllabus confirmed! Which exam paper would you like to generate?"
+        },
+        {
+          "sender": "bot",
+          "text": "Fetching Unit 3 topics..."
+        },
+        {
+          "sender": "bot",
+          "text": "<strong>Unit 3 Topics:</strong> Select the LAST topic to include in CIA 1 (where to stop):"
+        },
+        {
+          "sender": "bot",
+          "text": "Generating full <strong>CIA1</strong> question paper with local Ollama... this will take ~3 seconds \u23f3"
+        },
+        {
+          "sender": "bot",
+          "text": "\u2705 <strong>CIA1</strong> Paper generated! Scroll down to preview and edit questions."
+        }
+      ],
+      "updated_at": "2026-08-14T04:29:22.244823+00:00"
+    },
+    "17ba9ae5-32bb-4abf-8cc0-7be566a285b6": {
+      "id": "17ba9ae5-32bb-4abf-8cc0-7be566a285b6",
+      "title": "1 hard array coding question from microsoft",
+      "category": "test_gen",
+      "messages": [
+        {
+          "sender": "bot",
+          "text": "Sure! What kind of test do you want? (e.g. '5 coding questions for Amazon on arrays')"
+        },
+        {
+          "sender": "user",
+          "text": "1 hard array coding question from microsoft"
+        },
+        {
+          "sender": "bot",
+          "text": "Generating your test... this can take a moment \u23f3"
+        },
+        {
+          "sender": "bot",
+          "text": "\u2705 Test created!\nShare this link:\n<span class=\"link-text\">http://localhost:8000/test/74bb09f1-0e45-4ac9-96de-58855c456749</span>"
+        }
+      ],
+      "updated_at": "2026-08-14T04:30:58.945025+00:00"
+    },
+    "f499f3f8-c6e5-448e-acae-3710a6be7bcf": {
+      "id": "f499f3f8-c6e5-448e-acae-3710a6be7bcf",
+      "title": "1 hard string coding question from microsoft",
+      "category": "test_gen",
+      "messages": [
+        {
+          "sender": "bot",
+          "text": "Sure! What kind of test do you want? (e.g. '5 coding questions for Amazon on arrays')"
+        },
+        {
+          "sender": "user",
+          "text": "1 hard string coding question from microsoft"
+        },
+        {
+          "sender": "bot",
+          "text": "Generating your test... this can take a moment \u23f3"
+        },
+        {
+          "sender": "bot",
+          "text": "\u2705 Test created!\nShare this link:\n<span class=\"link-text\">http://localhost:8000/test/efb91810-7c6b-4ac7-84e4-74160f91ba28</span>"
+        }
+      ],
+      "updated_at": "2026-08-14T04:59:05.644262+00:00"
+    },
+    "80ad94b9-e160-40a0-8476-0c65ef016937": {
+      "id": "80ad94b9-e160-40a0-8476-0c65ef016937",
+      "title": "23ADR507 Data Visualization",
+      "category": "syllabus",
+      "messages": [
+        {
+          "sender": "bot",
+          "text": "Which department is this for?"
+        },
+        {
+          "sender": "user",
+          "text": "Artificial Intelligence and Data science"
+        },
+        {
+          "sender": "bot",
+          "text": "Got it \u2014 <strong>Artificial Intelligence and Data science</strong>. Now enter the course code (e.g. 23ADR507):"
+        },
+        {
+          "sender": "user",
+          "text": "23ADR507"
+        },
+        {
+          "sender": "bot",
+          "text": "Checking that course code..."
+        },
+        {
+          "sender": "bot",
+          "text": "Found <strong>Data Visualization</strong>, but no syllabus is uploaded yet. Please upload the syllabus PDF:"
+        },
+        {
+          "sender": "bot",
+          "text": "Parsing <strong>Syllabus.pdf</strong> with Ollama local model... this will take ~30 seconds \u23f3"
+        },
+        {
+          "sender": "bot",
+          "text": "Parsed syllabus for <strong>23ADR507 Data Visualization</strong>!\n\nUnits extracted:\n\u2022 Unit 1: Definition and Methodology of Data Visualization\n\u2022 Unit 2: Visualization Techniques\n\u2022 Unit 3: Python Visualization\n\u2022 Unit 4: Handling Visualization\n\u2022 Unit 5: Inheritance, Abstraction and Exception Handling\n\nProceed to paper generation?"
+        },
+        {
+          "sender": "bot",
+          "text": "Syllabus confirmed! Which exam paper would you like to generate?"
+        },
+        {
+          "sender": "bot",
+          "text": "Generating full <strong>SEM</strong> question paper with local Ollama... this will take ~3 seconds \u23f3"
+        },
+        {
+          "sender": "bot",
+          "text": "\u2705 <strong>SEM</strong> Paper generated! Scroll down to preview and edit questions."
+        }
+      ],
+      "updated_at": "2026-08-14T05:02:31.411448+00:00"
+    }
+  }
+}

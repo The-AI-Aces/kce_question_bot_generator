@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>Your Score</title></head>
+<body style="font-family: Arial, sans-serif; max-width: 600px; margin: 60px auto; text-align: center;">
+    {% if violation_reason %}
+    <div style="background:#fef2f2; border:1px solid #fecaca; color:#991b1b; padding:12px 16px; border-radius:6px; margin-bottom:20px; text-align:left;">
+        ⚠️ This test was auto-submitted early. Reason: <strong>{{ violation_reason }}</strong>
+    </div>
+    {% endif %}
+
+    <h2>Test Submitted! ✅</h2>
+    <p style="font-size: 20px;">{{ respondent_name }}, you scored:</p>
+    <p style="font-size: 40px; font-weight: bold;">{{ score }} / {{ total }}</p>
+    {% if pending_manual_review %}
+    <p style="color: #b45309;">Note: some answers were submitted in C, which we don't auto-grade yet — those aren't counted above.</p>
+    {% endif %}
+    <p>Your response has been recorded.</p>
+</body>
+</html>

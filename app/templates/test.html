@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>KCE Online Proctored Assessment</title>
+    <style>
+        :root {
+            --primary: #C1652E;          /* Terracotta Orange */
+            --primary-hover: #a85422;
+            --secondary: #1B3B4B;        /* Deep Teal Navy */
+            --bg-section: #EFEDE5;       /* Warm Off-White */
+            --bg-nav: #F1F1F1;           /* Light Gray */
+            --bg-page: #FFFFFF;          /* White */
+            --ink: #2B2B2B;              /* Charcoal */
+            --ink-muted: #555555;
+            --top-accent: #D9732E;       /* Bright Orange */
+            --line: #dcd9ce;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --ok: #166534;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            background: var(--bg-page);
+            color: var(--ink);
+            border-top: 4px solid var(--top-accent);
+            -webkit-user-select: none; -moz-user-select: none; user-select: none;
+        }
+        textarea, input[type=text], .editor-container, .monaco-editor, .monaco-editor textarea {
+            -webkit-user-select: text; -moz-user-select: text; user-select: text;
+        }
+
+        /* ---------------- MASTHEAD ---------------- */
+        #masthead {
+            background: #ffffff;
+            color: var(--secondary);
+            padding: 16px 24px 14px;
+            text-align: center;
+            border-bottom: 1px solid var(--line);
+        }
+        .logo-img {
+            height: 58px;
+            width: auto;
+            display: block;
+            margin: 0 auto 6px;
+        }
+        #masthead .sub {
+            font-size: 12.5px;
+            color: var(--primary);
+            font-weight: 700;
+            margin: 2px 0;
+        }
+        #masthead .portal-tag {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: var(--primary);
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-weight: 800;
+        }
+
+        /* ---------------- PAGE SHELL ---------------- */
+        #page {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 24px 20px 60px;
+        }
+        .assessment-title { text-align: center; margin-bottom: 18px; }
+        .assessment-title h2 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 20px;
+            color: var(--navy);
+            margin: 0 0 4px;
+        }
+        .assessment-title p {
+            font-size: 13px;
+            color: var(--ink-muted);
+            margin: 0;
+        }
+
+        #proctor-banner {
+            display: none;
+            background: var(--danger-bg); border: 1px solid #f3c6c2; color: var(--danger);
+            padding: 12px 16px; border-radius: 8px; margin-bottom: 18px; font-size: 13.5px;
+            line-height: 1.5;
+        }
+
+        /* ---------------- NAME SCREEN ---------------- */
+        #name-screen {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 40px 30px;
+            text-align: center;
+            max-width: 440px;
+            margin: 30px auto 0;
+        }
+        #name-screen label { font-size: 13px; color: var(--ink-muted); font-weight: 600; letter-spacing: 0.3px; }
+        #name-screen input[type=text] {
+            padding: 10px 14px; width: 100%; margin: 10px 0 18px; box-sizing: border-box;
+            border: 1px solid #ccd3db; border-radius: 8px; font-size: 14px;
+        }
+        #name-screen input[type=text]:focus { outline: none; border-color: var(--navy); }
+        #name-screen button {
+            padding: 12px 22px; font-size: 14.5px; cursor: pointer;
+            background: var(--navy); color: #fff; border: none; border-radius: 8px; font-weight: 600;
+        }
+        #name-screen button:hover { background: var(--navy-soft); }
+        #camera-gate { font-size: 12.5px; color: var(--gold); margin-top: 12px; min-height: 18px; }
+
+        /* ---------------- QUESTION CARD ---------------- */
+        #test-form { display: none; }
+        .progress-wrap { margin-bottom: 16px; }
+        .progress { font-size: 12.5px; font-weight: 600; color: var(--navy); letter-spacing: 0.3px; margin-bottom: 6px; }
+        .progress-bar { height: 5px; background: var(--line); border-radius: 4px; overflow: hidden; }
+        .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--navy), var(--gold)); transition: width .2s ease; }
+
+        .question {
+            display: none;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 22px 24px;
+        }
+        .question.active { display: block; }
+        .q-label { font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
+        pre.problem-text {
+            white-space: pre-wrap; font-family: 'Segoe UI', Arial, sans-serif; font-size: 14.5px;
+            line-height: 1.55; margin: 0 0 16px; color: var(--ink);
+        }
+
+        .options label {
+            display: block; margin: 8px 0; cursor: pointer;
+            padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px;
+        }
+        .options label:hover { border-color: var(--navy); background: #f7f9fb; }
+        .options input[type=radio] { margin-right: 8px; }
+
+        textarea.answer-box {
+            width: 100%; min-height: 100px; padding: 12px; border: 1px solid #ccd3db; border-radius: 8px;
+            font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; resize: vertical;
+        }
+        textarea.answer-box:focus { outline: none; border-color: var(--navy); }
+
+        select.lang-select {
+            padding: 7px 10px; border-radius: 6px; border: 1px solid var(--line); font-size: 13px; font-weight: 600;
+        }
+        .run-code-btn {
+            background: var(--orange); color: white; border: none; padding: 7px 16px;
+            border-radius: 6px; font-weight: 700; font-size: 13px; cursor: pointer;
+            box-shadow: 0 2px 6px rgba(249,115,22,0.2); transition: background .15s ease;
+        }
+        .run-code-btn:hover { background: var(--orange-dark); }
+        .editor-container { height: 300px; border: 1px solid var(--line); border-radius: 8px; margin-top: 10px; overflow: hidden; }
+
+        .nav-buttons { margin-top: 20px; display: flex; justify-content: space-between; gap: 10px; }
+        .nav-buttons button {
+            padding: 11px 20px; font-size: 14px; cursor: pointer; border-radius: 8px; border: none; font-weight: 600;
+        }
+        #prev-btn { background: var(--panel); border: 1px solid var(--line) !important; color: var(--ink); }
+        #prev-btn:hover { background: #f2f5f9; }
+        #next-btn { background: var(--navy); color: #fff; margin-left: auto; }
+        #next-btn:hover { background: var(--navy-soft); }
+        #submit-btn { background: var(--ok); color: #fff; margin-left: auto; }
+        #submit-btn:hover { background: #166534; }
+
+        /* ---------------- PROCTORING WIDGETS ---------------- */
+        #proctor-video {
+            position: fixed; bottom: 16px; right: 16px; width: 160px; height: 120px;
+            object-fit: cover; border-radius: 8px; border: 2px solid var(--navy);
+            background: #000; z-index: 999; box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+        }
+        #proctor-status {
+            position: fixed; bottom: 142px; right: 16px; width: 160px; text-align: center;
+            font-size: 11px; padding: 4px 6px; border-radius: 4px; z-index: 999;
+            background: var(--ok); color: white; font-weight: 600;
+        }
+        #proctor-status.warn { background: var(--danger); }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface@0.1.0/dist/blazeface.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+</head>
+<body>
+
+    <div id="masthead">
+        <div style="background:#ffffff; padding:6px 14px; border-radius:10px; display:inline-flex; align-items:center; box-shadow:0 3px 10px rgba(0,0,0,0.12); margin-bottom:8px;">
+            <img src="/static/images/kce_logo.png" alt="Karpagam College of Engineering Logo" style="height:50px; width:auto; display:block;">
+        </div>
+        <p class="sub">(Autonomous) &nbsp;•&nbsp; Coimbatore – 32</p>
+        <span class="portal-tag">Strict Proctored Assessment</span>
+    </div>
+
+    <div id="page">
+
+        <div class="assessment-title">
+            <h2>Candidate Assessment</h2>
+            <p>{{ questions|length }} question{{ 's' if questions|length != 1 else '' }} • answer each one, then submit</p>
+        </div>
+
+        <div id="proctor-banner">
+            🔒 <strong>Strict AI Proctoring Enabled:</strong><br>
+            • Full-screen mode is mandatory.<br>
+            • <strong>Automatic test cancellation &amp; submission</strong> if: multiple persons appear on camera, a mobile phone/device is detected, screenshots are taken, or tab/window focus is lost.
+        </div>
+
+        <div id="name-screen">
+            <label>Enter Candidate Full Name</label><br>
+            <input type="text" id="respondent_name_input" placeholder="e.g. John Doe" required>
+            <br>
+            <button type="button" onclick="startTest()">📷 Enable Camera &amp; Enter Proctored Mode</button>
+            <div id="camera-gate"></div>
+        </div>
+
+        <video id="proctor-video" autoplay playsinline muted style="display:none;"></video>
+        <div id="proctor-status" style="display:none;">● AI Proctoring Active</div>
+
+        <form id="test-form" action="/test/{{ test.id }}/submit" method="post">
+            <input type="hidden" name="respondent_name" id="respondent_name_hidden">
+            <input type="hidden" name="violation_reason" id="violation_reason" value="">
+
+            <div class="progress-wrap">
+                <div class="progress" id="progress-label"></div>
+                <div class="progress-bar"><div class="progress-bar-fill" id="progress-bar-fill"></div></div>
+            </div>
+
+            {% for q in questions %}
+            <div class="question" data-index="{{ loop.index0 }}">
+                <div class="q-label">Question {{ loop.index }} of {{ questions|length }}</div>
+                <pre class="problem-text">{{ q.question }}</pre>
+
+                {% if q.starter_code %}
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; gap:10px; flex-wrap:wrap;">
+                        <select class="lang-select" id="lang-select-{{ loop.index0 }}" onchange="switchLanguage({{ loop.index0 }})">
+                            {% for lang in ['python', 'javascript', 'java', 'cpp', 'c'] %}
+                                <option value="{{ lang }}">{{ lang }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="button" class="run-code-btn" onclick="runSampleTestCases({{ loop.index0 }})">▶ Run Code (Sample Test Cases)</button>
+                    </div>
+                    <div class="editor-container" id="editor-{{ loop.index0 }}"></div>
+                    <input type="hidden" name="language_{{ loop.index0 }}" id="language_{{ loop.index0 }}" value="python">
+                    <textarea name="code_{{ loop.index0 }}" id="code_{{ loop.index0 }}" style="display:none;"></textarea>
+
+                    <!-- SAMPLE & HIDDEN TEST CASES DISPLAY PANEL -->
+                    <div class="testcases-container" style="margin-top:14px; background:#fffaf5; border:1px solid #fed7aa; border-radius:10px; padding:14px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #fed7aa; padding-bottom:8px; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+                            <strong style="color:#c2410c; font-size:13.5px;">🧪 Sample Test Cases</strong>
+                            <span class="hidden-tc-badge" style="background:#fff3ed; border:1px solid #ffedd5; color:#9a3412; padding:3px 10px; border-radius:12px; font-size:11.5px; font-weight:700;">
+                                🔒 {{ (q.hidden_test_cases or q.test_cases[2:])|length if q.test_cases else 3 }} Hidden Test Cases (Evaluated on Submit)
+                            </span>
+                        </div>
+
+                        <div id="test-results-{{ loop.index0 }}">
+                            {% set sample_tcs = q.sample_test_cases or (q.test_cases[:2] if q.test_cases else []) %}
+                            {% for tc in sample_tcs %}
+                            <div class="tc-item" style="background:#ffffff; border:1px solid #fed7aa; border-radius:8px; padding:10px; margin-bottom:8px; font-family:monospace; font-size:12.5px;">
+                                <div><strong>Sample Case {{ loop.index }}:</strong></div>
+                                <div><strong>Input:</strong> {{ tc.input | tojson }}</div>
+                                <div><strong>Expected Output:</strong> {{ tc.expected_output | tojson }}</div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <script>
+                        window.starterCode = window.starterCode || {};
+                        window.starterCode[{{ loop.index0 }}] = {{ q.starter_code | tojson }};
+                        window.sampleTestCases = window.sampleTestCases || {};
+                        window.sampleTestCases[{{ loop.index0 }}] = {{ (q.sample_test_cases or (q.test_cases[:2] if q.test_cases else [])) | tojson }};
+                        window.functionNames = window.functionNames || {};
+                        window.functionNames[{{ loop.index0 }}] = {{ (q.function_name or '') | tojson }};
+                    </script>
+
+                {% elif q.options %}
+                    <div class="options">
+                    {% for opt in q.options %}
+                        <label>
+                            <input type="radio" name="answer_{{ loop.index0 }}" value="{{ opt[0] }}">
+                            {{ opt }}
+                        </label>
+                    {% endfor %}
+                    </div>
+                {% else %}
+                    <textarea class="answer-box" name="answer_{{ loop.index0 }}" placeholder="Type your answer here..."></textarea>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <div class="nav-buttons">
+                <button type="button" id="prev-btn" onclick="changeQuestion(-1)">← Previous</button>
+                <button type="button" id="next-btn" onclick="changeQuestion(1)">Next →</button>
+                <button type="submit" id="submit-btn" style="display:none;">Submit Test</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        var editors = {};
+        var currentIndex = 0;
+        const totalQuestions = {{ questions|length }};
+
+        // ============================================================
+        // Proctoring state & AI Detection Models
+        // ============================================================
+        let proctorStream = null;
+        let faceModel = null;
+        let objectModel = null;
+        let proctorInterval = null;
+        let violationSubmitted = false;
+        let noFaceCount = 0;
+
+        document.getElementById('proctor-banner').style.display = 'block';
+
+        async function startTest() {
+            const name = document.getElementById('respondent_name_input').value.trim();
+            if (!name) { alert('Please enter your name'); return; }
+
+            const gate = document.getElementById('camera-gate');
+            gate.textContent = 'Requesting webcam access…';
+
+            const camOk = await setupCamera();
+            if (!camOk) {
+                gate.textContent = 'Camera access is required for AI proctoring. Please grant permission.';
+                return;
+            }
+
+            // Lock Fullscreen
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().catch(e => console.warn(e));
+            }
+
+            gate.textContent = 'Loading AI Face & Object Detection models…';
+            await loadModels();
+
+            document.getElementById('respondent_name_hidden').value = name;
+            document.getElementById('name-screen').style.display = 'none';
+            document.getElementById('test-form').style.display = 'block';
+            document.getElementById('proctor-video').style.display = 'block';
+            document.getElementById('proctor-status').style.display = 'block';
+
+            attachProctoringListeners();
+            startAIProctoring();
+
+            showQuestion(0);
+        }
+
+        async function setupCamera() {
+            try {
+                proctorStream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240 } });
+                const video = document.getElementById('proctor-video');
+                video.srcObject = proctorStream;
+                await video.play();
+                return true;
+            } catch (e) {
+                console.error('Camera error:', e);
+                return false;
+            }
+        }
+
+        async function loadModels() {
+            try {
+                if (window.blazeface) faceModel = await blazeface.load();
+            } catch (e) { console.warn('Face model error:', e); }
+
+            try {
+                if (window.cocoSsd) objectModel = await cocoSsd.load();
+            } catch (e) { console.warn('Object model error:', e); }
+        }
+
+        function startAIProctoring() {
+            const video = document.getElementById('proctor-video');
+            proctorInterval = setInterval(async () => {
+                if (violationSubmitted) return;
+
+                const status = document.getElementById('proctor-status');
+
+                // 1. Face Monitoring (multiple persons / no person)
+                if (faceModel) {
+                    try {
+                        const faces = await faceModel.estimateFaces(video, false);
+                        if (faces.length > 1) {
+                            status.textContent = '⚠ Multiple Persons Detected';
+                            status.classList.add('warn');
+                            triggerViolationSubmit('multiple_persons_detected');
+                            return;
+                        } else if (faces.length === 0) {
+                            noFaceCount++;
+                            if (noFaceCount >= 3) {
+                                status.textContent = '⚠ Candidate Not Visible';
+                                status.classList.add('warn');
+                                triggerViolationSubmit('candidate_not_visible');
+                                return;
+                            }
+                        } else {
+                            noFaceCount = 0;
+                        }
+                    } catch (e) {}
+                }
+
+                // 2. Object & Mobile Phone Monitoring
+                if (objectModel) {
+                    try {
+                        const objects = await objectModel.detect(video);
+                        for (let obj of objects) {
+                            const label = (obj.class || '').toLowerCase();
+                            if (label.includes('cell phone') || label.includes('phone') || label.includes('mobile') || label.includes('remote') || label.includes('laptop')) {
+                                status.textContent = `⚠ ${obj.class} Detected`;
+                                status.classList.add('warn');
+                                triggerViolationSubmit(`device_detected_${label.replace(/\s+/g, '_')}`);
+                                return;
+                            }
+                        }
+                    } catch (e) {}
+                }
+
+                status.textContent = '● AI Proctoring Active';
+                status.classList.remove('warn');
+            }, 1800);
+        }
+
+        // ============================================================
+        // Event Listeners: Screenshots, Alt+Tab, Copy/Paste, Fullscreen
+        // ============================================================
+        function attachProctoringListeners() {
+            document.addEventListener('visibilitychange', onVisibilityChange);
+            window.addEventListener('blur', onWindowBlur);
+            document.addEventListener('fullscreenchange', onFullscreenChange);
+
+            document.addEventListener('copy', blockEvent);
+            document.addEventListener('cut', blockEvent);
+            document.addEventListener('paste', blockEvent);
+            document.addEventListener('contextmenu', blockEvent);
+            document.addEventListener('keydown', blockShortcuts, true);
+            document.addEventListener('keyup', detectScreenshotKey, true);
+        }
+
+        function blockEvent(e) {
+            e.preventDefault();
+            return false;
+        }
+
+        function blockShortcuts(e) {
+            const key = (e.key || '').toLowerCase();
+            const isCtrlOrCmd = e.ctrlKey || e.metaKey;
+
+            // Screenshot detection via key combo (PrtScn, Win+Shift+S, Cmd+Shift+3/4/5)
+            if (key === 'printscreen' || key === 'prtsc' || (isCtrlOrCmd && e.shiftKey && ['s', '3', '4', '5'].includes(key))) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText('');
+                }
+                triggerViolationSubmit('screenshot_or_snipping_tool_attempted');
+                return false;
+            }
+
+            const blocked =
+                (isCtrlOrCmd && ['c', 'v', 'x', 'u', 's', 'p'].includes(key)) ||
+                key === 'f12' ||
+                (isCtrlOrCmd && e.shiftKey && ['i', 'j', 'c'].includes(key));
+
+            if (blocked) {
+                e.preventDefault();
+                e.stopPropagation();
+                return false;
+            }
+        }
+
+        function detectScreenshotKey(e) {
+            const key = (e.key || '').toLowerCase();
+            if (key === 'printscreen' || key === 'prtsc') {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText('');
+                }
+                triggerViolationSubmit('screenshot_detected_prtscn');
+            }
+        }
+
+        function onVisibilityChange() {
+            if (document.hidden && !violationSubmitted) {
+                triggerViolationSubmit('tab_switch_or_minimized');
+            }
+        }
+
+        function onWindowBlur() {
+            if (!violationSubmitted) {
+                triggerViolationSubmit('window_lost_focus');
+            }
+        }
+
+        function onFullscreenChange() {
+            if (!document.fullscreenElement && !violationSubmitted && document.getElementById('test-form').style.display !== 'none') {
+                triggerViolationSubmit('exited_fullscreen_mode');
+            }
+        }
+
+        function stopProctoring() {
+            if (proctorInterval) clearInterval(proctorInterval);
+            if (proctorStream) proctorStream.getTracks().forEach(t => t.stop());
+        }
+
+        function triggerViolationSubmit(reason) {
+            if (violationSubmitted) return;
+            violationSubmitted = true;
+            stopProctoring();
+
+            document.getElementById('violation_reason').value = reason;
+
+            Object.keys(editors).forEach(function (idx) {
+                document.getElementById('code_' + idx).value = editors[idx].getValue();
+            });
+
+            const form = document.getElementById('test-form');
+            if (form.requestSubmit) form.requestSubmit();
+            else form.submit();
+        }
+
+        function showQuestion(index) {
+            document.querySelectorAll('.question').forEach(function (el) {
+                el.classList.toggle('active', parseInt(el.dataset.index) === index);
+            });
+            document.getElementById('progress-label').textContent =
+                'Question ' + (index + 1) + ' of ' + totalQuestions;
+            document.getElementById('progress-bar-fill').style.width =
+                (((index + 1) / totalQuestions) * 100) + '%';
+
+            document.getElementById('prev-btn').style.display = index === 0 ? 'none' : 'inline-block';
+            document.getElementById('next-btn').style.display = index === totalQuestions - 1 ? 'none' : 'inline-block';
+            document.getElementById('submit-btn').style.display = index === totalQuestions - 1 ? 'inline-block' : 'none';
+
+            currentIndex = index;
+
+            if (window.starterCode && window.starterCode[index] && !editors[index] && window.monacoReady) {
+                initEditor(index);
+            }
+        }
+
+        function changeQuestion(delta) {
+            const newIndex = currentIndex + delta;
+            if (newIndex >= 0 && newIndex < totalQuestions) {
+                showQuestion(newIndex);
+            }
+        }
+
+        function initEditor(idx) {
+            const container = document.getElementById('editor-' + idx);
+            const editor = monaco.editor.create(container, {
+                value: window.starterCode[idx]['python'],
+                language: 'python',
+                theme: 'vs-dark',
+                automaticLayout: true,
+                minimap: { enabled: false },
+                contextmenu: false,
+            });
+
+            editor.onKeyDown(function (e) {
+                const isCtrlOrCmd = e.ctrlKey || e.metaKey;
+                if (isCtrlOrCmd && (e.keyCode === monaco.KeyCode.KeyC || e.keyCode === monaco.KeyCode.KeyV || e.keyCode === monaco.KeyCode.KeyX)) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+            });
+
+            editors[idx] = editor;
+        }
+
+        require.config({ paths: { vs: 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs' } });
+        require(['vs/editor/editor.main'], function () {
+            window.monacoReady = true;
+            if (window.starterCode && window.starterCode[0]) {
+                initEditor(0);
+            }
+        });
+
+        function switchLanguage(idx) {
+            const select = document.getElementById('lang-select-' + idx);
+            const lang = select.value;
+            const monacoLangMap = { python: 'python', javascript: 'javascript', java: 'java', cpp: 'cpp', c: 'c' };
+            const editor = editors[idx];
+            if (editor) {
+                editor.setValue(window.starterCode[idx][lang]);
+                monaco.editor.setModelLanguage(editor.getModel(), monacoLangMap[lang]);
+            }
+            document.getElementById('language_' + idx).value = lang;
+        }
+
+        async function runSampleTestCases(index) {
+            if (editors[index]) {
+                const codeInput = document.getElementById('code_' + index);
+                if (codeInput) codeInput.value = editors[index].getValue();
+            }
+            const code = document.getElementById('code_' + index) ? document.getElementById('code_' + index).value : '';
+            const lang = document.getElementById('language_' + index) ? document.getElementById('language_' + index).value : 'python';
+            const fnName = (window.functionNames && window.functionNames[index]) ? window.functionNames[index] : '';
+            const sampleTCs = (window.sampleTestCases && window.sampleTestCases[index]) ? window.sampleTestCases[index] : [];
+            const resultsBox = document.getElementById('test-results-' + index);
+
+            if (!resultsBox) return;
+            resultsBox.innerHTML = '<div style="color:#c2410c; font-size:13px; font-weight:700;">Executing code on Piston sandbox server... ⏳</div>';
+
+            try {
+                const res = await fetch('/api/run-sample-tests', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        language: lang,
+                        code: code,
+                        function_name: fnName,
+                        test_cases: sampleTCs
+                    })
+                });
+                const data = await res.json();
+                const results = data.results || [];
+
+                resultsBox.innerHTML = '';
+                results.forEach((r, i) => {
+                    const passBadge = r.passed 
+                        ? '<span style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:10px; font-weight:800; font-size:11px;">✅ Passed</span>'
+                        : '<span style="background:#fee2e2; color:#991b1b; padding:2px 8px; border-radius:10px; font-weight:800; font-size:11px;">❌ Failed</span>';
+
+                    resultsBox.innerHTML += `
+                        <div style="background:#ffffff; border:1px solid ${r.passed ? '#bbf7d0' : '#fecaca'}; border-radius:8px; padding:10px; margin-bottom:8px; font-family:monospace; font-size:12.5px;">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                                <strong>Sample Case ${i + 1}</strong>
+                                ${passBadge}
+                            </div>
+                            <div><strong>Input:</strong> ${JSON.stringify(r.input)}</div>
+                            <div><strong>Expected:</strong> ${JSON.stringify(r.expected_output)}</div>
+                            <div><strong>Your Output:</strong> ${JSON.stringify(r.actual_output)}</div>
+                        </div>
+                    `;
+                });
+            } catch(e) {
+                resultsBox.innerHTML = '<div style="color:#dc2626; font-size:13px;">Error running code: ' + e + '</div>';
+            }
+        }
+
+        document.getElementById('test-form').addEventListener('submit', function () {
+            stopProctoring();
+
+            // Ensure student name is synced
+            const nameInput = document.getElementById('respondent_name_input');
+            const hiddenName = document.getElementById('respondent_name');
+            if (nameInput && hiddenName && nameInput.value.trim()) {
+                hiddenName.value = nameInput.value.trim();
+            }
+
+            // Sync code for ALL questions (whether editor was opened or not)
+            for (let idx = 0; idx < totalQuestions; idx++) {
+                const codeInput = document.getElementById('code_' + idx);
+                const langInput = document.getElementById('language_' + idx);
+                if (codeInput) {
+                    if (editors[idx]) {
+                        codeInput.value = editors[idx].getValue();
+                    } else if (window.starterCode && window.starterCode[idx]) {
+                        const lang = langInput ? langInput.value : 'python';
+                        codeInput.value = window.starterCode[idx][lang] || '';
+                    }
+                }
+            }
+
+            const btn = document.getElementById('submit-btn');
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = 'Submitting Test... ⏳';
+            }
+        });
+    </script>
+</body>
+</html>
