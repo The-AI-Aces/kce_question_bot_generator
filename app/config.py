@@ -43,15 +43,15 @@ def repair_and_parse_json(raw: str):
 
 def call_ollama_chat(prompt_or_messages, response_json: bool = True, timeout: int = 120, max_tokens: int = 1024):
     """
-    Calls local Ollama /api/chat endpoint with optimized speed options.
+    Calls Ollama /api/chat endpoint with speed optimization options.
+    Supports both local execution (127.0.0.1:11434) and tunneled Ollama URLs.
     """
-    url = f"{OLLAMA_URL.rstrip('/')}/api/chat"
-
     if isinstance(prompt_or_messages, str):
         messages = [{"role": "user", "content": prompt_or_messages}]
     else:
         messages = prompt_or_messages
 
+    url = f"{OLLAMA_URL.rstrip('/')}/api/chat"
     payload = {
         "model": OLLAMA_MODEL,
         "messages": messages,
@@ -67,15 +67,21 @@ def call_ollama_chat(prompt_or_messages, response_json: bool = True, timeout: in
     if response_json:
         payload["format"] = "json"
 
+    headers = {
+        "ngrok-skip-browser-warning": "true",
+        "User-Agent": "KCE-Portal-Client"
+    }
+
     try:
-        resp = requests.post(url, json=payload, timeout=timeout)
+        resp = requests.post(url, json=payload, headers=headers, timeout=timeout)
         resp.raise_for_status()
     except (requests.exceptions.ConnectionError, requests.exceptions.ConnectTimeout):
-        raise RuntimeError("Ollama not running. Start it with `ollama serve`.")
-    except requests.exceptions.Timeout:
         raise RuntimeError(
-            f"Ollama generation timed out after {timeout} seconds."
+            f"Ollama server is not reachable at {OLLAMA_URL}. "
+            "If deployed, ensure your local Ollama tunnel (e.g. Ngrok) is running and OLLAMA_URL environment variable is set on Render."
         )
+    except requests.exceptions.Timeout:
+        raise RuntimeError(f"Ollama generation timed out after {timeout} seconds.")
     except requests.exceptions.RequestException as e:
         raise RuntimeError(f"Ollama request error: {e}")
 
