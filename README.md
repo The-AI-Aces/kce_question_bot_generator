@@ -1,134 +1,180 @@
-# 🎓 Karpagam College of Engineering (KCE) — Autonomous Question Paper Generator & Proctored Assessment Portal
+# 🎓 KCE AI Question Paper & Online Assessment Portal
 
-[![Python](https://img.shields.io/badge/Python-3.9%2B-blue.svg?logo=python)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.100%2B-009688.svg?logo=fastapi)](https://fastapi.tiangolo.com/)
-[![Ollama](https://img.shields.io/badge/Ollama-Llama_3.2-black.svg)](https://ollama.ai/)
-[![TensorFlow.js](https://img.shields.io/badge/TensorFlow.js-BlazeFace-FF6F00.svg?logo=tensorflow)](https://www.tensorflow.org/js)
-[![Institution](https://img.shields.io/badge/Institution-Karpagam_College_of_Engineering-orange.svg)](https://kce.ac.in)
-
-> **An AI-Powered Question Paper Generation & Online Proctored Assessment Suite** custom-engineered for **Karpagam College of Engineering (Autonomous), Coimbatore**. Built with high-speed local LLM execution via Ollama (Llama 3.2), automated Piston code execution sandboxing, and real-time AI webcam proctoring.
+Full-stack AI-powered academic portal for **Karpagam College of Engineering (Autonomous)** supporting:
+1. **Syllabus Question Paper Generator** — Upload any KCE Course Syllabus PDF (or select a saved course), customize the official KCE header block, and generate complete **CIA-I**, **CIA-II**, or **End Semester** question papers with Bloom's Taxonomy (K1–K6) & Course Outcome (CO1–CO5) tags, inline AI question regeneration, and print-ready PDF export.
+2. **Online MCQ & Coding Test Generator** — Generate company-specific or topic-specific MCQ, Coding, or Mixed assessments from natural language prompts, share clickable local test links, run & auto-grade student code against hidden test cases (Python, JavaScript, Java, C++), and track student scores.
 
 ---
 
-## 📌 Short Repository Summary (For GitHub About Section)
+## 📁 Project Folder Structure
 
-```
-🎓 AI-powered Autonomous Question Paper Generator & Proctored Assessment Portal built for Karpagam College of Engineering (KCE). Features ultra-fast local Ollama Llama 3.2 syllabus parsing (~2s), official autonomous exam paper formatting, and real-time AI webcam proctoring with automated code execution via Piston.
-```
-
----
-
-## 🌟 Key Features
-
-### 📄 1. Autonomous Syllabus Question Paper Generator
-* **🚀 Ultra-Fast Ollama Llama 3.2 Generation**: Parallelized unit processing (`ThreadPoolExecutor`) generates complete 100-mark question papers in **~2–3 seconds**.
-* **📚 PDF Syllabus Extraction**: Drag & drop syllabus PDF parsing into structured units and topics.
-* **🎯 CIA 1 & CIA 2 Unit 3 Topic Boundary Selector**: Interactively choose the exact topic where CIA 1 ends or CIA 2 begins.
-* **✍️ 100% Official KCE Autonomous Formatting**: Replicates physical exam papers with:
-  * Register Number line & Question Paper Code
-  * Institutional KCE Emblem Letterhead
-  * **PART-A**: 10 Short Questions (2 Marks Each = 20 Marks)
-  * **PART-B**: 5 Either/Or Choice Long Questions (16 Marks Each = 80 Marks) with subparts (`a) i)`, `b) i)`) and right-aligned mark brackets (`(8)`, `(12)`).
-* **✏️ Interactive Inline AI Editor**: Modify question text directly or use AI prompts (e.g., *"make it harder"*, *"focus on real-world application"*) to regenerate individual questions.
-
-### 🧪 2. Proctored Coding Assessment Platform
-* **🧪 Sample & Hidden Test Cases**:
-  * Displays visible **Sample Test Case 1** and **Sample Test Case 2** with input & expected output comparison.
-  * **`▶ Run Code` Action Button**: Sandboxed execution against Piston API (`/api/run-sample-tests`) returning instant pass/fail badges (`✅ Passed` / `❌ Failed`).
-  * **🔒 Hidden Test Cases**: Evaluated automatically upon final test submission.
-* **🔒 Strict AI Proctoring Engine**:
-  * **Webcam Proctoring**: Powered by TensorFlow BlazeFace & Coco-SSD.
-  * **Automated Violation Flags**: Auto-submits exam upon multiple person detection, phone/device detection, screenshot attempts, or tab switching.
-
-### 🎨 3. Official Institution UI Design System
-* Customized matching **Karpagam College of Engineering (`https://kce.ac.in`)** and DigiiCampus portal (`kce.digiicampus.com`):
-  * **Primary Palette**: Terracotta Orange (`#C1652E`) for CTAs, active tabs, and table headers.
-  * **Secondary Palette**: Deep Teal Navy (`#1B3B4B`) for headings and institutional text.
-  * **Section Background**: Warm Off-White (`#EFEDE5`) & Light Gray (`#F1F1F1`) navbar.
-  * **Authentic Branding**: Full-screen KCE sunny campus hero image and official high-resolution KCE logo emblem.
-
----
-
-## 🛠️ Tech Stack & Architecture
-
-| Layer | Technologies Used |
-| :--- | :--- |
-| **Backend Framework** | FastAPI, Uvicorn, Python 3.10 |
-| **AI LLM Engine** | Ollama (Local `llama3.2:3b` with parallel ThreadPoolExecutor) |
-| **Code Execution Sandbox** | Piston API Engine (Python, JS, Java, C++, C) |
-| **Computer Vision Proctoring** | TensorFlow.js, BlazeFace, Coco-SSD |
-| **Frontend & UI** | Jinja2 Templates, Vanilla CSS Design System, Monaco Editor |
-| **PDF Processing** | PyPDF |
-
----
-
-## 📂 Project Architecture
-
-```
-kce_questionpaper_generator_v3/
-├── README.md                           # Documentation & GitHub Guide
-├── run.py                              # One-click Server Launcher Script
-├── requirements.txt                    # Project Dependencies
-└── app/
-    ├── main.py                         # FastAPI Web App & Endpoints
-    ├── config.py                       # Ollama LLM High-Speed Parameters
-    ├── paper_generator.py              # Parallel Unit Section Paper Generator
-    ├── syllabus_parser.py              # PDF Syllabus Extractor
-    ├── generate_test.py                # Coding Test Generator
-    ├── code_harness.py                 # Piston Sandbox Execution Harness
-    ├── chat_history.py                 # Session History Manager
-    │
-    ├── routers/
-    │   ├── syllabus.py                 # Syllabus Upload API Router
-    │   └── test_taking.py              # Proctored Test Taking Router
-    │
-    ├── templates/
-    │   ├── chat.html                   # Main KCE Portal & Question Paper Workspace
-    │   ├── login.html                  # DigiiCampus Portal Sign-In Page
-    │   └── test.html                   # Proctored Candidate Assessment Page
-    │
-    └── static/
-        ├── images/
-        │   ├── kce_logo.png            # Official KCE Logo Banner (PNG)
-        │   ├── kce_logo.svg            # Official KCE Logo Banner (Vector SVG)
-        │   └── kce_campus_bg.jpg       # Official KCE Sunny Campus Background
-        └── js/
-            └── history_tab.js          # History Tab Controller
+```text
+kce_question_bot_generator/
+├── .vscode/
+│   ├── tasks.json           # One-click VS Code tasks (Backend, Frontend, or Full Stack)
+│   ├── launch.json          # VS Code Run & Debug configurations (F5)
+│   └── extensions.json      # Recommended VS Code extensions
+├── backend/                 # FastAPI Backend (Port 8000)
+│   ├── main.py              # FastAPI app, CORS, auth, test grading & code execution
+│   ├── config.py            # Environment config, Anthropic / Ollama / local_db helpers
+│   ├── paper_generator.py   # KCE CIA1 / CIA2 / SEM question paper generator
+│   ├── syllabus_parser.py   # PDF syllabus parser (Units, COs, Course Metadata)
+│   ├── generate_test.py     # MCQ & Coding assessment generator
+│   ├── test_logic.py        # Test creation & dashboard persistence
+│   ├── code_harness.py      # Multi-language code execution harnesses (Java/C++/Python/JS)
+│   ├── chat_history.py      # Chat & generated paper history persistence
+│   ├── local_db.json        # Built-in local JSON database (zero cloud setup needed)
+│   ├── routers/             # Syllabus & question paper API routes
+│   ├── templates/           # Portal UI templates (login, chat, test, dashboard)
+│   ├── static/              # Static JS/CSS assets
+│   ├── requirements.txt     # Backend Python dependencies
+│   └── .env.example         # Backend environment template
+├── frontend/                # React + Vite Frontend (Port 5173)
+│   ├── src/
+│   │   ├── main.jsx         # React entry point
+│   │   ├── App.jsx          # Portal launcher & status dashboard
+│   │   ├── api.js           # Reads VITE_API_URL (defaults to http://localhost:8000)
+│   │   └── styles.css       # Frontend styles
+│   ├── index.html           # Vite HTML entry
+│   ├── vite.config.js       # Fixed port 5173 + proxy to FastAPI backend (port 8000)
+│   ├── package.json         # Frontend Node dependencies & scripts
+│   └── .env.example         # Frontend environment template (VITE_API_URL=http://localhost:8000)
+├── .env.example             # Root environment variables template (no secret keys)
+├── requirements.txt         # Python dependencies
+├── package.json             # Root convenience scripts
+├── run.py                   # Python launcher for FastAPI backend on port 8000
+└── README.md                # Setup & usage documentation
 ```
 
 ---
 
-## 🚀 Quick Start Guide
+## 🛠️ Prerequisites (Windows)
 
-### 1. Prerequisites
-- [Python 3.9+](https://www.python.org/)
-- [Ollama](https://ollama.ai/) running locally:
-  ```bash
-  ollama run llama3.2:3b
-  ```
+1. **Python 3.10 or newer** — [Download Python](https://www.python.org/downloads/windows/) (check *"Add Python to PATH"* during installation).
+2. **Node.js 18 LTS or newer** (includes `npm`) — [Download Node.js](https://nodejs.org/).
+3. **Compilers / Runtimes for Local Coding Test Execution**:
+   - **Python** (`python`) & **JavaScript** (`node`) work automatically via your installed Python and Node.js runtimes.
+   - **Java** *(optional, for local Java grading)*: JDK 17+ (`javac` and `java` on `PATH`).
+   - **C++** *(optional, for local C++ grading)*: MinGW-w64 / MSYS2 (`g++` on `PATH`).
+   - *Note*: If `javac` or `g++` is not installed locally, the backend automatically falls back to the Piston execution API when online.
+4. **AI Model (Optional)**:
+   - **Anthropic API Key**: Paste your `ANTHROPIC_API_KEY` in `.env`, **OR**
+   - **Local Ollama**: Install [Ollama](https://ollama.com/) and run `ollama pull llama3.2:1b`.
+   - *Note*: Even without an API key or Ollama running, the built-in deterministic academic synthesis engine (`FAST_SYNTHESIS_FIRST=1`) works out of the box.
 
-### 2. Installation
-Clone the repository and install dependencies:
-```bash
-git clone https://github.com/YOUR_USERNAME/kce-questionpaper-generator.git
-cd kce-questionpaper-generator
+---
+
+## 🚀 Step-by-Step Setup in VS Code (Windows PowerShell)
+
+Open the project folder in **VS Code** (`File > Open Folder...`), open a new terminal (`Ctrl + Shift + \``), and run the following commands:
+
+### Step 1: Create & Activate the Python Virtual Environment and Install Dependencies
+
+```powershell
+# 1. Create a virtual environment in the project root
 python -m venv venv
-.\venv\Scripts\activate      # Windows
+
+# 2. Activate the virtual environment (Windows PowerShell)
+.\venv\Scripts\Activate.ps1
+
+# 3. Install Python backend packages
 pip install -r requirements.txt
 ```
 
-### 3. Running the Portal
-Run the one-click server script:
-```bash
-python run.py
+### Step 2: Copy `.env.example` to `.env` and Configure Your API Key
+
+```powershell
+# Copy the example environment files
+Copy-Item .env.example .env
+Copy-Item backend\.env.example backend\.env
+Copy-Item frontend\.env.example frontend\.env
 ```
 
-### 4. Access URLs
-* 🏠 **Main Portal**: `http://localhost:8000/chat`
-* 🔑 **Login Portal**: `http://localhost:8000/login`
+Open `.env` (and/or `backend\.env`) in VS Code and paste your Anthropic API key if you have one:
+
+```env
+ANTHROPIC_API_KEY=sk-ant-your-real-api-key-here
+VITE_API_URL=http://localhost:8000
+```
+
+*(If you leave `ANTHROPIC_API_KEY` as the placeholder, the backend automatically uses local Ollama at `http://127.0.0.1:11434` and the built-in fast academic synthesis engine.)*
+
+### Step 3: Start the FastAPI Backend (Port `8000`)
+
+In **Terminal 1** (with `venv` activated):
+
+```powershell
+cd backend
+python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+
+*(Or from the project root: `python run.py`)*
+
+### Step 4: Install & Start the React/Vite Frontend (Port `5173`)
+
+Open a second terminal (**Terminal 2**) in VS Code:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
 
 ---
 
-## 📄 License & Attribution
-Designed & Developed for **Karpagam College of Engineering (Autonomous)**.  
-Built for academic assessment automation and proctored coding evaluation.
+## ⚡ One-Click Startup in VS Code
+
+Instead of running two terminals manually, you can start both servers together using the included `.vscode/` configuration:
+
+- **Option A (Tasks)**: Press `Ctrl + Shift + B` (or click **Terminal > Run Task...** and select **`🚀 Run Full Stack (Backend + Frontend)`**).
+- **Option B (Run & Debug)**: Open the **Run and Debug** sidebar (`Ctrl + Shift + D`), select **`🚀 Full Stack (Backend + Frontend)`** from the dropdown, and press **`F5`**.
+
+---
+
+## 🌐 Local Links & Default Login Credentials
+
+Once both servers are running, Ctrl+Click any of these links in your terminal or open them in your browser:
+
+| Service | Local URL | Description |
+| :--- | :--- | :--- |
+| **Main Application (Frontend)** | **[http://localhost:5173](http://localhost:5173)** | Full KCE Question Paper & Assessment Portal |
+| **React Status Dashboard** | **[http://localhost:5173/react](http://localhost:5173/react)** | React + Vite connection status & launcher |
+| **FastAPI Backend (Direct)** | **[http://localhost:8000](http://localhost:8000)** | Direct FastAPI server on port 8000 |
+| **Swagger API Docs** | **[http://localhost:8000/docs](http://localhost:8000/docs)** | Interactive OpenAPI / Swagger UI |
+
+### Default Faculty Login Credentials
+- **Email / Username**: `karpagam@kce.ac.in`
+- **Password**: `karpagam`
+
+---
+
+## 🔧 Troubleshooting (Windows)
+
+### 1. PowerShell Virtual Environment Activation Error (`running scripts is disabled on this system`)
+If `.\venv\Scripts\Activate.ps1` shows an `PSSecurityException` error in Windows PowerShell, run this command once in PowerShell and try again:
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+```
+Alternatively, you can run the virtual environment's Python directly without activating:
+```powershell
+.\venv\Scripts\python.exe -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+
+### 2. Port `8000` or `5173` Already in Use (`[Errno 10048]`)
+If another process is using port `8000` or `5173`, find and stop it in PowerShell:
+```powershell
+# Free port 8000
+Get-NetTCPConnection -LocalPort 8000 -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }
+
+# Free port 5173
+Get-NetTCPConnection -LocalPort 5173 -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }
+```
+
+### 3. Missing API Key or Ollama Not Running
+- You do **not** need a paid API key to run the portal locally. When `FAST_SYNTHESIS_FIRST=1` is set in `.env` (enabled by default), syllabus question paper generation and MCQ/coding test generation work immediately offline.
+- To use Anthropic Claude, paste your key into `ANTHROPIC_API_KEY=` in `.env` and restart the backend.
+- To use local Ollama, start Ollama (`ollama serve`) and ensure `llama3.2:1b` is pulled (`ollama pull llama3.2:1b`).
+
+### 4. CORS or Connection Refused on `http://localhost:5173`
+- Make sure the FastAPI backend is running on port `8000` **before** or alongside the Vite dev server on port `5173`.
+- FastAPI CORS is pre-configured in `backend/main.py` for `http://localhost:5173` and `http://127.0.0.1:5173`, and `frontend/vite.config.js` proxies API and portal routes to `VITE_API_URL` (`http://localhost:8000`).

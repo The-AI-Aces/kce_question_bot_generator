@@ -1,0 +1,99 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "📦 Setup Project (venv + pip + npm install)",
+      "type": "shell",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "windows": {
+        "command": "if (!(Test-Path .env)) { Copy-Item .env.example .env }; if (!(Test-Path backend\\.env)) { Copy-Item backend\\.env.example backend\\.env }; if (!(Test-Path frontend\\.env)) { Copy-Item frontend\\.env.example frontend\\.env }; if (!(Test-Path venv)) { python -m venv venv }; .\\venv\\Scripts\\python.exe -m pip install --upgrade pip; .\\venv\\Scripts\\pip.exe install -r requirements.txt; npm --prefix frontend install"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Start Backend (FastAPI :8000)",
+      "type": "shell",
+      "isBackground": true,
+      "options": {
+        "cwd": "${workspaceFolder}/backend"
+      },
+      "windows": {
+        "command": "if (Test-Path '${workspaceFolder}\\venv\\Scripts\\python.exe') { & '${workspaceFolder}\\venv\\Scripts\\python.exe' -m uvicorn main:app --reload --host 0.0.0.0 --port 8000 } else { python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000 }"
+      },
+      "problemMatcher": [
+        {
+          "pattern": [
+            {
+              "regexp": "^.*$",
+              "file": 1,
+              "location": 2,
+              "message": 3
+            }
+          ],
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": ".*Will watch for changes.*|.*Started server process.*",
+            "endsPattern": ".*Application startup complete.*"
+          }
+        }
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "fullstack"
+      }
+    },
+    {
+      "label": "Start Frontend (Vite :5173)",
+      "type": "shell",
+      "isBackground": true,
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "windows": {
+        "command": "if (!(Test-Path node_modules)) { npm install }; npm run dev"
+      },
+      "problemMatcher": [
+        {
+          "pattern": [
+            {
+              "regexp": "^.*$",
+              "file": 1,
+              "location": 2,
+              "message": 3
+            }
+          ],
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": ".*VITE.*ready.*",
+            "endsPattern": ".*Local:.*http://localhost:5173.*"
+          }
+        }
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "fullstack"
+      }
+    },
+    {
+      "label": "🚀 Run Full Stack (Backend + Frontend)",
+      "dependsOn": [
+        "Start Backend (FastAPI :8000)",
+        "Start Frontend (Vite :5173)"
+      ],
+      "dependsOrder": "parallel",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

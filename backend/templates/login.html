@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign In — Karpagam College of Engineering</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #C1652E;          /* Terracotta Orange */
+            --primary-hover: #a85422;
+            --secondary: #1B3B4B;        /* Deep Teal Navy */
+            --bg-section: #EFEDE5;       /* Warm Off-White */
+            --bg-nav: #F1F1F1;           /* Light Gray */
+            --bg-page: #FFFFFF;          /* White */
+            --ink: #2B2B2B;              /* Charcoal */
+            --ink-muted: #555555;
+            --top-accent: #D9732E;       /* Bright Orange */
+            --line: #dcd9ce;
+            --danger: #dc2626;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(rgba(27,59,75,0.4), rgba(27,59,75,0.65)), url('/static/images/kce_campus_bg.jpg') center/cover no-repeat;
+            color: var(--ink);
+            padding: 20px;
+            border-top: 4px solid var(--top-accent);
+        }
+
+        /* ---------------- TOP LOGO & WELCOME HEADER ---------------- */
+        .welcome-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .digii-logo-tile {
+            background: #ffffff;
+            padding: 12px 28px;
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+            margin-bottom: 16px;
+        }
+        .logo-img {
+            height: 68px;
+            width: auto;
+            display: block;
+        }
+        .welcome-subtitle {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin: 0 0 4px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+        .welcome-title {
+            font-size: 32px;
+            font-weight: 900;
+            color: #ffffff;
+            margin: 0;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+        }
+
+        /* ---------------- SIGN-IN CARD ---------------- */
+        .signin-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            width: 100%;
+            max-width: 640px;
+            padding: 32px 36px 24px;
+            box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+        }
+
+        .signin-card h2 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--secondary);
+            margin: 0 0 22px;
+            text-align: left;
+        }
+
+        /* ---------------- FORM INPUTS GRID ---------------- */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        @media (min-width: 580px) {
+            .form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+        .input-wrap input {
+            width: 100%;
+            padding: 13px 16px;
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            font-size: 14px;
+            color: var(--ink);
+            font-family: inherit;
+            outline: none;
+            transition: border-color .15s ease;
+        }
+        .input-wrap input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(193,101,46,0.25);
+        }
+        .input-wrap input::placeholder {
+            color: #6b7280;
+        }
+        .toggle-pw {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #6b7280;
+            font-size: 16px;
+            user-select: none;
+        }
+
+        /* ---------------- CLOUDFLARE SECURITY BAR ---------------- */
+        .cloudflare-bar {
+            background: var(--bg-section);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            color: var(--ink);
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+        .cf-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .cf-check {
+            width: 22px;
+            height: 22px;
+            background: #16a34a;
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+        }
+        .cf-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            font-size: 10px;
+            color: var(--ink-muted);
+        }
+        .cf-logo-text {
+            font-weight: 900;
+            color: var(--primary);
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ---------------- SIGN IN BUTTON ---------------- */
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(193,101,46,0.35);
+            transition: background .15s ease, transform .1s ease;
+        }
+        .submit-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        /* ---------------- ERROR BOX ---------------- */
+        .error-box {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: var(--danger);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        /* ---------------- FOOTER LINKS ---------------- */
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            font-size: 13px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .card-footer a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color .15s ease;
+        }
+        .card-footer a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WELCOME TOP HEADER -->
+    <div class="welcome-header">
+        <div class="digii-logo-tile">
+            <img class="logo-img" src="/static/images/kce_logo.png" alt="Karpagam College of Engineering Logo" style="height:62px; width:auto; display:block;">
+        </div>
+        <div class="welcome-subtitle">WELCOME TO</div>
+        <h1 class="welcome-title">Question Paper &amp; Assessment Portal</h1>
+    </div>
+
+    <!-- SIGN IN CARD CONTAINER -->
+    <div class="signin-card">
+        <h2>Sign in here</h2>
+
+        {% if error %}
+        <div class="error-box">⚠️ {{ error }}</div>
+        {% endif %}
+
+        <form method="post" action="/login">
+            <input type="hidden" name="next" value="{{ next_url or '/chat' }}">
+
+            <div class="form-grid">
+                <div class="input-wrap">
+                    <input type="text" name="username" placeholder="Registration id/email/phone no." autofocus required>
+                </div>
+                <div class="input-wrap">
+                    <input type="password" id="password-input" name="password" placeholder="Password" required>
+                    <span class="toggle-pw" onclick="togglePasswordVisibility()">👁</span>
+                </div>
+            </div>
+
+            <div class="cloudflare-bar">
+                <div class="cf-left">
+                    <div class="cf-check">✓</div>
+                    <span>Success!</span>
+                </div>
+                <div class="cf-brand">
+                    <span class="cf-logo-text">CLOUDFLARE</span>
+                    <span>Privacy • Help</span>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Sign in</button>
+        </form>
+
+        <div class="card-footer">
+            <a href="javascript:void(0)" onclick="alert('Password reset link sent to registered email.')">Forgot password?</a>
+            <a href="javascript:void(0)" onclick="alert('For assistance, contact info@kce.ac.in or +91-422-2619005')">Need assistance? Get Help Here</a>
+        </div>
+    </div>
+
+    <script>
+        function togglePasswordVisibility() {
+            const input = document.getElementById('password-input');
+            if (input.type === 'password') {
+                input.type = 'text';
+            } else {
+                input.type = 'password';
+            }
+        }
+    </script>
+</body>
+</html>

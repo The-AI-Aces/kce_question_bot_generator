@@ -1,9 +1,29 @@
 services:
   - type: web
     name: kce-questionpaper-generator
-    env: python
+    runtime: python
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
     envVars:
-      - key: OLLAMA_HOST
-        value: http://127.0.0.1:11434
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: claude-3-5-haiku-latest
+      - key: OLLAMA_URL
+        sync: false
+      - key: FAST_SYNTHESIS_FIRST
+        value: "1"
+      - key: MAX_TOKENS
+        value: "8192"
+      - key: LOGIN_EMAIL
+        value: karpagam@kce.ac.in
+      - key: LOGIN_PASSWORD
+        value: karpagam
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false

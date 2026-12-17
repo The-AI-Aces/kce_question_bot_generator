@@ -18,6 +18,12 @@
             --danger: #dc2626;
             --danger-bg: #fef2f2;
             --ok: #166534;
+            --navy: #1B3B4B;
+            --navy-soft: #275267;
+            --panel: #FFFFFF;
+            --gold: #C1652E;
+            --orange: #D9732E;
+            --orange-dark: #a85422;
         }
         * { box-sizing: border-box; }
         body {
@@ -75,7 +81,7 @@
         .assessment-title h2 {
             font-family: Georgia, 'Times New Roman', serif;
             font-size: 20px;
-            color: var(--navy);
+            color: var(--secondary);
             margin: 0 0 4px;
         }
         .assessment-title p {
@@ -93,43 +99,47 @@
 
         /* ---------------- NAME SCREEN ---------------- */
         #name-screen {
-            background: var(--panel);
+            background: #FFFFFF;
             border: 1px solid var(--line);
             border-radius: 12px;
             padding: 40px 30px;
             text-align: center;
             max-width: 440px;
             margin: 30px auto 0;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
         }
         #name-screen label { font-size: 13px; color: var(--ink-muted); font-weight: 600; letter-spacing: 0.3px; }
         #name-screen input[type=text] {
             padding: 10px 14px; width: 100%; margin: 10px 0 18px; box-sizing: border-box;
             border: 1px solid #ccd3db; border-radius: 8px; font-size: 14px;
         }
-        #name-screen input[type=text]:focus { outline: none; border-color: var(--navy); }
+        #name-screen input[type=text]:focus { outline: none; border-color: var(--secondary); }
         #name-screen button {
-            padding: 12px 22px; font-size: 14.5px; cursor: pointer;
-            background: var(--navy); color: #fff; border: none; border-radius: 8px; font-weight: 600;
+            padding: 13px 26px; font-size: 15px; cursor: pointer;
+            background: #1B3B4B !important; color: #ffffff !important; border: none; border-radius: 8px; font-weight: 700;
+            box-shadow: 0 3px 10px rgba(27, 59, 75, 0.3);
+            transition: background 0.15s ease, transform 0.1s ease;
         }
-        #name-screen button:hover { background: var(--navy-soft); }
-        #camera-gate { font-size: 12.5px; color: var(--gold); margin-top: 12px; min-height: 18px; }
+        #name-screen button:hover { background: #275267 !important; transform: translateY(-1px); }
+        #camera-gate { font-size: 12.5px; color: var(--primary); margin-top: 12px; min-height: 18px; font-weight: 600; }
 
         /* ---------------- QUESTION CARD ---------------- */
         #test-form { display: none; }
         .progress-wrap { margin-bottom: 16px; }
-        .progress { font-size: 12.5px; font-weight: 600; color: var(--navy); letter-spacing: 0.3px; margin-bottom: 6px; }
+        .progress { font-size: 12.5px; font-weight: 600; color: var(--secondary); letter-spacing: 0.3px; margin-bottom: 6px; }
         .progress-bar { height: 5px; background: var(--line); border-radius: 4px; overflow: hidden; }
-        .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--navy), var(--gold)); transition: width .2s ease; }
+        .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--secondary), var(--primary)); transition: width .2s ease; }
 
         .question {
             display: none;
-            background: var(--panel);
+            background: #FFFFFF;
             border: 1px solid var(--line);
             border-radius: 12px;
-            padding: 22px 24px;
+            padding: 24px 26px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
         }
         .question.active { display: block; }
-        .q-label { font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
+        .q-label { font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--primary); text-transform: uppercase; margin-bottom: 8px; }
         pre.problem-text {
             white-space: pre-wrap; font-family: 'Segoe UI', Arial, sans-serif; font-size: 14.5px;
             line-height: 1.55; margin: 0 0 16px; color: var(--ink);
@@ -137,38 +147,56 @@
 
         .options label {
             display: block; margin: 8px 0; cursor: pointer;
-            padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px;
+            padding: 11px 14px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px;
+            transition: all 0.15s ease;
         }
-        .options label:hover { border-color: var(--navy); background: #f7f9fb; }
+        .options label:hover { border-color: var(--secondary); background: #f4f8fb; }
         .options input[type=radio] { margin-right: 8px; }
 
         textarea.answer-box {
             width: 100%; min-height: 100px; padding: 12px; border: 1px solid #ccd3db; border-radius: 8px;
             font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; resize: vertical;
         }
-        textarea.answer-box:focus { outline: none; border-color: var(--navy); }
+        textarea.answer-box:focus { outline: none; border-color: var(--secondary); }
 
         select.lang-select {
             padding: 7px 10px; border-radius: 6px; border: 1px solid var(--line); font-size: 13px; font-weight: 600;
         }
         .run-code-btn {
-            background: var(--orange); color: white; border: none; padding: 7px 16px;
+            background: #D9732E !important; color: white !important; border: none; padding: 8px 18px;
             border-radius: 6px; font-weight: 700; font-size: 13px; cursor: pointer;
-            box-shadow: 0 2px 6px rgba(249,115,22,0.2); transition: background .15s ease;
+            box-shadow: 0 2px 6px rgba(217,115,46,0.3); transition: background .15s ease;
         }
-        .run-code-btn:hover { background: var(--orange-dark); }
+        .run-code-btn:hover { background: #a85422 !important; }
         .editor-container { height: 300px; border: 1px solid var(--line); border-radius: 8px; margin-top: 10px; overflow: hidden; }
 
-        .nav-buttons { margin-top: 20px; display: flex; justify-content: space-between; gap: 10px; }
+        .nav-buttons { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
         .nav-buttons button {
-            padding: 11px 20px; font-size: 14px; cursor: pointer; border-radius: 8px; border: none; font-weight: 600;
+            padding: 12px 24px; font-size: 14.5px; cursor: pointer; border-radius: 8px; border: none; font-weight: 700;
+            transition: all .15s ease;
         }
-        #prev-btn { background: var(--panel); border: 1px solid var(--line) !important; color: var(--ink); }
-        #prev-btn:hover { background: #f2f5f9; }
-        #next-btn { background: var(--navy); color: #fff; margin-left: auto; }
-        #next-btn:hover { background: var(--navy-soft); }
-        #submit-btn { background: var(--ok); color: #fff; margin-left: auto; }
-        #submit-btn:hover { background: #166534; }
+        #prev-btn {
+            background: #f1f1f1 !important;
+            border: 1px solid #ccd3db !important;
+            color: #2B2B2B !important;
+        }
+        #prev-btn:hover { background: #e3e7ec !important; }
+        #next-btn {
+            background: #1B3B4B !important;
+            color: #ffffff !important;
+            margin-left: auto;
+            border: 1px solid #142d3a !important;
+            box-shadow: 0 3px 10px rgba(27, 59, 75, 0.25);
+        }
+        #next-btn:hover { background: #275267 !important; }
+        #submit-btn {
+            background: #166534 !important;
+            color: #ffffff !important;
+            margin-left: auto;
+            border: 1px solid #14532d !important;
+            box-shadow: 0 3px 10px rgba(22, 101, 52, 0.25);
+        }
+        #submit-btn:hover { background: #14532d !important; }
 
         /* ---------------- PROCTORING WIDGETS ---------------- */
         #proctor-video {
@@ -195,7 +223,7 @@
             <img src="/static/images/kce_logo.png" alt="Karpagam College of Engineering Logo" style="height:50px; width:auto; display:block;">
         </div>
         <p class="sub">(Autonomous) &nbsp;•&nbsp; Coimbatore – 32</p>
-        <span class="portal-tag">Strict Proctored Assessment</span>
+        <span class="portal-tag">{% if proctoring_details and proctoring_details|length > 0 %}Proctored Assessment ({{ proctoring_details|length }} Check{{ 's' if proctoring_details|length != 1 else '' }}){% else %}Standard Assessment{% endif %}</span>
     </div>
 
     <div id="page">
@@ -205,17 +233,56 @@
             <p>{{ questions|length }} question{{ 's' if questions|length != 1 else '' }} • answer each one, then submit</p>
         </div>
 
-        <div id="proctor-banner">
-            🔒 <strong>Strict AI Proctoring Enabled:</strong><br>
-            • Full-screen mode is mandatory.<br>
-            • <strong>Automatic test cancellation &amp; submission</strong> if: multiple persons appear on camera, a mobile phone/device is detected, screenshots are taken, or tab/window focus is lost.
+        <div id="proctor-banner" style="display:block;">
+            {% if proctoring_details and proctoring_details|length > 0 %}
+                🔒 <strong>Selected Proctoring Requirements for This Test ({{ proctoring_details|length }}):</strong>
+                <ul id="proctor-requirements-list" style="margin:8px 0 0 18px; padding:0; line-height:1.6;">
+                    {% for item in proctoring_details %}
+                    <li data-proctor-id="{{ item.id }}">
+                        <strong>{{ item.label }}:</strong> {{ item.instruction }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                ℹ️ <strong>Standard Assessment Mode:</strong> No special proctoring or device permissions are required for this test. Enter your full name below to begin.
+            {% endif %}
         </div>
 
         <div id="name-screen">
             <label>Enter Candidate Full Name</label><br>
             <input type="text" id="respondent_name_input" placeholder="e.g. John Doe" required>
+
+            {% if proctoring_details and proctoring_details|length > 0 %}
+            <div id="pretest-proctoring-checklist" style="max-width:560px; margin:16px auto 10px; text-align:left; background:#fffaf5; border:1px solid #fed7aa; border-radius:12px; padding:14px 16px;">
+                <div style="font-size:12.5px; font-weight:800; color:#9a3412; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">
+                    📋 Pre-Test Proctoring Verification ({{ proctoring_details|length }} Required)
+                </div>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                    {% for item in proctoring_details %}
+                    <div class="pretest-check-row" data-check-id="{{ item.id }}" style="display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:12.5px; color:#431407; background:#ffffff; border:1px solid #ffedd5; border-radius:8px; padding:7px 10px;">
+                        <span>• {{ item.label }}</span>
+                        <span class="pretest-check-status" id="pretest-status-{{ item.id }}" style="font-size:11px; font-weight:700; color:#b45309; background:#fef3c7; padding:2px 8px; border-radius:999px; white-space:nowrap;">Required</span>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                {% if 'environment_check' in (proctoring_requirements or []) %}
+                <label style="display:flex; align-items:flex-start; gap:8px; margin-top:12px; padding:9px 10px; background:#fef3c7; border:1px solid #fde68a; border-radius:8px; font-size:12.5px; font-weight:600; color:#78350f; cursor:pointer; text-transform:none; letter-spacing:0;">
+                    <input type="checkbox" id="env-check-confirm" style="margin-top:2px; accent-color:#ea580c; width:15px; height:15px;">
+                    <span>I have completed the environment/surroundings check and confirm my workspace is clear of unauthorized materials.</span>
+                </label>
+                {% endif %}
+            </div>
+            {% endif %}
+
             <br>
-            <button type="button" onclick="startTest()">📷 Enable Camera &amp; Enter Proctored Mode</button>
+            <button type="button" id="start-test-btn" onclick="startTest()">
+                {% if proctoring_details and proctoring_details|length > 0 %}
+                    🔒 Verify Selected Requirements &amp; Start Test
+                {% else %}
+                    ▶ Start Assessment
+                {% endif %}
+            </button>
             <div id="camera-gate"></div>
         </div>
 
@@ -232,22 +299,41 @@
             </div>
 
             {% for q in questions %}
-            <div class="question" data-index="{{ loop.index0 }}">
-                <div class="q-label">Question {{ loop.index }} of {{ questions|length }}</div>
+            {% set q_idx = loop.index0 %}
+            <div class="question" data-index="{{ q_idx }}">
+                <div class="q-label" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                    <span>Question {{ loop.index }} of {{ questions|length }}</span>
+                    <span style="display:inline-flex; align-items:center; gap:8px;">
+                        {% if q.marks %}
+                        <span style="background:#fef3c7; color:#92400e; padding:3px 10px; border-radius:12px; font-weight:800; font-size:11.5px; border:1px solid #fde68a;">
+                            {{ q.marks }} Mark{{ 's' if q.marks != 1 else '' }}
+                        </span>
+                        {% endif %}
+                        {% if q.difficulty %}
+                        <span style="background:#e0f2fe; color:#0369a1; padding:3px 10px; border-radius:12px; font-weight:700; font-size:11.5px; border:1px solid #bae6fd; text-transform:none;">
+                            {{ q.difficulty }}{% if q.bloom_level %} • {{ q.bloom_level }}{% endif %}
+                        </span>
+                        {% elif q.bloom_level %}
+                        <span style="background:#e0f2fe; color:#0369a1; padding:3px 10px; border-radius:12px; font-weight:700; font-size:11.5px; border:1px solid #bae6fd; text-transform:none;">
+                            {{ q.bloom_level }}
+                        </span>
+                        {% endif %}
+                    </span>
+                </div>
                 <pre class="problem-text">{{ q.question }}</pre>
 
                 {% if q.starter_code %}
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; gap:10px; flex-wrap:wrap;">
-                        <select class="lang-select" id="lang-select-{{ loop.index0 }}" onchange="switchLanguage({{ loop.index0 }})">
+                        <select class="lang-select" id="lang-select-{{ q_idx }}" onchange="switchLanguage({{ q_idx }})">
                             {% for lang in ['python', 'javascript', 'java', 'cpp', 'c'] %}
                                 <option value="{{ lang }}">{{ lang }}</option>
                             {% endfor %}
                         </select>
-                        <button type="button" class="run-code-btn" onclick="runSampleTestCases({{ loop.index0 }})">▶ Run Code (Sample Test Cases)</button>
+                        <button type="button" class="run-code-btn" onclick="runSampleTestCases({{ q_idx }})">▶ Run Code (Sample Test Cases)</button>
                     </div>
-                    <div class="editor-container" id="editor-{{ loop.index0 }}"></div>
-                    <input type="hidden" name="language_{{ loop.index0 }}" id="language_{{ loop.index0 }}" value="python">
-                    <textarea name="code_{{ loop.index0 }}" id="code_{{ loop.index0 }}" style="display:none;"></textarea>
+                    <div class="editor-container" id="editor-{{ q_idx }}"></div>
+                    <input type="hidden" name="language_{{ q_idx }}" id="language_{{ q_idx }}" value="python">
+                    <textarea name="code_{{ q_idx }}" id="code_{{ q_idx }}" style="display:none;"></textarea>
 
                     <!-- SAMPLE & HIDDEN TEST CASES DISPLAY PANEL -->
                     <div class="testcases-container" style="margin-top:14px; background:#fffaf5; border:1px solid #fed7aa; border-radius:10px; padding:14px;">
@@ -258,7 +344,7 @@
                             </span>
                         </div>
 
-                        <div id="test-results-{{ loop.index0 }}">
+                        <div id="test-results-{{ q_idx }}">
                             {% set sample_tcs = q.sample_test_cases or (q.test_cases[:2] if q.test_cases else []) %}
                             {% for tc in sample_tcs %}
                             <div class="tc-item" style="background:#ffffff; border:1px solid #fed7aa; border-radius:8px; padding:10px; margin-bottom:8px; font-family:monospace; font-size:12.5px;">
@@ -272,24 +358,25 @@
 
                     <script>
                         window.starterCode = window.starterCode || {};
-                        window.starterCode[{{ loop.index0 }}] = {{ q.starter_code | tojson }};
+                        window.starterCode[{{ q_idx }}] = {{ q.starter_code | tojson }};
                         window.sampleTestCases = window.sampleTestCases || {};
-                        window.sampleTestCases[{{ loop.index0 }}] = {{ (q.sample_test_cases or (q.test_cases[:2] if q.test_cases else [])) | tojson }};
+                        window.sampleTestCases[{{ q_idx }}] = {{ (q.sample_test_cases or (q.test_cases[:2] if q.test_cases else [])) | tojson }};
                         window.functionNames = window.functionNames || {};
-                        window.functionNames[{{ loop.index0 }}] = {{ (q.function_name or '') | tojson }};
+                        window.functionNames[{{ q_idx }}] = {{ (q.function_name or '') | tojson }};
                     </script>
 
                 {% elif q.options %}
                     <div class="options">
                     {% for opt in q.options %}
+                        {% set opt_letter = ['A','B','C','D','E','F'][loop.index0] if loop.index0 < 6 else loop.index %}
                         <label>
-                            <input type="radio" name="answer_{{ loop.index0 }}" value="{{ opt[0] }}">
+                            <input type="radio" name="answer_{{ q_idx }}" value="{{ opt_letter }}" data-opt-full="{{ opt }}">
                             {{ opt }}
                         </label>
                     {% endfor %}
                     </div>
                 {% else %}
-                    <textarea class="answer-box" name="answer_{{ loop.index0 }}" placeholder="Type your answer here..."></textarea>
+                    <textarea class="answer-box" name="answer_{{ q_idx }}" placeholder="Type your answer here..."></textarea>
                 {% endif %}
             </div>
             {% endfor %}
@@ -308,71 +395,214 @@
         const totalQuestions = {{ questions|length }};
 
         // ============================================================
-        // Proctoring state & AI Detection Models
+        // Per-Test Proctoring Configuration (from test creator's selection)
         // ============================================================
+        const PROCTORING_REQS = {{ (proctoring_requirements or []) | tojson }};
+        const PROCTORING_DETAILS = {{ (proctoring_details or []) | tojson }};
+        const PROCTORING_SET = new Set(PROCTORING_REQS);
+
+        function hasProctorReq(id) {
+            return PROCTORING_SET.has(id);
+        }
+
+        // Determine which browser permissions and checks are actually required for this test
+        const CAMERA_DEPENDENT_IDS = [
+            'working_webcam',
+            'good_lighting',
+            'face_visible',
+            'sitting_position',
+            'environment_check',
+            'no_other_people',
+            'headphones_restricted',
+            'phone_restricted',
+            'camera_mic_permission'
+        ];
+        const NEEDS_CAMERA = CAMERA_DEPENDENT_IDS.some(id => hasProctorReq(id));
+        const NEEDS_MICROPHONE = hasProctorReq('microphone_required') || hasProctorReq('camera_mic_permission');
+        const NEEDS_SCREEN_SHARE = hasProctorReq('screen_sharing_required');
+        const NEEDS_FACE_MODEL = ['face_visible', 'sitting_position', 'no_other_people', 'headphones_restricted'].some(id => hasProctorReq(id));
+        const NEEDS_OBJECT_MODEL = ['phone_restricted', 'headphones_restricted', 'no_other_people'].some(id => hasProctorReq(id));
+        const NEEDS_LIGHTING_CHECK = hasProctorReq('good_lighting');
+
+        window.PROCTORING_CONFIG = {
+            selectedIds: PROCTORING_REQS,
+            needsCamera: NEEDS_CAMERA,
+            needsMicrophone: NEEDS_MICROPHONE,
+            needsScreenShare: NEEDS_SCREEN_SHARE,
+            needsFaceModel: NEEDS_FACE_MODEL,
+            needsObjectModel: NEEDS_OBJECT_MODEL,
+            needsLightingCheck: NEEDS_LIGHTING_CHECK
+        };
+
         let proctorStream = null;
+        let screenStream = null;
         let faceModel = null;
         let objectModel = null;
         let proctorInterval = null;
         let violationSubmitted = false;
         let noFaceCount = 0;
+        let offCenterCount = 0;
+        let badLightingCount = 0;
+        let lightingCanvas = null;
+        let lightingCtx = null;
 
-        document.getElementById('proctor-banner').style.display = 'block';
+        function markPretestCheckVerified(id, text) {
+            const badge = document.getElementById('pretest-status-' + id);
+            if (badge) {
+                badge.textContent = text || 'Verified ✓';
+                badge.style.background = '#dcfce7';
+                badge.style.color = '#166534';
+            }
+        }
 
         async function startTest() {
             const name = document.getElementById('respondent_name_input').value.trim();
             if (!name) { alert('Please enter your name'); return; }
 
             const gate = document.getElementById('camera-gate');
-            gate.textContent = 'Requesting webcam access…';
+            gate.textContent = '';
 
-            const camOk = await setupCamera();
-            if (!camOk) {
-                gate.textContent = 'Camera access is required for AI proctoring. Please grant permission.';
-                return;
+            // 1. Environment check confirmation (only if environment_check was selected)
+            if (hasProctorReq('environment_check')) {
+                const envConfirm = document.getElementById('env-check-confirm');
+                if (envConfirm && !envConfirm.checked) {
+                    gate.textContent = 'Please confirm the environment/surroundings check checkbox above before starting.';
+                    return;
+                }
+                markPretestCheckVerified('environment_check', 'Confirmed ✓');
             }
 
-            // Lock Fullscreen
-            if (document.documentElement.requestFullscreen) {
-                document.documentElement.requestFullscreen().catch(e => console.warn(e));
+            // 2. Request ONLY the camera/microphone permissions required by the selected options
+            if (NEEDS_CAMERA || NEEDS_MICROPHONE) {
+                const permLabel = NEEDS_CAMERA && NEEDS_MICROPHONE
+                    ? 'camera & microphone'
+                    : (NEEDS_CAMERA ? 'webcam' : 'microphone');
+                gate.textContent = `Requesting ${permLabel} permission…`;
+
+                const mediaOk = await setupMediaPermissions(NEEDS_CAMERA, NEEDS_MICROPHONE);
+                if (!mediaOk) {
+                    gate.textContent = `Access to ${permLabel} is required by this test's proctoring settings. Please grant permission and try again.`;
+                    return;
+                }
+                CAMERA_DEPENDENT_IDS.forEach(id => {
+                    if (hasProctorReq(id)) markPretestCheckVerified(id, 'Active ✓');
+                });
+                if (hasProctorReq('microphone_required')) markPretestCheckVerified('microphone_required', 'Active ✓');
+                if (hasProctorReq('camera_mic_permission')) markPretestCheckVerified('camera_mic_permission', 'Granted ✓');
             }
 
-            gate.textContent = 'Loading AI Face & Object Detection models…';
-            await loadModels();
+            // 3. Request screen sharing / secure fullscreen ONLY if screen_sharing_required was selected
+            if (NEEDS_SCREEN_SHARE) {
+                gate.textContent = 'Enabling secure browser / screen sharing mode…';
+                const screenOk = await setupScreenShareAndLock();
+                if (!screenOk) {
+                    gate.textContent = 'Screen sharing / secure browser mode is required for this test. Please allow screen sharing to proceed.';
+                    return;
+                }
+                markPretestCheckVerified('screen_sharing_required', 'Active ✓');
+            }
+
+            // 4. Load AI models ONLY if face/object detection options were selected
+            if (NEEDS_FACE_MODEL || NEEDS_OBJECT_MODEL) {
+                gate.textContent = 'Loading AI proctoring models for selected checks…';
+                await loadModels();
+            }
 
             document.getElementById('respondent_name_hidden').value = name;
             document.getElementById('name-screen').style.display = 'none';
             document.getElementById('test-form').style.display = 'block';
-            document.getElementById('proctor-video').style.display = 'block';
-            document.getElementById('proctor-status').style.display = 'block';
 
-            attachProctoringListeners();
-            startAIProctoring();
+            if (NEEDS_CAMERA) {
+                document.getElementById('proctor-video').style.display = 'block';
+            }
+            if (PROCTORING_REQS.length > 0) {
+                const statusEl = document.getElementById('proctor-status');
+                statusEl.style.display = 'block';
+                statusEl.textContent = `● Proctoring Active (${PROCTORING_REQS.length} check${PROCTORING_REQS.length !== 1 ? 's' : ''})`;
+                attachProctoringListeners();
+                startAIProctoring();
+            }
 
             showQuestion(0);
         }
 
-        async function setupCamera() {
+        async function setupMediaPermissions(needVideo, needAudio) {
             try {
-                proctorStream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240 } });
-                const video = document.getElementById('proctor-video');
-                video.srcObject = proctorStream;
-                await video.play();
+                const constraints = {
+                    video: needVideo ? { width: 320, height: 240 } : false,
+                    audio: needAudio ? true : false
+                };
+                proctorStream = await navigator.mediaDevices.getUserMedia(constraints);
+                if (needVideo) {
+                    const video = document.getElementById('proctor-video');
+                    video.srcObject = proctorStream;
+                    await video.play();
+                }
                 return true;
             } catch (e) {
-                console.error('Camera error:', e);
+                console.error('Media permission error:', e);
                 return false;
             }
         }
 
-        async function loadModels() {
+        async function setupScreenShareAndLock() {
             try {
-                if (window.blazeface) faceModel = await blazeface.load();
-            } catch (e) { console.warn('Face model error:', e); }
+                if (navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) {
+                    screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+                    const screenTrack = screenStream.getVideoTracks()[0];
+                    if (screenTrack) {
+                        screenTrack.addEventListener('ended', () => {
+                            if (!violationSubmitted) {
+                                triggerViolationSubmit('screen_sharing_stopped');
+                            }
+                        });
+                    }
+                }
+            } catch (e) {
+                console.warn('Screen share prompt declined or unavailable:', e);
+                return false;
+            }
 
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().catch(e => console.warn(e));
+            }
+            return true;
+        }
+
+        async function loadModels() {
+            if (NEEDS_FACE_MODEL) {
+                try {
+                    if (window.blazeface) faceModel = await blazeface.load();
+                } catch (e) { console.warn('Face model error:', e); }
+            }
+
+            if (NEEDS_OBJECT_MODEL) {
+                try {
+                    if (window.cocoSsd) objectModel = await cocoSsd.load();
+                } catch (e) { console.warn('Object model error:', e); }
+            }
+        }
+
+        function evaluateFrameLighting(video) {
             try {
-                if (window.cocoSsd) objectModel = await cocoSsd.load();
-            } catch (e) { console.warn('Object model error:', e); }
+                if (!lightingCanvas) {
+                    lightingCanvas = document.createElement('canvas');
+                    lightingCanvas.width = 80;
+                    lightingCanvas.height = 60;
+                    lightingCtx = lightingCanvas.getContext('2d', { willReadFrequently: true });
+                }
+                lightingCtx.drawImage(video, 0, 0, 80, 60);
+                const data = lightingCtx.getImageData(0, 0, 80, 60).data;
+                let totalLum = 0;
+                const pixelCount = data.length / 4;
+                for (let i = 0; i < data.length; i += 4) {
+                    totalLum += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+                }
+                const avgLum = totalLum / pixelCount;
+                return { ok: avgLum >= 35 && avgLum <= 245, avgLum: avgLum };
+            } catch (e) {
+                return { ok: true, avgLum: 120 };
+            }
         }
 
         function startAIProctoring() {
@@ -382,64 +612,157 @@
 
                 const status = document.getElementById('proctor-status');
 
-                // 1. Face Monitoring (multiple persons / no person)
-                if (faceModel) {
+                // 1. Working webcam check (if working_webcam or camera_mic_permission selected)
+                if ((hasProctorReq('working_webcam') || hasProctorReq('camera_mic_permission')) && proctorStream) {
+                    const vTracks = proctorStream.getVideoTracks();
+                    if (!vTracks.length || vTracks[0].readyState !== 'live' || !vTracks[0].enabled) {
+                        status.textContent = '⚠ Webcam Disconnected';
+                        status.classList.add('warn');
+                        triggerViolationSubmit('webcam_disconnected_or_disabled');
+                        return;
+                    }
+                }
+
+                // 2. Microphone check (only if microphone_required or camera_mic_permission selected)
+                if ((hasProctorReq('microphone_required') || hasProctorReq('camera_mic_permission')) && proctorStream) {
+                    const aTracks = proctorStream.getAudioTracks();
+                    if (!aTracks.length || aTracks[0].readyState !== 'live' || !aTracks[0].enabled) {
+                        status.textContent = '⚠ Microphone Disconnected/Muted';
+                        status.classList.add('warn');
+                        triggerViolationSubmit('microphone_disconnected_or_muted');
+                        return;
+                    }
+                }
+
+                // 3. Good lighting check (only if good_lighting selected)
+                if (NEEDS_LIGHTING_CHECK && NEEDS_CAMERA && video.readyState >= 2) {
+                    const light = evaluateFrameLighting(video);
+                    if (!light.ok) {
+                        badLightingCount++;
+                        status.textContent = light.avgLum < 35
+                            ? '⚠ Poor Lighting: Too Dark'
+                            : '⚠ Strong Backlighting Detected';
+                        status.classList.add('warn');
+                        if (badLightingCount >= 5) {
+                            triggerViolationSubmit('lighting_requirement_violation');
+                            return;
+                        }
+                    } else {
+                        badLightingCount = 0;
+                    }
+                }
+
+                // 4. Face Monitoring: no_other_people, face_visible, sitting_position
+                if (faceModel && NEEDS_CAMERA && video.readyState >= 2) {
                     try {
                         const faces = await faceModel.estimateFaces(video, false);
-                        if (faces.length > 1) {
+
+                        // Check: No other people allowed in camera view
+                        if (hasProctorReq('no_other_people') && faces.length > 1) {
                             status.textContent = '⚠ Multiple Persons Detected';
                             status.classList.add('warn');
                             triggerViolationSubmit('multiple_persons_detected');
                             return;
-                        } else if (faces.length === 0) {
-                            noFaceCount++;
-                            if (noFaceCount >= 3) {
-                                status.textContent = '⚠ Candidate Not Visible';
-                                status.classList.add('warn');
-                                triggerViolationSubmit('candidate_not_visible');
-                                return;
+                        }
+
+                        // Check: Face must remain visible throughout the test
+                        if (hasProctorReq('face_visible')) {
+                            if (faces.length === 0) {
+                                noFaceCount++;
+                                if (noFaceCount >= 3) {
+                                    status.textContent = '⚠ Candidate Face Not Visible';
+                                    status.classList.add('warn');
+                                    triggerViolationSubmit('candidate_not_visible');
+                                    return;
+                                }
+                            } else {
+                                noFaceCount = 0;
                             }
-                        } else {
-                            noFaceCount = 0;
+                        }
+
+                        // Check: Correct sitting position (face centered in camera)
+                        if (hasProctorReq('sitting_position') && faces.length === 1) {
+                            const f = faces[0];
+                            const topLeft = f.topLeft || [0, 0];
+                            const bottomRight = f.bottomRight || [0, 0];
+                            const fw = video.videoWidth || 320;
+                            const fh = video.videoHeight || 240;
+                            const cx = ((topLeft[0] + bottomRight[0]) / 2) / fw;
+                            const cy = ((topLeft[1] + bottomRight[1]) / 2) / fh;
+                            if (cx < 0.20 || cx > 0.80 || cy < 0.15 || cy > 0.85) {
+                                offCenterCount++;
+                                status.textContent = '⚠ Please Center Your Face in Camera';
+                                status.classList.add('warn');
+                                if (offCenterCount >= 5) {
+                                    triggerViolationSubmit('incorrect_sitting_position');
+                                    return;
+                                }
+                            } else {
+                                offCenterCount = 0;
+                            }
                         }
                     } catch (e) {}
                 }
 
-                // 2. Object & Mobile Phone Monitoring
-                if (objectModel) {
+                // 5. Object Monitoring: phone_restricted, headphones_restricted, no_other_people
+                if (objectModel && NEEDS_CAMERA && video.readyState >= 2) {
                     try {
                         const objects = await objectModel.detect(video);
+                        let personCount = 0;
                         for (let obj of objects) {
                             const label = (obj.class || '').toLowerCase();
-                            if (label.includes('cell phone') || label.includes('phone') || label.includes('mobile') || label.includes('remote') || label.includes('laptop')) {
-                                status.textContent = `⚠ ${obj.class} Detected`;
-                                status.classList.add('warn');
-                                triggerViolationSubmit(`device_detected_${label.replace(/\s+/g, '_')}`);
-                                return;
+                            if (label === 'person') personCount++;
+
+                            // Check: Phone/secondary devices restricted
+                            if (hasProctorReq('phone_restricted')) {
+                                if (label.includes('cell phone') || label.includes('phone') || label.includes('mobile') || label.includes('remote') || label.includes('laptop')) {
+                                    status.textContent = `⚠ ${obj.class} Detected`;
+                                    status.classList.add('warn');
+                                    triggerViolationSubmit(`device_detected_${label.replace(/\s+/g, '_')}`);
+                                    return;
+                                }
                             }
+
+                            // Check: Headphones/earphones restricted
+                            if (hasProctorReq('headphones_restricted')) {
+                                if (label.includes('headphone') || label.includes('earphone') || label.includes('headset')) {
+                                    status.textContent = '⚠ Headphones/Earphones Detected';
+                                    status.classList.add('warn');
+                                    triggerViolationSubmit('headphones_detected');
+                                    return;
+                                }
+                            }
+                        }
+                        if (hasProctorReq('no_other_people') && personCount > 1) {
+                            status.textContent = '⚠ Multiple Persons Detected';
+                            status.classList.add('warn');
+                            triggerViolationSubmit('multiple_persons_detected');
+                            return;
                         }
                     } catch (e) {}
                 }
 
-                status.textContent = '● AI Proctoring Active';
+                status.textContent = `● Proctoring Active (${PROCTORING_REQS.length} check${PROCTORING_REQS.length !== 1 ? 's' : ''})`;
                 status.classList.remove('warn');
             }, 1800);
         }
 
         // ============================================================
-        // Event Listeners: Screenshots, Alt+Tab, Copy/Paste, Fullscreen
+        // Event Listeners: Screen Sharing / Secure Browser & Shortcuts
         // ============================================================
         function attachProctoringListeners() {
-            document.addEventListener('visibilitychange', onVisibilityChange);
-            window.addEventListener('blur', onWindowBlur);
-            document.addEventListener('fullscreenchange', onFullscreenChange);
+            if (NEEDS_SCREEN_SHARE) {
+                document.addEventListener('visibilitychange', onVisibilityChange);
+                window.addEventListener('blur', onWindowBlur);
+                document.addEventListener('fullscreenchange', onFullscreenChange);
 
-            document.addEventListener('copy', blockEvent);
-            document.addEventListener('cut', blockEvent);
-            document.addEventListener('paste', blockEvent);
-            document.addEventListener('contextmenu', blockEvent);
-            document.addEventListener('keydown', blockShortcuts, true);
-            document.addEventListener('keyup', detectScreenshotKey, true);
+                document.addEventListener('copy', blockEvent);
+                document.addEventListener('cut', blockEvent);
+                document.addEventListener('paste', blockEvent);
+                document.addEventListener('contextmenu', blockEvent);
+                document.addEventListener('keydown', blockShortcuts, true);
+                document.addEventListener('keyup', detectScreenshotKey, true);
+            }
         }
 
         function blockEvent(e) {
@@ -448,10 +771,10 @@
         }
 
         function blockShortcuts(e) {
+            if (!NEEDS_SCREEN_SHARE) return;
             const key = (e.key || '').toLowerCase();
             const isCtrlOrCmd = e.ctrlKey || e.metaKey;
 
-            // Screenshot detection via key combo (PrtScn, Win+Shift+S, Cmd+Shift+3/4/5)
             if (key === 'printscreen' || key === 'prtsc' || (isCtrlOrCmd && e.shiftKey && ['s', '3', '4', '5'].includes(key))) {
                 e.preventDefault();
                 e.stopPropagation();
@@ -475,6 +798,7 @@
         }
 
         function detectScreenshotKey(e) {
+            if (!NEEDS_SCREEN_SHARE) return;
             const key = (e.key || '').toLowerCase();
             if (key === 'printscreen' || key === 'prtsc') {
                 if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -485,19 +809,19 @@
         }
 
         function onVisibilityChange() {
-            if (document.hidden && !violationSubmitted) {
+            if (NEEDS_SCREEN_SHARE && document.hidden && !violationSubmitted) {
                 triggerViolationSubmit('tab_switch_or_minimized');
             }
         }
 
         function onWindowBlur() {
-            if (!violationSubmitted) {
+            if (NEEDS_SCREEN_SHARE && !violationSubmitted) {
                 triggerViolationSubmit('window_lost_focus');
             }
         }
 
         function onFullscreenChange() {
-            if (!document.fullscreenElement && !violationSubmitted && document.getElementById('test-form').style.display !== 'none') {
+            if (NEEDS_SCREEN_SHARE && !document.fullscreenElement && !violationSubmitted && document.getElementById('test-form').style.display !== 'none') {
                 triggerViolationSubmit('exited_fullscreen_mode');
             }
         }
@@ -505,6 +829,7 @@
         function stopProctoring() {
             if (proctorInterval) clearInterval(proctorInterval);
             if (proctorStream) proctorStream.getTracks().forEach(t => t.stop());
+            if (screenStream) screenStream.getTracks().forEach(t => t.stop());
         }
 
         function triggerViolationSubmit(reason) {
@@ -552,8 +877,10 @@
 
         function initEditor(idx) {
             const container = document.getElementById('editor-' + idx);
+            const sc = window.starterCode && window.starterCode[idx];
+            const initialCode = typeof sc === 'string' ? sc : (sc ? (sc['python'] || Object.values(sc)[0] || '') : '');
             const editor = monaco.editor.create(container, {
-                value: window.starterCode[idx]['python'],
+                value: initialCode,
                 language: 'python',
                 theme: 'vs-dark',
                 automaticLayout: true,
@@ -585,11 +912,28 @@
             const lang = select.value;
             const monacoLangMap = { python: 'python', javascript: 'javascript', java: 'java', cpp: 'cpp', c: 'c' };
             const editor = editors[idx];
-            if (editor) {
-                editor.setValue(window.starterCode[idx][lang]);
-                monaco.editor.setModelLanguage(editor.getModel(), monacoLangMap[lang]);
+            if (editor && window.starterCode && window.starterCode[idx]) {
+                const codeForLang = window.starterCode[idx][lang] || '';
+                editor.setValue(codeForLang);
+                monaco.editor.setModelLanguage(editor.getModel(), monacoLangMap[lang] || 'python');
             }
             document.getElementById('language_' + idx).value = lang;
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function formatVal(v) {
+            if (v === null || v === undefined) return '<span style="color:#64748b;">None</span>';
+            if (typeof v === 'object') return escapeHtml(JSON.stringify(v));
+            return escapeHtml(String(v));
         }
 
         async function runSampleTestCases(index) {
@@ -604,7 +948,7 @@
             const resultsBox = document.getElementById('test-results-' + index);
 
             if (!resultsBox) return;
-            resultsBox.innerHTML = '<div style="color:#c2410c; font-size:13px; font-weight:700;">Executing code on Piston sandbox server... ⏳</div>';
+            resultsBox.innerHTML = '<div style="color:#c2410c; font-size:13px; font-weight:700;">Executing code on sandbox... ⏳</div>';
 
             try {
                 const res = await fetch('/api/run-sample-tests', {
@@ -620,6 +964,11 @@
                 const data = await res.json();
                 const results = data.results || [];
 
+                if (results.length === 0) {
+                    resultsBox.innerHTML = '<div style="color:#64748b; font-size:12.5px; padding:8px;">No sample test cases available to run.</div>';
+                    return;
+                }
+
                 resultsBox.innerHTML = '';
                 results.forEach((r, i) => {
                     const passBadge = r.passed 
@@ -632,14 +981,16 @@
                                 <strong>Sample Case ${i + 1}</strong>
                                 ${passBadge}
                             </div>
-                            <div><strong>Input:</strong> ${JSON.stringify(r.input)}</div>
-                            <div><strong>Expected:</strong> ${JSON.stringify(r.expected_output)}</div>
-                            <div><strong>Your Output:</strong> ${JSON.stringify(r.actual_output)}</div>
+                            <div><strong>Input:</strong> ${escapeHtml(JSON.stringify(r.input))}</div>
+                            <div><strong>Expected:</strong> ${escapeHtml(JSON.stringify(r.expected_output))}</div>
+                            <div><strong>Your Output:</strong> <span style="font-weight:700; color:${r.passed ? '#15803d' : '#b91c1c'};">${formatVal(r.actual_output)}</span></div>
+                            ${r.user_stdout ? `<div style="margin-top:6px; color:#475569;"><strong>Console stdout:</strong><pre style="margin:2px 0 0 0; background:#f8fafc; border:1px solid #e2e8f0; color:#334155; padding:6px 10px; border-radius:4px; font-size:11.5px; white-space:pre-wrap;">${escapeHtml(r.user_stdout)}</pre></div>` : ''}
+                            ${r.error ? `<div style="margin-top:6px; color:#b91c1c;"><strong>Error / Stderr:</strong><pre style="margin:2px 0 0 0; background:#fef2f2; border:1px solid #fecaca; color:#991b1b; padding:6px 10px; border-radius:4px; font-size:11.5px; white-space:pre-wrap;">${escapeHtml(r.error)}</pre></div>` : ''}
                         </div>
                     `;
                 });
             } catch(e) {
-                resultsBox.innerHTML = '<div style="color:#dc2626; font-size:13px;">Error running code: ' + e + '</div>';
+                resultsBox.innerHTML = '<div style="color:#dc2626; font-size:13px;">Error running code: ' + escapeHtml(e) + '</div>';
             }
         }
 
@@ -648,7 +999,7 @@
 
             // Ensure student name is synced
             const nameInput = document.getElementById('respondent_name_input');
-            const hiddenName = document.getElementById('respondent_name');
+            const hiddenName = document.getElementById('respondent_name_hidden') || document.getElementById('respondent_name');
             if (nameInput && hiddenName && nameInput.value.trim()) {
                 hiddenName.value = nameInput.value.trim();
             }

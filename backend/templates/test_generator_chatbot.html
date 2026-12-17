@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Generator Chatbot</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 0 auto; background: #f0f2f5; }
+        #chat-window { padding: 20px; }
+        .bubble { max-width: 75%; padding: 10px 14px; border-radius: 14px; margin-bottom: 10px; line-height: 1.4; font-size: 14px; white-space: pre-wrap; }
+        .bot { background: white; border: 1px solid #ddd; align-self: flex-start; margin-right: auto; }
+        .user { background: #2563eb; color: white; margin-left: auto; }
+        .row { display: flex; }
+        .options { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .option-btn { background: white; border: 1px solid #2563eb; color: #2563eb; padding: 8px 14px; border-radius: 20px; cursor: pointer; font-size: 13px; }
+        .option-btn:hover { background: #2563eb; color: white; }
+        #input-row { display: flex; padding: 12px; background: white; border-top: 1px solid #ddd; position: sticky; bottom: 0; }
+        #input-row input { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 20px; font-size: 14px; }
+        #input-row button { margin-left: 8px; padding: 10px 18px; background: #2563eb; color: white; border: none; border-radius: 20px; cursor: pointer; }
+        #file-row { padding: 12px; background: white; border-top: 1px solid #ddd; }
+        #file-row input[type=file] { flex: 1; }
+        #file-row button { margin-left: 8px; padding: 10px 18px; background: #2563eb; color: white; border: none; border-radius: 20px; cursor: pointer; }
+        .link-text { color: #2563eb; word-break: break-all; }
+
+        #paper-container { background: white; margin: 20px; padding: 24px; border-radius: 10px; box-shadow: 0 1px 6px rgba(0,0,0,0.1); }
+        .paper-header { text-align: center; margin-bottom: 20px; }
+        .paper-header h2 { margin: 4px 0; }
+        .unit-block { margin-bottom: 22px; }
+        .unit-block h4 { border-bottom: 2px solid #2563eb; padding-bottom: 4px; color: #1d4ed8; }
+
+        .q-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+        .q-tag { font-size: 11px; background: #eef2ff; color: #4338ca; padding: 2px 8px; border-radius: 10px; white-space: nowrap; margin-top: 8px; }
+
+        /* --- edit icon + inline edit panel --- */
+        .q-content { flex: 1; }
+        .q-display { display: flex; align-items: flex-start; gap: 8px; }
+        .q-display-text { flex: 1; padding: 8px; border: 1px solid transparent; border-radius: 6px; font-size: 14px; line-height: 1.4; }
+        .edit-icon-btn { background: none; border: none; cursor: pointer; font-size: 14px; padding: 6px 8px; border-radius: 6px; color: #6b7280; flex-shrink: 0; }
+        .edit-icon-btn:hover { background: #eef2ff; color: #2563eb; }
+
+        .q-edit-panel { display: none; flex-direction: column; gap: 6px; border: 1px solid #c7d2fe; border-radius: 8px; padding: 10px; background: #f8f9ff; }
+        .q-edit-panel.open { display: flex; }
+        .q-edit-panel textarea.q-text { width: 100%; min-height: 60px; border: 1px solid #ddd; border-radius: 6px; padding: 8px; font-size: 14px; font-family: Arial, sans-serif; resize: vertical; box-sizing: border-box; }
+        .prompt-row { display: flex; gap: 6px; }
+        .prompt-row input { flex: 1; padding: 7px 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 13px; }
+        .prompt-hint { font-size: 11px; color: #888; }
+        .edit-actions { display: flex; gap: 6px; justify-content: flex-end; }
+
+        .small-btn { font-size: 12px; padding: 6px 10px; border-radius: 6px; border: 1px solid #ccc; background: #f9f9f9; cursor: pointer; }
+        .small-btn:hover { background: #f0f0f0; }
+        .small-btn.primary { background: #2563eb; color: white; border-color: #2563eb; }
+        .small-btn.primary:hover { background: #1d4ed8; }
+        .small-btn.ghost { background: transparent; }
+
+        .or-divider { text-align: center; font-weight: bold; color: #999; margin: 8px 0; }
+        #download-btn { margin-top: 16px; padding: 10px 20px; background: #16a34a; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
+
+        @media print {
+            @page { margin: 12mm; }
+            html, body {
+                height: auto !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #fff !important;
+                max-width: 100% !important;
+            }
+            #chat-window, #file-row, #input-row, #download-btn, .edit-icon-btn, .q-edit-panel {
+                display: none !important;
+            }
+            #paper-container {
+                display: block !important;
+                position: static !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+                page-break-before: avoid !important;
+                break-before: avoid !important;
+            }
+            .paper-header {
+                margin-bottom: 10px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+            .unit-block {
+                page-break-before: auto !important;
+                break-before: auto !important;
+                page-break-inside: auto !important;
+                break-inside: auto !important;
+            }
+            .unit-block h4 {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+            .q-row {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="chat-window"></div>
+    <div id="paper-container" style="display:none;"></div>
+
+    <div id="file-row" style="display:none;">
+        <input type="file" id="syllabus-file-input" accept="application/pdf">
+        <button onclick="submitSyllabusFile()">Upload</button>
+    </div>
+
+    <div id="input-row" style="display:none;">
+        <input type="text" id="user-input" placeholder="Type here...">
+        <button onclick="sendPrompt()">Send</button>
+    </div>
+
+    <script>
+        const chatWindow = document.getElementById('chat-window');
+        let pendingAction = null;
+        let currentPaper = null;
+        let questionCounter = 0; // gives each rendered question row a unique DOM id
+
+        let syllabusState = {
+            department: null, course_code: null, course_id: null, course_name: null,
+            program: null, semester: null, upload_id: null, units: null,
+            unit3_topics: null, pendingExamMode: null,
+        };
+
+        function addBubble(text, sender) {
+            const row = document.createElement('div');
+            row.className = 'row';
+            row.style.justifyContent = sender === 'user' ? 'flex-end' : 'flex-start';
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble ' + sender;
+            bubble.innerHTML = text;
+            row.appendChild(bubble);
+            chatWindow.appendChild(row);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        function addOptions(options) {
+            const wrap = document.createElement('div');
+            wrap.className = 'options';
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = opt.label;
+                btn.onclick = () => handleOption(opt.action, opt.value);
+                wrap.appendChild(btn);
+            });
+            chatWindow.appendChild(wrap);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        function showInputRow(placeholder) {
+            document.getElementById('file-row').style.display = 'none';
+            const row = document.getElementById('input-row');
+            row.style.display = 'flex';
+            const input = document.getElementById('user-input');
+            input.placeholder = placeholder;
+            input.value = '';
+            input.focus();
+        }
+        function hideInputRow() { document.getElementById('input-row').style.display = 'none'; }
+        function showFileRow() { document.getElementById('input-row').style.display = 'none'; document.getElementById('file-row').style.display = 'flex'; }
+        function hideFileRow() { document.getElementById('file-row').style.display = 'none'; }
+
+        function showMainMenu() {
+            document.getElementById('paper-container').style.display = 'none';
+            addBubble("Hi! What would you like to do?", 'bot');
+            addOptions([
+                { label: "🧪 Generate a new test", action: "generate" },
+                { label: "📚 Generate from Syllabus", action: "syllabus" },
+                { label: "📊 View my scores", action: "scores" },
+            ]);
+        }
+
+        function handleOption(action, value) {
+            if (action === 'generate') {
+                addBubble("Sure! What kind of test do you want? (e.g. '5 coding questions for Amazon on arrays')", 'bot');
+                pendingAction = 'generate';
+                showInputRow("Type your test request...");
+            } else if (action === 'scores') {
+                fetchScores();
+            } else if (action === 'menu') {
+                resetSyllabusState();
+                showMainMenu();
+            } else if (action === 'syllabus') {
+                startSyllabusFlow();
+            } else if (action === 'edit_header') {
+                showHeaderInputForm();
+            } else if (action === 're_upload') {
+                resetSyllabusState();
+                startSyllabusFlow();
+            } else if (action === 'exam_CIA1') {
+                askUnit3Boundary('end');
+            } else if (action === 'exam_CIA2') {
+                askUnit3Boundary('start');
+            } else if (action === 'exam_SEM') {
+                generatePaper('SEM', {});
+            } else if (action === 'pick_boundary_topic') {
+                handleBoundaryTopicPicked(value);
+            }
+        }
+
+        function resetSyllabusState() {
+            syllabusState = {
+                department: null, course_code: null, course_id: null, course_name: null,
+                program: null, semester: null, upload_id: null, units: null,
+                unit3_topics: null, pendingExamMode: null
+            };
+            pendingAction = null;
+            currentPaper = null;
+            hideFileRow();
+            hideInputRow();
+            const paperContainer = document.getElementById('paper-container');
+            if (paperContainer) {
+                paperContainer.style.display = 'none';
+                paperContainer.innerHTML = '';
+            }
+        }
+
+        function startSyllabusFlow() {
+            resetSyllabusState();
+            addBubble("Welcome to the <strong>Question Paper Generator</strong>! 📄<br><br>Please upload your syllabus PDF document to extract the curriculum units, then enter the header details (Department, Semester, Course Code, and Course Title) for your question paper.", 'bot');
+            showFileRow();
+        }
+
+        function showHeaderInputForm() {
+            hideInputRow();
+            hideFileRow();
+            pendingAction = 'syllabus_header_form';
+
+            const curDept = syllabusState.department || '';
+            const curSem = syllabusState.semester || '';
+            const curCode = syllabusState.course_code || '';
+            const curTitle = syllabusState.course_name || '';
+
+            const optionsEl = document.getElementById('options');
+            if (!optionsEl) return;
+            optionsEl.innerHTML = `
+                <div id="header-details-form" style="width: 100%; background: #fff; border: 1.5px solid #e7e5e4; border-radius: 14px; padding: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.05); margin-top: 6px;">
+                    <div style="font-weight: 700; font-size: 14px; color: #1c1917; margin-bottom: 12px;">
+                        📋 Enter Question Paper Header Details
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
+                        <div>
+                            <label style="display: block; font-size: 12px; font-weight: 700; color: #44403c; margin-bottom: 4px;">Department *</label>
+                            <input id="header-input-department" type="text" value="${curDept.replace(/"/g, '&quot;')}" placeholder="e.g., B.E (AI & DS) / B.TECH (IT)" style="width: 100%; padding: 9px 12px; border: 1px solid #d6d3d1; border-radius: 8px; font-size: 13px; box-sizing: border-box;">
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 12px; font-weight: 700; color: #44403c; margin-bottom: 4px;">Semester *</label>
+                            <input id="header-input-semester" type="text" value="${curSem.replace(/"/g, '&quot;')}" placeholder="e.g., Semester V" style="width: 100%; padding: 9px 12px; border: 1px solid #d6d3d1; border-radius: 8px; font-size: 13px; box-sizing: border-box;">
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 12px; font-weight: 700; color: #44403c; margin-bottom: 4px;">Course Code *</label>
+                            <input id="header-input-course-code" type="text" value="${curCode.replace(/"/g, '&quot;')}" placeholder="e.g., 23ADR507" style="width: 100%; padding: 9px 12px; border: 1px solid #d6d3d1; border-radius: 8px; font-size: 13px; box-sizing: border-box;">
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 12px; font-weight: 700; color: #44403c; margin-bottom: 4px;">Course Title *</label>
+                            <input id="header-input-course-title" type="text" value="${curTitle.replace(/"/g, '&quot;')}" placeholder="e.g., DATA VISUALIZATION" style="width: 100%; padding: 9px 12px; border: 1px solid #d6d3d1; border-radius: 8px; font-size: 13px; box-sizing: border-box;">
+                        </div>
+                    </div>
+                    <div id="header-form-error" style="display: none; color: #dc2626; font-size: 12.5px; font-weight: 600; margin-bottom: 10px;"></div>
+                    <button type="button" onclick="submitHeaderDetails()" style="background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; border: none; border-radius: 9px; padding: 10px 18px; font-size: 13.5px; font-weight: 700; cursor: pointer;">
+                        ✅ Confirm Header &amp; Proceed
+                    </button>
+                </div>
+            `;
+            const firstInput = document.getElementById('header-input-department');
+            if (firstInput) firstInput.focus();
+        }
+
+        function submitHeaderDetails() {
+            const deptEl = document.getElementById('header-input-department');
+            const semEl = document.getElementById('header-input-semester');
+            const codeEl = document.getElementById('header-input-course-code');
+            const titleEl = document.getElementById('header-input-course-title');
+            const errEl = document.getElementById('header-form-error');
+
+            const deptVal = deptEl ? deptEl.value.trim() : '';
+            const semVal = semEl ? semEl.value.trim() : '';
+            const codeVal = codeEl ? codeEl.value.trim() : '';
+            const titleVal = titleEl ? titleEl.value.trim() : '';
+
+            if (!deptVal || !semVal || !codeVal || !titleVal) {
+                if (errEl) {
+                    errEl.textContent = 'Please fill in all 4 header fields (Department, Semester, Course Code, and Course Title).';
+                    errEl.style.display = 'block';
+                }
+                return;
+            }
+
+            syllabusState.department = deptVal;
+            syllabusState.program = deptVal;
+            syllabusState.semester = semVal;
+            syllabusState.course_code = codeVal;
+            syllabusState.course_name = titleVal;
+            pendingAction = null;
+
+            const optionsEl = document.getElementById('options');
+            if (optionsEl) optionsEl.innerHTML = '';
+
+            addBubble(`<strong>Department:</strong> ${deptVal}<br><strong>Semester:</strong> ${semVal}<br><strong>Course Code:</strong> ${codeVal}<br><strong>Course Title:</strong> ${titleVal}`, 'user');
+            addBubble(
+                `✅ <strong>Header Details Confirmed:</strong><br>` +
+                `• <strong>Question Paper Code:</strong> ${codeVal}-QP<br>` +
+                `• <strong>Department &amp; Semester:</strong> ${deptVal} - ${semVal}<br>` +
+                `• <strong>Course:</strong> ${codeVal} – ${titleVal}<br><br>` +
+                `Which exam question paper would you like to generate?`,
+                'bot'
+            );
+            addOptions([
+                { label: "📝 CIA 1", action: "exam_CIA1" },
+                { label: "📝 CIA 2", action: "exam_CIA2" },
+                { label: "🎓 Semester Exam", action: "exam_SEM" },
+                { label: "✏️ Edit Header Details", action: "edit_header" },
+                { label: "📤 Re-upload Syllabus", action: "re_upload" },
+            ]);
+        }
+
+        async function submitSyllabusFile() {
+            const fileInput = document.getElementById('syllabus-file-input');
+            const file = fileInput.files ? fileInput.files[0] : null;
+            if (!file) { alert('Choose a PDF first'); return; }
+
+            addBubble(`Parsing <strong>${file.name}</strong>... extracting curriculum units ⏳`, 'bot');
+            hideFileRow();
+
+            const form = new FormData();
+            form.append('file', file);
+
+            try {
+                let res;
+                try {
+                    res = await fetch('/api/syllabus/upload', { method: 'POST', body: form });
+                } catch (networkErr) {
+                    console.warn('Initial upload attempt experienced connection glitch, retrying...', networkErr);
+                    await new Promise(r => setTimeout(r, 700));
+                    res = await fetch('/api/syllabus/upload', { method: 'POST', body: form });
+                }
+
+                const data = await res.json();
+                if (data.error || data.detail) {
+                    const errMsg = data.error || (data.detail ? JSON.stringify(data.detail) : "Failed to parse syllabus");
+                    addBubble("Error reading syllabus: " + errMsg, 'bot');
+                    showFileRow();
+                    return;
+                }
+
+                syllabusState.course_id = data.course_id;
+                syllabusState.upload_id = data.upload_id;
+                syllabusState.units = data.units;
+
+                const unitsList = (data && Array.isArray(data.units)) ? data.units : [];
+                let unitsSummary = unitsList.length > 0 
+                    ? unitsList.map(u => `• Unit ${u.unit_number || '?'}: ${u.unit_title || 'Unit'}`).join('<br>')
+                    : "• Standard 5 Units Extracted";
+
+                addBubble(`✅ <strong>Syllabus Curriculum Units Extracted:</strong><br><br>${unitsSummary}<br><br>Please enter the <strong>Department</strong>, <strong>Semester</strong>, <strong>Course Code</strong>, and <strong>Course Title</strong> below to build the question paper header:`, 'bot');
+
+                showHeaderInputForm();
+            } catch (e) {
+                addBubble("Error reading syllabus: " + e, 'bot');
+                showFileRow();
+            }
+        }
+
+        async function askUnit3Boundary(mode) {
+            let cleanTopics = [];
+            if (syllabusState.units && Array.isArray(syllabusState.units)) {
+                const u3 = syllabusState.units.find(u => Number(u.unit_number) === 3);
+                if (u3 && u3.topics && u3.topics.length > 0) {
+                    u3.topics.forEach(t => {
+                        const parts = String(t).split(/[,;\-\n]/).map(p => p.trim()).filter(p => p.length > 2);
+                        cleanTopics = cleanTopics.concat(parts);
+                    });
+                }
+            }
+
+            if (cleanTopics.length === 0) {
+                try {
+                    const res = await fetch(`/api/syllabus/course/${syllabusState.course_id}/units`);
+                    const data = await res.json();
+                    const unitsList = (data && Array.isArray(data.units)) ? data.units : [];
+                    const u3 = unitsList.find(u => Number(u.unit_number) === 3);
+                    if (u3 && u3.topics && u3.topics.length > 0) {
+                        u3.topics.forEach(t => {
+                            const parts = String(t).split(/[,;\-\n]/).map(p => p.trim()).filter(p => p.length > 2);
+                            cleanTopics = cleanTopics.concat(parts);
+                        });
+                    }
+                } catch (e) {
+                    console.warn("Could not fetch Unit 3 topics dynamically:", e);
+                }
+            }
+
+            if (cleanTopics.length === 0) {
+                cleanTopics = [
+                    "Core Foundation Concepts",
+                    "Architectural Models and Schemes",
+                    "Implementation Procedures",
+                    "Operational Workflows",
+                    "Advanced Methodologies",
+                    "System Performance Constraints"
+                ];
+            }
+
+            syllabusState.pendingExamMode = mode;
+            syllabusState.unit3_topics = cleanTopics;
+
+            if (mode === 'end') {
+                addBubble("Unit 3: Select the LAST topic to include in CIA 1 (where to stop):", 'bot');
+            } else {
+                addBubble("Unit 3: Select the FIRST topic to start from in CIA 2 (where to begin):", 'bot');
+            }
+
+            const options = cleanTopics.map(t => ({ label: t, action: "pick_boundary_topic", value: t }));
+            addOptions(options);
+        }
+
+        function handleBoundaryTopicPicked(topic) {
+            addBubble(topic, 'user');
+            if (syllabusState.pendingExamMode === 'end') {
+                addBubble(`Generating CIA1 question paper (Unit 3 up to "${topic}")...`, 'bot');
+                generatePaper('CIA1', { unit3_end_topic: topic });
+            } else {
+                addBubble(`Generating CIA2 question paper (Unit 3 from "${topic}")...`, 'bot');
+                generatePaper('CIA2', { unit3_start_topic: topic });
+            }
+        }
+
+        async function generatePaper(examType, extraFields) {
+            addBubble(`Generating official <strong>${examType}</strong> question paper for <strong>${syllabusState.course_code || ''} – ${syllabusState.course_name || ''}</strong> (${syllabusState.semester || ''})... ⏳`, 'bot');
+
+            const form = new FormData();
+            form.append('course_id', syllabusState.course_id);
+            form.append('exam_type', examType);
+            form.append('course_code', syllabusState.course_code || "");
+            form.append('course_name', syllabusState.course_name || "");
+            form.append('program', syllabusState.department || syllabusState.program || "");
+            form.append('department', syllabusState.department || syllabusState.program || "");
+            form.append('semester', syllabusState.semester || "");
+            if (extraFields) {
+                Object.keys(extraFields).forEach(k => form.append(k, extraFields[k]));
+            }
+
+            let data;
+            try {
+                const res = await fetch('/api/syllabus/generate', { method: 'POST', body: form });
+                if (!res.ok) {
+                    const text = await res.text();
+                    addBubble(`Server error (${res.status}): ${text.substring(0, 300)}`, 'bot');
+                    addOptions([{ label: "⬅️ Back to menu", action: "menu" }]);
+                    return;
+                }
+                data = await res.json();
+            } catch (e) {
+                addBubble("Request failed: " + e.message, 'bot');
+                addOptions([{ label: "⬅️ Back to menu", action: "menu" }]);
+                return;
+            }
+
+            if (data.error) {
+                addBubble("Something went wrong: " + data.error, 'bot');
+                addOptions([{ label: "⬅️ Back to menu", action: "menu" }]);
+                return;
+            }
+
+            currentPaper = data;
+            addBubble("✅ Question paper ready! See it below — tap the ✏️ next to any question to edit it or ask me to regenerate it.", 'bot');
+            addOptions([{ label: "⬅️ Back to menu", action: "menu" }]);
+            renderPaper(data);
+        }
+
+        function examTypeLabel(examType) {
+            if (examType === 'CIA1') return 'CONTINUOUS INTERNAL ASSESSMENT I – AUGUST 2026';
+            if (examType === 'CIA2') return 'CONTINUOUS INTERNAL ASSESSMENT II – OCTOBER 2026';
+            if (examType === 'SEM') return 'END SEMESTER EXAMINATIONS – NOVEMBER 2026';
+            return examType;
+        }
+
+        function buildPaperHeaderHTML(paper) {
+            const deptText = (paper.department !== undefined && paper.department !== null && String(paper.department).trim() !== '')
+                ? String(paper.department).trim()
+                : ((paper.program && String(paper.program).trim()) || (syllabusState && syllabusState.department) || '');
+            const sem = (paper.semester !== undefined && paper.semester !== null && String(paper.semester).trim() !== '')
+                ? String(paper.semester).trim()
+                : ((syllabusState && syllabusState.semester) || '');
+            const cCode = (paper.course_code !== undefined && paper.course_code !== null && String(paper.course_code).trim() !== '')
+                ? String(paper.course_code).trim()
+                : ((syllabusState && syllabusState.course_code) || '');
+            const cName = (paper.course_name !== undefined && paper.course_name !== null && String(paper.course_name).trim() !== '')
+                ? String(paper.course_name).trim()
+                : ((syllabusState && syllabusState.course_name) || '');
+            const qpCode = paper.question_paper_code || (cCode ? `${cCode}-QP` : '-QP');
+            const examTitle = paper.exam_title || examTypeLabel(paper.exam_type);
+
+            return `
+                <table style="width:100%; border:none; font-family: 'Times New Roman', serif; margin-bottom: 10px;">
+                    <tr>
+                        <td style="text-align:left; font-size:13px; font-weight:bold;">Register Number: ___________</td>
+                        <td style="text-align:right; font-size:13px; font-weight:bold;">Question Paper Code: ${qpCode}</td>
+                    </tr>
+                </table>
+                <div style="text-align:center; font-family: 'Times New Roman', serif;">
+                    <h2 style="margin:4px 0 2px 0;">KARPAGAM COLLEGE OF ENGINEERING</h2>
+                    <div style="margin:0; font-weight:bold; font-size:13px;">(Autonomous)</div>
+                    <div style="margin:0 0 6px 0; font-weight:bold; font-size:13px;">Coimbatore – 641 032</div>
+                    <p style="margin:6px 0; font-weight:bold; font-size:15px; text-transform:uppercase;">${examTitle}</p>
+                    <p style="margin:4px 0; font-weight:bold; font-size:13.5px;">${deptText} - ${sem}</p>
+                    <p style="margin:4px 0; font-weight:bold; font-size:14px;">${cCode} – ${cName}</p>
+                </div>
+                <table style="width:100%; border:none; font-family: 'Times New Roman', serif; margin-bottom: 14px;">
+                    <tr>
+                        <td style="text-align:left; font-size:13px; font-weight:bold;">Time: 3 hrs</td>
+                        <td style="text-align:right; font-size:13px; font-weight:bold;">Max. Marks: ${paper.total_marks || 100}</td>
+                    </tr>
+                </table>
+                <hr>
+            `;
+        }
+
+        function renderPaper(paper) {
+            const container = document.getElementById('paper-container');
+            container.style.display = 'block';
+            container.innerHTML = '';
+            questionCounter = 0;
+
+            const header = document.createElement('div');
+            header.className = 'paper-header';
+            header.innerHTML = buildPaperHeaderHTML(paper);
+            container.appendChild(header);
+
+            // ---- Flatten Part A across all sections, numbered continuously ----
+            const partAWrap = document.createElement('div');
+            partAWrap.className = 'unit-block';
+            partAWrap.innerHTML = '<h4>Part A</h4>';
+            let qNum = 1;
+            paper.sections.forEach((section, sIdx) => {
+                (section.two_mark_questions || []).forEach((q, qIdx) => {
+                    partAWrap.appendChild(buildQuestionRow(
+                        q.text, `CO${q.co}/K${q.k_level} (2m)`, sIdx, 'two_mark_questions', qIdx,
+                        '2 marks', section.unit_title, q.co, q.k_level, null, null, qNum
+                    ));
+                    qNum++;
+                });
+            });
+            container.appendChild(partAWrap);
+
+            // ---- Flatten Part B across all sections, numbered continuously, OR pairs ----
+            const partBWrap = document.createElement('div');
+            partBWrap.className = 'unit-block';
+            partBWrap.innerHTML = '<h4>Part B</h4>';
+            paper.sections.forEach((section, sIdx) => {
+                (section.sixteen_mark_pairs || []).forEach((pair, pIdx) => {
+                    const qLabel = qNum;
+                    ['primary', 'or_alt'].forEach((key, kIdx) => {
+                        const q = pair[key];
+                        const subWrap = document.createElement('div');
+                        subWrap.innerHTML = `<p style="font-weight:bold;margin-bottom:4px;">${qLabel}.</p>`;
+                        q.parts.forEach((part, partIdx) => {
+                            subWrap.appendChild(buildQuestionRow(
+                                part.text, `CO${q.co}/K${q.k_level} (${part.marks}m)`,
+                                sIdx, 'sixteen_mark_pairs', pIdx, `${part.marks} marks`,
+                                section.unit_title, q.co, q.k_level, key, partIdx, null
+                            ));
+                        });
+                        partBWrap.appendChild(subWrap);
+                        if (kIdx === 0) {
+                            const orDiv = document.createElement('div');
+                            orDiv.className = 'or-divider';
+                            orDiv.textContent = '— OR —';
+                            partBWrap.appendChild(orDiv);
+                        }
+                    });
+                    qNum++;
+                });
+            });
+            container.appendChild(partBWrap);
+
+            const downloadBtn = document.createElement('button');
+            downloadBtn.id = 'download-btn';
+            downloadBtn.textContent = '⬇️ Download Question Paper';
+            downloadBtn.onclick = downloadPaper;
+            container.appendChild(downloadBtn);
+        }
+
+        // Builds one question row: a display view (with an edit icon) and a
+        // hidden edit panel that opens on click. The edit panel has BOTH a
+        // free-typing textarea AND a prompt input for AI regeneration —
+        // whichever the user uses, the visible text updates.
+        function buildQuestionRow(text, tag, sIdx, listKey, qIdx, markType, unitTitle, co, kLevel, pairKey, partIdx, displayNum) {
+            questionCounter++;
+            const rowId = 'q-' + questionCounter;
+
+            const row = document.createElement('div');
+            row.className = 'q-row';
+            row.id = rowId;
+
+            if (displayNum !== null && displayNum !== undefined) {
+                const numSpan = document.createElement('div');
+                numSpan.style.fontWeight = 'bold';
+                numSpan.style.paddingTop = '8px';
+                numSpan.style.minWidth = '20px';
+                numSpan.textContent = displayNum + '.';
+                row.appendChild(numSpan);
+            }
+
+            const content = document.createElement('div');
+            content.className = 'q-content';
+
+            // --- display view ---
+            const displayView = document.createElement('div');
+            displayView.className = 'q-display';
+
+            const displayText = document.createElement('div');
+            displayText.className = 'q-display-text';
+            displayText.textContent = text;
+
+            const editIconBtn = document.createElement('button');
+            editIconBtn.className = 'edit-icon-btn';
+            editIconBtn.title = 'Edit this question';
+            editIconBtn.textContent = '✏️';
+            editIconBtn.onclick = () => toggleEditPanel(rowId);
+
+            displayView.appendChild(displayText);
+            displayView.appendChild(editIconBtn);
+
+            // --- edit panel (hidden until pencil is clicked) ---
+            const editPanel = document.createElement('div');
+            editPanel.className = 'q-edit-panel';
+
+            const textarea = document.createElement('textarea');
+            textarea.className = 'q-text';
+            textarea.value = text;
+            textarea.oninput = () => {
+                updateQuestionText(sIdx, listKey, qIdx, textarea.value, pairKey, partIdx);
+                displayText.textContent = textarea.value;
+            };
+
+            const promptRow = document.createElement('div');
+            promptRow.className = 'prompt-row';
+            const promptInput = document.createElement('input');
+            promptInput.type = 'text';
+            promptInput.placeholder = "Or tell me what to change, e.g. 'make it harder'";
+            promptInput.onkeydown = (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); regenBtn.click(); }
+            };
+            const regenBtn = document.createElement('button');
+            regenBtn.className = 'small-btn primary';
+            regenBtn.textContent = '🔄 Regenerate';
+            regenBtn.onclick = () => regenerateQuestion(
+                promptInput, textarea, displayText, sIdx, listKey, qIdx, pairKey, partIdx,
+                unitTitle, co, kLevel, markType
+            );
+            promptRow.appendChild(promptInput);
+            promptRow.appendChild(regenBtn);
+
+            const hint = document.createElement('div');
+            hint.className = 'prompt-hint';
+            hint.textContent = 'Type directly above, or give a prompt here to regenerate.';
+
+            const editActions = document.createElement('div');
+            editActions.className = 'edit-actions';
+            const doneBtn = document.createElement('button');
+            doneBtn.className = 'small-btn ghost';
+            doneBtn.textContent = 'Done';
+            doneBtn.onclick = () => toggleEditPanel(rowId);
+            editActions.appendChild(doneBtn);
+
+            editPanel.appendChild(textarea);
+            editPanel.appendChild(promptRow);
+            editPanel.appendChild(hint);
+            editPanel.appendChild(editActions);
+
+            content.appendChild(displayView);
+            content.appendChild(editPanel);
+
+            const tagSpan = document.createElement('div');
+            tagSpan.className = 'q-tag';
+            tagSpan.textContent = tag;
+
+            row.appendChild(content);
+            row.appendChild(tagSpan);
+            return row;
+        }
+
+        function toggleEditPanel(rowId) {
+            const row = document.getElementById(rowId);
+            const panel = row.querySelector('.q-edit-panel');
+            panel.classList.toggle('open');
+            if (panel.classList.contains('open')) {
+                panel.querySelector('textarea.q-text').focus();
+            }
+        }
+
+        function updateQuestionText(sIdx, listKey, qIdx, newText, pairKey, partIdx) {
+            const section = currentPaper.sections[sIdx];
+            if (listKey === 'two_mark_questions') {
+                section.two_mark_questions[qIdx].text = newText;
+            } else {
+                section.sixteen_mark_pairs[qIdx][pairKey].parts[partIdx].text = newText;
+            }
+        }
+
+        async function regenerateQuestion(promptInput, textarea, displayText, sIdx, listKey, qIdx, pairKey, partIdx, unitTitle, co, kLevel, markType) {
+            const instruction = promptInput.value.trim();
+            if (!instruction) { promptInput.focus(); return; }
+
+            const originalText = textarea.value;
+            textarea.disabled = true;
+            textarea.value = "Regenerating...";
+
+            const form = new FormData();
+            form.append('unit_title', unitTitle);
+            form.append('co_number', co);
+            form.append('k_level', kLevel);
+            form.append('original_text', originalText);
+            form.append('instruction', instruction);
+            form.append('mark_type', markType);
+
+            try {
+                const res = await fetch('/api/syllabus/regenerate-question', { method: 'POST', body: form });
+                const data = await res.json();
+                textarea.value = data.text;
+                displayText.textContent = data.text;
+                updateQuestionText(sIdx, listKey, qIdx, data.text, pairKey, partIdx);
+                promptInput.value = '';
+            } catch (e) {
+                textarea.value = originalText;
+                alert('Regenerate failed: ' + e.message);
+            } finally {
+                textarea.disabled = false;
+            }
+        }
+
+        function downloadPaper() {
+            let html = `<html><head><meta charset="utf-8"></head><body style="font-family: 'Times New Roman', serif;">`;
+            html += buildPaperHeaderHTML(currentPaper);
+
+            html += `<p><strong>Part A</strong></p><ol>`;
+            currentPaper.sections.forEach(section => {
+                (section.two_mark_questions || []).forEach(q => {
+                    html += `<li>${q.text} <em>(CO${q.co}/K${q.k_level})</em></li>`;
+                });
+            });
+            html += `</ol>`;
+
+            html += `<p><strong>Part B</strong></p>`;
+            let partACount = 0;
+            currentPaper.sections.forEach(s => partACount += (s.two_mark_questions || []).length);
+            let qNum = partACount + 1;
+
+            currentPaper.sections.forEach(section => {
+                (section.sixteen_mark_pairs || []).forEach(pair => {
+                    html += `<p><strong>${qNum}.</strong></p>`;
+                    ['primary', 'or_alt'].forEach((key, idx) => {
+                        const q = pair[key];
+                        q.parts.forEach(part => {
+                            html += `<p>${part.label} ${part.text} <em>(CO${q.co}/K${q.k_level}, ${part.marks} marks)</em></p>`;
+                        });
+                        if (idx === 0) html += `<p style="text-align:center;"><strong>OR</strong></p>`;
+                    });
+                    qNum++;
+                });
+            });
+            html += `</body></html>`;
+
+            const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `${currentPaper.course_code}_${currentPaper.exam_type}.doc`;
+            link.click();
+        }
+
+        async function fetchScores() {
+            addBubble("Fetching your scores...", 'bot');
+            const res = await fetch('/api/scores');
+            const data = await res.json();
+
+            if (!data.tests || data.tests.length === 0) {
+                addBubble("No tests created yet.", 'bot');
+            } else {
+                data.tests.forEach(test => {
+                    let msg = `<strong>${test.title}</strong>\n`;
+                    if (!test.attempts || test.attempts.length === 0) {
+                        msg += "No attempts yet.";
+                    } else {
+                        test.attempts.forEach(a => {
+                            msg += `${a.respondent_name}: ${a.score}/${a.total}\n`;
+                        });
+                    }
+                    addBubble(msg, 'bot');
+                });
+            }
+            addOptions([{ label: "⬅️ Back to menu", action: "menu" }]);
+        }
+
+        async function sendPrompt() {
+            const input = document.getElementById('user-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            addBubble(text, 'user');
+            input.value = '';
+            hideInputRow();
+
+            if (pendingAction === 'generate') {
+                addBubble("Generating your test... this can take a moment ⏳", 'bot');
+                try {
+                    const res = await fetch('/api/generate-test', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ prompt: text }),
+                    });
+                    const data = await res.json();
+                    if (data.error) {
+                        addBubble("Something went wrong: " + data.error, 'bot');
+                    } else {
+                        addBubble(`✅ Test created!\nShare this link:\n<span class="link-text">${data.link}</span>`, 'bot');
+                    }
+                } catch (e) {
+                    addBubble("Error generating test: " + e, 'bot');
+                }
+                pendingAction = null;
+                addOptions([{ label: "⬅️ Back to menu", action: "menu" }]);
+
+            } else if (pendingAction === 'syllabus_semester') {
+                handleSemesterSelected(text);
+            }
+        }
+
+        document.getElementById('user-input').addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') sendPrompt();
+        });
+
+        showMainMenu();
+    </script>
+</body>
+</html>

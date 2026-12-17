@@ -325,8 +325,9 @@
     .paper-header-official { text-align: center; margin-bottom: 24px; border-bottom: 2px solid var(--secondary); padding-bottom: 16px; }
 
     .part-section { margin-bottom: 24px; }
+    .question-block, .part-lead-group, .sixteen-pair-block { display: block; }
 
-    .q-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 12px; border-bottom: 1px dashed var(--line); padding-bottom: 8px; }
+    .q-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 12px; border-bottom: 1px dashed var(--line); padding-bottom: 8px; page-break-inside: avoid; break-inside: avoid; }
     .q-tag { font-size: 11.5px; font-weight: 800; color: var(--secondary); white-space: nowrap; text-align: right; margin-left: auto; padding: 3px 8px; border-radius: 4px; border: 1px solid var(--line); background: var(--bg-section); flex-shrink: 0; }
     .q-content { flex: 1; }
     .q-display { display: flex; align-items: flex-start; gap: 8px; }
@@ -351,24 +352,195 @@
 
     /* ---------------- PRINT ONLY QUESTION PAPER ---------------- */
     @media print {
-        body * { visibility: hidden !important; }
-        #paper-container, #paper-container * { visibility: visible !important; }
-        #paper-container {
-            position: absolute !important;
-            left: 0 !important;
-            top: 0 !important;
-            width: 100% !important;
+        @page {
+            size: A4 portrait;
+            margin: 10mm 12mm;
+        }
+        html, body {
+            height: auto !important;
+            min-height: 0 !important;
             margin: 0 !important;
-            padding: 0 10px !important;
+            padding: 0 !important;
+            background: #fff !important;
+            border: none !important;
+            overflow: visible !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        #download-btn,
+        #paper-ai-edit-bar,
+        .edit-icon-btn,
+        .q-edit-panel,
+        .kce-top-bar,
+        #masthead,
+        #tab-nav,
+        .panel-header,
+        .chat-panel,
+        #view-home,
+        #view-generate,
+        #view-scores,
+        #view-history {
+            display: none !important;
+        }
+        #view-root,
+        #view-syllabus {
+            display: block !important;
+            position: static !important;
+            max-width: 100% !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: visible !important;
+        }
+        #paper-container {
+            display: block !important;
+            position: static !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            margin: 0 !important;
+            padding: 0 4px !important;
             border: none !important;
             box-shadow: none !important;
             background: #fff !important;
+            page-break-before: avoid !important;
+            break-before: avoid !important;
         }
-        #download-btn, .edit-icon-btn, .q-edit-panel, .kce-top-bar, #masthead, #tab-nav, .panel-header, .chat-panel {
-            display: none !important;
+        .paper-header-official {
+            margin-bottom: 6px !important;
+            padding-bottom: 2px !important;
+            border-bottom: none !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+            page-break-after: avoid !important;
+            break-after: avoid !important;
         }
-        .q-row { border-bottom: none !important; page-break-inside: avoid; }
-        .part-section { page-break-inside: avoid; }
+        .paper-header-official > div:first-child {
+            margin-bottom: 4px !important;
+            font-size: 12px !important;
+        }
+        .paper-header-official > div:nth-child(2) {
+            margin-bottom: 6px !important;
+            line-height: 1.28 !important;
+        }
+        .paper-header-official img {
+            height: 40px !important;
+            margin-bottom: 2px !important;
+        }
+        .paper-header-official > div:last-child {
+            margin-bottom: 6px !important;
+            padding-bottom: 4px !important;
+            font-size: 12.5px !important;
+        }
+        .part-section,
+        .part-a-section,
+        .part-b-section {
+            display: block !important;
+            margin-top: 8px !important;
+            margin-bottom: 8px !important;
+            page-break-before: auto !important;
+            break-before: auto !important;
+            page-break-inside: auto !important;
+            break-inside: auto !important;
+            page-break-after: auto !important;
+            break-after: auto !important;
+        }
+        .part-banner {
+            margin-bottom: 6px !important;
+            padding: 5px 12px !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+            page-break-after: avoid !important;
+            break-after: avoid !important;
+        }
+        .q-col-header {
+            margin-bottom: 6px !important;
+            padding: 3px 4px 4px 4px !important;
+            font-size: 11px !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+            page-break-after: avoid !important;
+            break-after: avoid !important;
+        }
+        /* Keep section banner + column header + first question together so a part header
+           or Q11 never starts at the bottom of a page unless Q11 fits completely */
+        .part-lead-group,
+        .part-a-lead-group,
+        .part-b-lead-group {
+            display: block !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+            page-break-before: auto !important;
+            break-before: auto !important;
+            page-break-after: auto !important;
+            break-after: auto !important;
+        }
+        /* Every individual question (2-mark and 16-mark including subdivided a/b parts)
+           stays intact on a single page and moves as a whole to the next page if it cannot fit */
+        .question-block,
+        .two-mark-question-block,
+        .primary-question-block,
+        .or-question-block {
+            display: block !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+            page-break-before: auto !important;
+            break-before: auto !important;
+            page-break-after: auto !important;
+            break-after: auto !important;
+            margin-bottom: 2px !important;
+        }
+        .sixteen-pair-block {
+            display: block !important;
+            margin-bottom: 10px !important;
+            page-break-before: auto !important;
+            break-before: auto !important;
+            page-break-inside: auto !important;
+            break-inside: auto !important;
+            page-break-after: auto !important;
+            break-after: auto !important;
+        }
+        .q-row {
+            margin-bottom: 4px !important;
+            padding-bottom: 2px !important;
+            gap: 8px !important;
+            border-bottom: none !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
+        .q-display-text {
+            padding: 1px 4px !important;
+            font-size: 12.5px !important;
+            line-height: 1.35 !important;
+        }
+        .q-num {
+            font-size: 12.5px !important;
+            min-width: 54px !important;
+            padding-top: 1px !important;
+        }
+        .q-marks {
+            font-size: 12.5px !important;
+            min-width: 40px !important;
+            padding-top: 1px !important;
+        }
+        .q-tag {
+            font-size: 10.5px !important;
+            min-width: 72px !important;
+            padding: 1px 5px !important;
+            margin-top: 1px !important;
+        }
+        .or-divider {
+            margin: 4px 0 !important;
+            font-size: 12.5px !important;
+            page-break-before: auto !important;
+            break-before: auto !important;
+            page-break-after: avoid !important;
+            break-after: avoid !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
     }
 
     /* ---------------- SCORES & HISTORY DASHBOARD ---------------- */
@@ -379,21 +551,27 @@
     .attempt-row:first-of-type { border-top: none; }
     .attempt-score { font-weight: 800; color: var(--primary); }
     .no-attempts { font-size: 12.5px; color: var(--ink-muted); font-style: italic; }
+
+    /* ---------------- LOADING / PROGRESS INDICATOR ---------------- */
+    .loading-spinner {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 2.5px solid rgba(193, 101, 46, 0.25);
+        border-top-color: var(--primary);
+        border-radius: 50%;
+        animation: kce-spin 0.75s linear infinite;
+        vertical-align: middle;
+        margin-right: 8px;
+    }
+    @keyframes kce-spin {
+        to { transform: rotate(360deg); }
+    }
 </style>
 </head>
 <body>
 
-    <!-- TOP INSTITUTION BAR -->
-    <div class="kce-top-bar">
-        <div class="kce-top-left">
-            <a class="kce-contact-item" href="tel:914222619005">📞 <span>+91 - 422 2619005</span></a>
-            <a class="kce-contact-item" href="mailto:info@kce.ac.in">✉ <span>info@kce.ac.in</span></a>
-        </div>
-        <div class="kce-top-right">
-            <div class="tnea-badge"><span>TNEA CODE</span> 2710</div>
-            <a class="admission-btn" href="https://admission.kce.ac.in/" target="_blank">Admission Open</a>
-        </div>
-    </div>
+
 
     <!-- MAIN BRANDING HEADER WITH 100% VISIBLE LOGO -->
     <div id="masthead">
@@ -425,25 +603,7 @@
     <!-- MAIN CONTENT CONTAINER -->
     <div id="view-root">
 
-        <!-- HERO STATS STRIP (#EFEDE5) -->
-        <div class="kce-hero-stats">
-            <div class="stat-item">
-                <div class="stat-val">1544+</div>
-                <div class="stat-lbl">Placements</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-val">232+</div>
-                <div class="stat-lbl">Recruiters</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-val">43 LPA</div>
-                <div class="stat-lbl">Max Package</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-val">NAAC A+</div>
-                <div class="stat-lbl">Accredited</div>
-            </div>
-        </div>
+
 
         <!-- ===================== HOME ===================== -->
         <section id="view-home" class="view active">
@@ -481,6 +641,73 @@
                 <button class="back-btn" onclick="goHome()">← Home</button>
                 <h2>🧪 Generate a Test</h2>
             </div>
+
+            <!-- PROCTORING REQUIREMENTS CHECKLIST -->
+            <div id="proctoring-checklist-panel" style="background: #ffffff; border: 1.5px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.04);">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft);">
+                    <div>
+                        <div style="font-size: 14.5px; font-weight: 800; color: var(--secondary); display: flex; align-items: center; gap: 8px;">
+                            <span>🛡️ Proctoring Requirements Checklist</span>
+                            <span id="proctor-selected-count" style="font-size: 11.5px; font-weight: 700; background: var(--bg-section); color: var(--primary); border: 1px solid var(--line); padding: 2px 8px; border-radius: 12px;">0 selected</span>
+                        </div>
+                        <div style="font-size: 12px; color: var(--ink-muted); margin-top: 2px;">
+                            Select only the proctoring rules and permissions you want enforced for this test (none forced by default).
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 6px;">
+                        <button type="button" class="small-btn" onclick="toggleAllProctoringOptions(true)">Select All</button>
+                        <button type="button" class="small-btn ghost" onclick="toggleAllProctoringOptions(false)">Clear All</button>
+                    </div>
+                </div>
+
+                <div id="proctoring-options-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 8px 14px;">
+                    <label class="proctor-opt-item" style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--ink); cursor: pointer; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line-soft); background: #fafaf8;">
+                        <input type="checkbox" class="proctor-req-checkbox" value="working_webcam" data-label="Working webcam required" onchange="updateProctorCountBadge()" style="margin-top: 2px; accent-color: var(--primary);">
+                        <span>Working webcam required</span>
+                    </label>
+                    <label class="proctor-opt-item" style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--ink); cursor: pointer; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line-soft); background: #fafaf8;">
+                        <input type="checkbox" class="proctor-req-checkbox" value="good_lighting" data-label="Good lighting required (face clearly visible, no strong backlighting)" onchange="updateProctorCountBadge()" style="margin-top: 2px; accent-color: var(--primary);">
+                        <span>Good lighting required (face clearly visible, no strong backlighting)</span>
+                    </label>
+                    <label class="proctor-opt-item" style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--ink); cursor: pointer; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line-soft); background: #fafaf8;">
+                        <input type="checkbox" class="proctor-req-checkbox" value="face_visible" data-label="Face must remain visible throughout the test" onchange="updateProctorCountBadge()" style="margin-top: 2px; accent-color: var(--primary);">
+                        <span>Face must remain visible throughout the test</span>
+                    </label>
+                    <label class="proctor-opt-item" style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--ink); cursor: pointer; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line-soft); background: #fafaf8;">
+                        <input type="checkbox" class="proctor-req-checkbox" value="sitting_position" data-label="Correct sitting position (face centered in camera)" onchange="updateProctorCountBadge()" style="margin-top: 2px; accent-color: var(--primary);">
+                        <span>Correct sitting position (face centered in camera)</span>
+                    </label>
+                    <label class="proctor-opt-item" style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--ink); cursor: pointer; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line-soft); background: #fafaf8;">
+                        <input type="checkbox" class="proctor-req-checkbox" value="environment_check" data-label="Environment/surroundings check before the test starts" onchange="updateProctorCountBadge()" style="margin-top: 2px; accent-color: var(--primary);">
+                        <span>Environment/surroundings check before the test starts</span>
+                    </label>
+                    <label class="proctor-opt-item" style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--ink); cursor: pointer; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line-soft); background: #fafaf8;">
+                        <input type="checkbox" class="proctor-req-checkbox" value="no_other_people" data-label="No other people allowed in camera view" onchange="updateProctorCountBadge()" style="margin-top: 2px; accent-color: var(--primary);">
+                        <span>No other people allowed in camera view</span>
+                    </label>
+                    <label class="proctor-opt-item" style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--ink); cursor: pointer; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line-soft); background: #fafaf8;">
+                        <input type="checkbox" class="proctor-req-checkbox" value="headphones_restricted" data-label="Headphones/earphones restricted" onchange="updateProctorCountBadge()" style="margin-top: 2px; accent-color: var(--primary);">
+                        <span>Headphones/earphones restricted</span>
+                    </label>
+                    <label class="proctor-opt-item" style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--ink); cursor: pointer; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line-soft); background: #fafaf8;">
+                        <input type="checkbox" class="proctor-req-checkbox" value="phone_restricted" data-label="Phone/secondary devices restricted" onchange="updateProctorCountBadge()" style="margin-top: 2px; accent-color: var(--primary);">
+                        <span>Phone/secondary devices restricted</span>
+                    </label>
+                    <label class="proctor-opt-item" style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--ink); cursor: pointer; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line-soft); background: #fafaf8;">
+                        <input type="checkbox" class="proctor-req-checkbox" value="camera_mic_permission" data-label="Camera/microphone browser permission required" onchange="updateProctorCountBadge()" style="margin-top: 2px; accent-color: var(--primary);">
+                        <span>Camera/microphone browser permission required</span>
+                    </label>
+                    <label class="proctor-opt-item" style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--ink); cursor: pointer; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line-soft); background: #fafaf8;">
+                        <input type="checkbox" class="proctor-req-checkbox" value="microphone_required" data-label="Microphone required" onchange="updateProctorCountBadge()" style="margin-top: 2px; accent-color: var(--primary);">
+                        <span>Microphone required</span>
+                    </label>
+                    <label class="proctor-opt-item" style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--ink); cursor: pointer; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line-soft); background: #fafaf8;">
+                        <input type="checkbox" class="proctor-req-checkbox" value="screen_sharing_required" data-label="Screen sharing / secure browser required" onchange="updateProctorCountBadge()" style="margin-top: 2px; accent-color: var(--primary);">
+                        <span>Screen sharing / secure browser required</span>
+                    </label>
+                </div>
+            </div>
+
             <div class="chat-panel">
                 <div class="chat-window" id="chat-generate"></div>
                 <div class="input-row" id="input-row-generate" style="display:none;">
@@ -577,6 +804,7 @@
         row.appendChild(bubble);
         container.appendChild(row);
         container.scrollTop = container.scrollHeight;
+        return bubble;
     }
 
     function addOptions(container, options, onPick) {
@@ -600,13 +828,39 @@
     const inputGenerate = document.getElementById('input-generate');
     let generateBusy = false;
 
+    function getSelectedProctoringRequirements() {
+        const boxes = document.querySelectorAll('.proctor-req-checkbox:checked');
+        return Array.from(boxes).map(cb => cb.value);
+    }
+
+    function getSelectedProctoringLabels() {
+        const boxes = document.querySelectorAll('.proctor-req-checkbox:checked');
+        return Array.from(boxes).map(cb => cb.getAttribute('data-label') || cb.value);
+    }
+
+    function updateProctorCountBadge() {
+        const countEl = document.getElementById('proctor-selected-count');
+        const selected = getSelectedProctoringRequirements();
+        if (countEl) {
+            countEl.textContent = `${selected.length} selected`;
+        }
+    }
+
+    function toggleAllProctoringOptions(checked) {
+        document.querySelectorAll('.proctor-req-checkbox').forEach(cb => {
+            cb.checked = Boolean(checked);
+        });
+        updateProctorCountBadge();
+    }
+
     function resetGenerateState() {
         chatGenerate.innerHTML = '';
         generateBusy = false;
         if (typeof currentGenerateSessionId !== 'undefined') {
             currentGenerateSessionId = null;
         }
-        addBubble(chatGenerate, "Sure! What kind of test do you want? (e.g. '5 coding questions for Amazon on arrays')", 'bot');
+        updateProctorCountBadge();
+        addBubble(chatGenerate, "Select your desired <strong>Proctoring Requirements</strong> above (optional), then describe what kind of test you want (e.g. '5 coding questions for Amazon on arrays').", 'bot');
         inputRowGenerate.style.display = 'flex';
         inputGenerate.value = '';
         inputGenerate.focus();
@@ -617,33 +871,48 @@
         if (!text || generateBusy) return;
         generateBusy = true;
 
+        const selectedProctoring = getSelectedProctoringRequirements();
+        const selectedLabels = getSelectedProctoringLabels();
+
         addBubble(chatGenerate, text, 'user');
         inputGenerate.value = '';
         inputRowGenerate.style.display = 'none';
-        addBubble(chatGenerate, "Generating your test... this can take a moment ⏳", 'bot');
+        const statusBubble = addBubble(chatGenerate, `<span class="loading-spinner"></span>Generating your test questions...`, 'bot');
 
         try {
             const res = await fetch('/api/generate-test', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ prompt: text }),
+                body: JSON.stringify({
+                    prompt: text,
+                    proctoring_requirements: selectedProctoring,
+                }),
             });
             const data = await res.json();
             if (data.error) {
-                addBubble(chatGenerate, "Something went wrong: " + data.error, 'bot');
+                statusBubble.innerHTML = "Something went wrong: " + data.error;
             } else {
-                addBubble(chatGenerate, `✅ Test created!\nShare this link:\n<span class="link-text">${data.link}</span>`, 'bot');
+                window.lastGeneratedTest = {
+                    test_id: data.test_id,
+                    questions: data.questions,
+                    link: data.link,
+                    proctoring_requirements: data.proctoring_requirements || selectedProctoring,
+                };
+                const procSummary = selectedLabels.length > 0
+                    ? `<div style="margin-top:8px; font-size:12.5px;"><strong>🛡️ Enforced Proctoring (${selectedLabels.length}):</strong><br>• ${selectedLabels.join('<br>• ')}</div>`
+                    : `<div style="margin-top:8px; font-size:12.5px; color:var(--ink-muted);"><strong>🛡️ Proctoring:</strong> None selected (Standard assessment mode)</div>`;
+                statusBubble.innerHTML = `✅ Test created!\nShare this link:\n<a href="${data.link}" target="_blank" rel="noopener noreferrer" class="link-text" style="display:inline-block; text-decoration:underline;">${data.link}</a>${procSummary}`;
             }
         } catch (e) {
-            addBubble(chatGenerate, "Error generating test: " + e, 'bot');
-        }
-
-        if (typeof persistGenerateHistory === 'function') {
-            try { await persistGenerateHistory(); } catch(err) { console.warn('History save warning:', err); }
+            statusBubble.innerHTML = "Error generating test: " + e;
         }
 
         generateBusy = false;
         addOptions(chatGenerate, [{ label: "🔁 Generate another", action: "again" }], () => resetGenerateState());
+
+        if (typeof persistGenerateHistory === 'function') {
+            persistGenerateHistory(window.lastGeneratedTest).catch(err => console.warn('History save warning:', err));
+        }
     }
 
     inputGenerate.addEventListener('keydown', e => { if (e.key === 'Enter') sendGeneratePrompt(); });
@@ -663,11 +932,18 @@
     let questionCounter = 0;
     let syllabusState = {
         department: null, course_code: null, course_id: null, course_name: null,
-        upload_id: null, unit3_topics: null, pendingExamMode: null,
+        program: null, semester: null, upload_id: null, units: null,
+        unit3_topics: null, unit3_cutoff_topic: null, selectedExamType: 'CIA1',
+        pendingExamMode: null,
     };
 
     function resetSyllabusState() {
-        syllabusState = { department: null, course_code: null, course_id: null, course_name: null, upload_id: null, unit3_topics: null, pendingExamMode: null };
+        syllabusState = {
+            department: null, course_code: null, course_id: null, course_name: null,
+            program: null, semester: null, upload_id: null, units: null,
+            unit3_topics: null, unit3_cutoff_topic: null, selectedExamType: 'CIA1',
+            pendingExamMode: null
+        };
         pendingAction = null;
         currentPaper = null;
         chatSyllabus.innerHTML = '';
@@ -690,77 +966,133 @@
     function hideFileRow() { fileRowSyllabus.style.display = 'none'; }
 
     function startSyllabusFlow() {
-        addBubble(chatSyllabus, "Which department is this for?", 'bot');
-        pendingAction = 'syllabus_department';
-        showInputRow("e.g. Artificial Intelligence and Data Science");
+        resetSyllabusState();
+        addBubble(chatSyllabus, "Welcome to the <strong>Question Paper Generator</strong>! 📄<br><br>Please upload your syllabus PDF document to extract the curriculum units, then enter the header details (Department, Semester, Course Code, and Course Title) for your question paper.", 'bot');
+        showFileRow();
     }
 
     function handleSyllabusOption(action, value) {
-        if (action === 'exam_CIA1') askUnit3Boundary('end');
-        else if (action === 'exam_CIA2') askUnit3Boundary('start');
-        else if (action === 'exam_SEM') generatePaper('SEM', {});
-        else if (action === 'confirm_units') confirmUpload();
+        if (action === 'edit_header') showHeaderInputForm();
+        else if (action === 'exam_CIA1') {
+            syllabusState.selectedExamType = 'CIA1';
+            showExamConfigForm('CIA1');
+        }
+        else if (action === 'exam_CIA2') {
+            syllabusState.selectedExamType = 'CIA2';
+            showExamConfigForm('CIA2');
+        }
+        else if (action === 'exam_SEM') {
+            syllabusState.selectedExamType = 'SEM';
+            generatePaper('SEM', {});
+        }
         else if (action === 'pick_boundary_topic') handleBoundaryTopicPicked(value);
         else if (action === 're_upload') {
-            addBubble(chatSyllabus, "Upload the syllabus PDF:", 'bot');
-            showFileRow();
+            resetSyllabusState();
+            startSyllabusFlow();
         }
+    }
+
+    function showHeaderInputForm() {
+        hideInputRow();
+        hideFileRow();
+        pendingAction = 'syllabus_header_form';
+
+        const curDept = syllabusState.department || '';
+        const curSem = syllabusState.semester || '';
+        const curCode = syllabusState.course_code || '';
+        const curTitle = syllabusState.course_name || '';
+
+        optionsSyllabus.innerHTML = `
+            <div id="header-details-form" style="width: 100%; background: #fff; border: 1.5px solid #e7e5e4; border-radius: 14px; padding: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.05); margin-top: 6px;">
+                <div style="font-weight: 700; font-size: 14px; color: #1c1917; margin-bottom: 12px;">
+                    📋 Enter Question Paper Header Details
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
+                    <div>
+                        <label style="display: block; font-size: 12px; font-weight: 700; color: #44403c; margin-bottom: 4px;">Department *</label>
+                        <input id="header-input-department" type="text" value="${curDept.replace(/"/g, '&quot;')}" placeholder="e.g., B.E (AI & DS) / B.TECH (IT)" style="width: 100%; padding: 9px 12px; border: 1px solid #d6d3d1; border-radius: 8px; font-size: 13px; box-sizing: border-box;">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 12px; font-weight: 700; color: #44403c; margin-bottom: 4px;">Semester *</label>
+                        <input id="header-input-semester" type="text" value="${curSem.replace(/"/g, '&quot;')}" placeholder="e.g., Semester V" style="width: 100%; padding: 9px 12px; border: 1px solid #d6d3d1; border-radius: 8px; font-size: 13px; box-sizing: border-box;">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 12px; font-weight: 700; color: #44403c; margin-bottom: 4px;">Course Code *</label>
+                        <input id="header-input-course-code" type="text" value="${curCode.replace(/"/g, '&quot;')}" placeholder="e.g., 23ADR507" style="width: 100%; padding: 9px 12px; border: 1px solid #d6d3d1; border-radius: 8px; font-size: 13px; box-sizing: border-box;">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 12px; font-weight: 700; color: #44403c; margin-bottom: 4px;">Course Title *</label>
+                        <input id="header-input-course-title" type="text" value="${curTitle.replace(/"/g, '&quot;')}" placeholder="e.g., DATA VISUALIZATION" style="width: 100%; padding: 9px 12px; border: 1px solid #d6d3d1; border-radius: 8px; font-size: 13px; box-sizing: border-box;">
+                    </div>
+                </div>
+                <div id="header-form-error" style="display: none; color: #dc2626; font-size: 12.5px; font-weight: 600; margin-bottom: 10px;"></div>
+                <button type="button" onclick="submitHeaderDetails()" style="background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; border: none; border-radius: 9px; padding: 10px 18px; font-size: 13.5px; font-weight: 700; cursor: pointer;">
+                    ✅ Confirm Header &amp; Proceed
+                </button>
+            </div>
+        `;
+        const firstInput = document.getElementById('header-input-department');
+        if (firstInput) firstInput.focus();
+    }
+
+    async function submitHeaderDetails() {
+        const deptEl = document.getElementById('header-input-department');
+        const semEl = document.getElementById('header-input-semester');
+        const codeEl = document.getElementById('header-input-course-code');
+        const titleEl = document.getElementById('header-input-course-title');
+        const errEl = document.getElementById('header-form-error');
+
+        const deptVal = deptEl ? deptEl.value.trim() : '';
+        const semVal = semEl ? semEl.value.trim() : '';
+        const codeVal = codeEl ? codeEl.value.trim() : '';
+        const titleVal = titleEl ? titleEl.value.trim() : '';
+
+        if (!deptVal || !semVal || !codeVal || !titleVal) {
+            if (errEl) {
+                errEl.textContent = 'Please fill in all 4 header fields (Department, Semester, Course Code, and Course Title).';
+                errEl.style.display = 'block';
+            }
+            return;
+        }
+
+        // Store the user-typed strings EXACTLY as typed
+        syllabusState.department = deptVal;
+        syllabusState.program = deptVal;
+        syllabusState.semester = semVal;
+        syllabusState.course_code = codeVal;
+        syllabusState.course_name = titleVal;
+        pendingAction = null;
+        optionsSyllabus.innerHTML = '';
+
+        addBubble(
+            chatSyllabus,
+            `<strong>Department:</strong> ${deptVal}<br><strong>Semester:</strong> ${semVal}<br><strong>Course Code:</strong> ${codeVal}<br><strong>Course Title:</strong> ${titleVal}`,
+            'user'
+        );
+
+        addBubble(
+            chatSyllabus,
+            `✅ <strong>Header Details Confirmed:</strong><br>` +
+            `• <strong>Question Paper Code:</strong> ${codeVal}-QP<br>` +
+            `• <strong>Department &amp; Semester:</strong> ${deptVal} - ${semVal}<br>` +
+            `• <strong>Course:</strong> ${codeVal} – ${titleVal}<br><br>` +
+            `Select the <strong>Exam Type</strong> (` +
+            `CIA 1 / CIA 2 / Semester) and configure how far <strong>Unit 3</strong> is covered in CIA 1 below:`,
+            'bot'
+        );
+
+        await showExamConfigForm(syllabusState.selectedExamType || 'CIA1');
     }
 
     async function sendSyllabusPrompt() {
         const text = inputSyllabus.value.trim();
         if (!text) return;
         addBubble(chatSyllabus, text, 'user');
-        hideInputRow();
-
-        if (pendingAction === 'syllabus_department') {
-            syllabusState.department = text;
-            addBubble(chatSyllabus, `Got it — <strong>${text}</strong>. Now enter the course code (e.g. 23ADR507):`, 'bot');
-            pendingAction = 'syllabus_course_code';
-            showInputRow("23ADR507");
-        } else if (pendingAction === 'syllabus_course_code') {
-            syllabusState.course_code = text;
-            addBubble(chatSyllabus, "Checking that course code...", 'bot');
-            try {
-                const res = await fetch(`/api/syllabus/lookup?department=${encodeURIComponent(syllabusState.department)}&course_code=${encodeURIComponent(text)}`);
-                const data = await res.json();
-                if (data.status === 'found') {
-                    syllabusState.course_id = data.course_id;
-                    syllabusState.course_name = data.course_name;
-                    addBubble(chatSyllabus, `Found <strong>${data.course_name}</strong> with parsed syllabus. Which exam paper would you like to generate?`, 'bot');
-                    addOptions(optionsSyllabus, [
-                        { label: "CIA 1", action: "exam_CIA1" },
-                        { label: "CIA 2", action: "exam_CIA2" },
-                        { label: "Semester", action: "exam_SEM" },
-                    ], handleSyllabusOption);
-                } else if (data.status === 'need_syllabus') {
-                    syllabusState.course_id = data.course_id;
-                    syllabusState.course_name = data.course_name;
-                    addBubble(chatSyllabus, `Found <strong>${data.course_name}</strong>, but no syllabus is uploaded yet. Please upload the syllabus PDF:`, 'bot');
-                    showFileRow();
-                } else {
-                    addBubble(chatSyllabus, `Course code ${text} is not in the system yet. Enter the course name to add it:`, 'bot');
-                    pendingAction = 'syllabus_create_course_name';
-                    showInputRow("e.g. Data Visualization");
-                }
-            } catch (e) {
-                addBubble(chatSyllabus, "Error looking up course: " + e, 'bot');
-            }
-        } else if (pendingAction === 'syllabus_create_course_name') {
-            syllabusState.course_name = text;
-            addBubble(chatSyllabus, `Adding course <strong>${text}</strong>. Now upload the syllabus PDF:`, 'bot');
-            try {
-                const res = await fetch('/api/syllabus/create-course', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: `department=${encodeURIComponent(syllabusState.department)}&course_code=${encodeURIComponent(syllabusState.course_code)}&course_name=${encodeURIComponent(text)}`
-                });
-                const data = await res.json();
-                syllabusState.course_id = data.course_id;
-                showFileRow();
-            } catch (e) {
-                addBubble(chatSyllabus, "Error creating course: " + e, 'bot');
-            }
+        inputSyllabus.value = '';
+        if (currentPaper) {
+            await handlePaperAiEditInstruction(text);
+        } else {
+            hideInputRow();
         }
     }
 
@@ -772,182 +1104,585 @@
         const file = fileInput.files[0];
         hideFileRow();
 
-        addBubble(chatSyllabus, `Parsing <strong>${file.name}</strong> with Ollama local model... this will take ~30 seconds ⏳`, 'bot');
+        const statusBubble = addBubble(chatSyllabus, `<span class="loading-spinner"></span>Parsing <strong>${file.name}</strong>... extracting curriculum units`, 'bot');
 
         const form = new FormData();
         form.append("file", file);
-        form.append("department", syllabusState.department || "default");
-        form.append("department_id", syllabusState.department || "default");
-        if (syllabusState.course_id) {
-            form.append("course_id", syllabusState.course_id);
-        }
 
         try {
-            const res = await fetch('/api/syllabus/upload', { method: 'POST', body: form });
+            let res;
+            try {
+                res = await fetch('/api/syllabus/upload', { method: 'POST', body: form });
+            } catch (networkErr) {
+                console.warn('Initial upload attempt experienced connection glitch, retrying...', networkErr);
+                await new Promise(r => setTimeout(r, 700));
+                res = await fetch('/api/syllabus/upload', { method: 'POST', body: form });
+            }
+
             const data = await res.json();
             if (data.error || data.detail) {
                 const errMsg = data.error || (data.detail ? JSON.stringify(data.detail) : "Failed to parse syllabus");
-                addBubble(chatSyllabus, "Error parsing syllabus: " + errMsg, 'bot');
+                statusBubble.innerHTML = "Error parsing syllabus: " + errMsg;
+                showFileRow();
                 return;
             }
+
             syllabusState.course_id = data.course_id;
             syllabusState.upload_id = data.upload_id;
-            syllabusState.course_code = data.course_code;
-            syllabusState.course_name = data.course_name;
+            syllabusState.units = data.units;
+            if (Array.isArray(data.unit3_topics) && data.unit3_topics.length > 0) {
+                syllabusState.unit3_topics = data.unit3_topics;
+            }
+            const cachedCutoff = data.unit3_cutoff_topic || (data.course_id ? localStorage.getItem('kce_unit3_cutoff_' + data.course_id) : null);
+            if (cachedCutoff) {
+                syllabusState.unit3_cutoff_topic = cachedCutoff;
+            }
 
             const unitsList = (data && Array.isArray(data.units)) ? data.units : [];
             let unitsSummary = unitsList.length > 0 
-                ? unitsList.map(u => `• Unit ${u.unit_number || '?'}: ${u.unit_title || 'Unit'}`).join('\n')
+                ? unitsList.map(u => `• Unit ${u.unit_number || '?'}: ${u.unit_title || 'Unit'}`).join('<br>')
                 : "• Standard 5 Units Extracted";
 
-            addBubble(chatSyllabus, `Parsed syllabus for <strong>${data.course_code || ''} ${data.course_name || ''}</strong>!\n\nUnits extracted:\n${unitsSummary}\n\nProceed to paper generation?`, 'bot');
-            addOptions(optionsSyllabus, [
-                { label: "✅ Confirm & Proceed", action: "confirm_units" },
-                { label: "📤 Re-upload PDF", action: "re_upload" },
-            ], handleSyllabusOption);
+            statusBubble.innerHTML = `✅ <strong>Syllabus Curriculum Units Extracted:</strong><br><br>${unitsSummary}<br><br>Please enter the <strong>Department</strong>, <strong>Semester</strong>, <strong>Course Code</strong>, and <strong>Course Title</strong> below to build the question paper header:`;
+
+            showHeaderInputForm();
         } catch (e) {
-            addBubble(chatSyllabus, "Error uploading file: " + e, 'bot');
+            statusBubble.innerHTML = "Error uploading file: " + e + ". Please click Upload again to retry.";
+            showFileRow();
         }
     }
 
-    async function confirmUpload() {
-        optionsSyllabus.innerHTML = '';
-        if (syllabusState.upload_id) {
-            try {
-                await fetch('/api/syllabus/confirm-upload', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: `upload_id=${encodeURIComponent(syllabusState.upload_id)}`
-                });
-            } catch (e) {}
-        }
-        addBubble(chatSyllabus, "Syllabus confirmed! Which exam paper would you like to generate?", 'bot');
-        addOptions(optionsSyllabus, [
-            { label: "CIA 1", action: "exam_CIA1" },
-            { label: "CIA 2", action: "exam_CIA2" },
-            { label: "Semester", action: "exam_SEM" },
-        ], handleSyllabusOption);
-    }
+    async function ensureUnit3TopicsLoaded() {
+        let cleanTopics = Array.isArray(syllabusState.unit3_topics) ? syllabusState.unit3_topics.slice() : [];
 
-    async function askUnit3Boundary(type) {
-        optionsSyllabus.innerHTML = '';
-        addBubble(chatSyllabus, "Fetching Unit 3 topics...", 'bot');
-
-        let cleanTopics = [];
-        try {
-            const res = await fetch(`/api/syllabus/course/${syllabusState.course_id}/units`);
-            const data = await res.json();
-            const unitsList = (data && Array.isArray(data.units)) ? data.units : [];
-            const u3 = unitsList.find(u => Number(u.unit_number) === 3);
-
+        if (cleanTopics.length === 0 && syllabusState.units && Array.isArray(syllabusState.units)) {
+            const u3 = syllabusState.units.find(u => Number(u.unit_number) === 3);
             if (u3 && u3.topics && u3.topics.length > 0) {
                 u3.topics.forEach(t => {
                     const parts = String(t).split(/[,;\-\n]/).map(p => p.trim()).filter(p => p.length > 2);
                     cleanTopics = cleanTopics.concat(parts);
                 });
             }
-        } catch (e) {
-            console.warn("Could not fetch Unit 3 topics dynamically:", e);
         }
+
+        if (cleanTopics.length === 0 && syllabusState.course_id) {
+            try {
+                const res = await fetch(`/api/syllabus/course/${syllabusState.course_id}/units`);
+                const data = await res.json();
+                if (Array.isArray(data.unit3_topics) && data.unit3_topics.length > 0) {
+                    cleanTopics = data.unit3_topics;
+                } else {
+                    const unitsList = (data && Array.isArray(data.units)) ? data.units : [];
+                    const u3 = unitsList.find(u => Number(u.unit_number) === 3);
+                    if (u3 && u3.topics && u3.topics.length > 0) {
+                        u3.topics.forEach(t => {
+                            const parts = String(t).split(/[,;\-\n]/).map(p => p.trim()).filter(p => p.length > 2);
+                            cleanTopics = cleanTopics.concat(parts);
+                        });
+                    }
+                }
+                if (data.unit3_cutoff_topic && !syllabusState.unit3_cutoff_topic) {
+                    syllabusState.unit3_cutoff_topic = data.unit3_cutoff_topic;
+                }
+            } catch (e) {
+                console.warn("Could not fetch Unit 3 topics dynamically:", e);
+            }
+        }
+
+        // Deduplicate while preserving order
+        const seen = new Set();
+        cleanTopics = cleanTopics.filter(t => {
+            const k = String(t).toLowerCase().trim();
+            if (!k || seen.has(k)) return false;
+            seen.add(k);
+            return true;
+        });
 
         if (cleanTopics.length === 0) {
             cleanTopics = [
-                "Matplotlib importing and setup",
-                "Line plots and Scatter plots",
-                "Legends and Colorbars",
-                "Density and Contour plots",
-                "Histograms and Binnings",
-                "Customizing Ticks and Subplots"
+                "Core Foundation Concepts",
+                "Architectural Models and Schemes",
+                "Implementation Procedures",
+                "Operational Workflows",
+                "Advanced Methodologies",
+                "System Performance Constraints"
             ];
         }
 
         syllabusState.unit3_topics = cleanTopics;
-        syllabusState.pendingExamMode = type;
 
-        const promptText = type === 'end'
-            ? "<strong>Unit 3 Topics:</strong> Select the LAST topic to include in CIA 1 (where to stop):"
-            : "<strong>Unit 3 Topics:</strong> Select the FIRST topic to start from in CIA 2 (where to begin):";
+        const savedLocal = syllabusState.course_id
+            ? localStorage.getItem('kce_unit3_cutoff_' + syllabusState.course_id)
+            : null;
+        if (!syllabusState.unit3_cutoff_topic && savedLocal && cleanTopics.includes(savedLocal)) {
+            syllabusState.unit3_cutoff_topic = savedLocal;
+        }
+        if (!syllabusState.unit3_cutoff_topic || !cleanTopics.includes(syllabusState.unit3_cutoff_topic)) {
+            const defaultIdx = Math.max(0, Math.ceil(cleanTopics.length / 2) - 1);
+            syllabusState.unit3_cutoff_topic = cleanTopics[defaultIdx];
+        }
+        return cleanTopics;
+    }
 
-        addBubble(chatSyllabus, promptText, 'bot');
+    async function persistUnit3CutoffTopic(topicText) {
+        if (!topicText) return;
+        syllabusState.unit3_cutoff_topic = topicText;
+        if (syllabusState.course_id) {
+            try {
+                localStorage.setItem('kce_unit3_cutoff_' + syllabusState.course_id, topicText);
+                const form = new FormData();
+                form.append("course_id", syllabusState.course_id);
+                form.append("cutoff_topic", topicText);
+                await fetch('/api/syllabus/unit3-cutoff', { method: 'POST', body: form });
+            } catch (e) {
+                console.warn("Could not persist Unit 3 cutoff topic:", e);
+            }
+        }
+    }
 
-        const topicOptions = cleanTopics.map(t => ({ label: t, action: "pick_boundary_topic", value: t }));
-        addOptions(optionsSyllabus, topicOptions, handleSyllabusOption);
+    function computeUnit3SplitPreview(topics, cutoffTopic) {
+        if (!Array.isArray(topics) || topics.length === 0) {
+            return { cia1Topics: [], cia2Topics: [], cutoffIdx: 0 };
+        }
+        let idx = topics.findIndex(t => t === cutoffTopic);
+        if (idx === -1) {
+            idx = Math.max(0, Math.ceil(topics.length / 2) - 1);
+        }
+        const cia1Topics = topics.slice(0, idx + 1);
+        const cia2Topics = idx + 1 < topics.length ? topics.slice(idx + 1) : topics.slice(idx);
+        return { cia1Topics, cia2Topics, cutoffIdx: idx };
+    }
+
+    async function showExamConfigForm(defaultExamType) {
+        const cleanTopics = await ensureUnit3TopicsLoaded();
+        const examType = defaultExamType || syllabusState.selectedExamType || 'CIA1';
+        syllabusState.selectedExamType = examType;
+
+        const curCutoff = syllabusState.unit3_cutoff_topic || cleanTopics[0];
+        const isCia = (examType === 'CIA1' || examType === 'CIA2');
+
+        const optionsHtml = cleanTopics.map((t, idx) => {
+            const escaped = String(t).replace(/"/g, '&quot;');
+            const selectedAttr = (t === curCutoff) ? 'selected' : '';
+            return `<option value="${escaped}" ${selectedAttr}>Topic ${idx + 1}: ${t}</option>`;
+        }).join('');
+
+        optionsSyllabus.innerHTML = `
+            <div id="exam-config-panel" style="width: 100%; background: #fff; border: 1.5px solid #e7e5e4; border-radius: 14px; padding: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.05); margin-top: 6px;">
+                <div style="font-weight: 800; font-size: 14.5px; color: #1c1917; margin-bottom: 12px;">
+                    🎯 Exam Type &amp; Syllabus Distribution Configuration
+                </div>
+
+                <div style="margin-bottom: 14px;">
+                    <label for="exam-type-select" style="display: block; font-size: 12.5px; font-weight: 700; color: #44403c; margin-bottom: 5px;">
+                        1. Select Exam Type *
+                    </label>
+                    <select id="exam-type-select" onchange="onExamTypeDropdownChange(this.value)" style="width: 100%; padding: 10px 12px; border: 1.5px solid #d6d3d1; border-radius: 8px; font-size: 13.5px; font-weight: 700; color: #1c1917; background: #fafaf9; cursor: pointer;">
+                        <option value="CIA1" ${examType === 'CIA1' ? 'selected' : ''}>CIA 1 (Unit 1 [1st &amp; 2nd Half], Unit 2 [1st &amp; 2nd Half], Unit 3 up to selected topic)</option>
+                        <option value="CIA2" ${examType === 'CIA2' ? 'selected' : ''}>CIA 2 (Unit 3 from selected topic to end, Unit 4 [1st &amp; 2nd Half], Unit 5 [1st &amp; 2nd Half])</option>
+                        <option value="SEM" ${examType === 'SEM' ? 'selected' : ''}>Semester (All 5 Units — 1st Half &amp; 2nd Half of Units 1–5)</option>
+                    </select>
+                </div>
+
+                <div id="unit3-cutoff-section" style="display: ${isCia ? 'block' : 'none'}; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px; padding: 14px; margin-bottom: 14px;">
+                    <label for="unit3-cutoff-select" style="display: block; font-size: 12.5px; font-weight: 800; color: #9a3412; margin-bottom: 4px;">
+                        2. Unit 3 Coverage in CIA 1 ("Cover up to this topic") *
+                    </label>
+                    <div style="font-size: 12px; color: #7c2d12; margin-bottom: 8px; line-height: 1.4;">
+                        Select how far <strong>Unit 3</strong> is covered in <strong>CIA 1</strong>. This selection is saved automatically so <strong>CIA 1</strong> (start up to selected topic) and <strong>CIA 2</strong> (selected topic to end of Unit 3) stay consistent for this syllabus.
+                    </div>
+                    <select id="unit3-cutoff-select" onchange="onUnit3CutoffChange(this.value)" style="width: 100%; padding: 9px 12px; border: 1.5px solid #fdba74; border-radius: 8px; font-size: 13px; font-weight: 700; color: #1c1917; background: #fff; margin-bottom: 10px; cursor: pointer;">
+                        ${optionsHtml}
+                    </select>
+
+                    <div style="font-size: 11.5px; font-weight: 700; color: #78716c; margin-bottom: 6px;">
+                        Click any Unit 3 topic below to set the CIA 1 cutoff point:
+                    </div>
+                    <div id="unit3-topic-chips" style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;"></div>
+                    <div id="unit3-split-preview" style="font-size: 12px; background: #ffffff; border: 1px solid #ffedd5; border-radius: 8px; padding: 10px; line-height: 1.45;"></div>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                    <button type="button" id="generate-paper-submit-btn" onclick="submitExamGenerationConfig()" style="background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; border: none; border-radius: 9px; padding: 10px 18px; font-size: 13.5px; font-weight: 700; cursor: pointer;">
+                        🚀 Generate Question Paper
+                    </button>
+                    <button type="button" onclick="showHeaderInputForm()" style="background: #f5f5f4; color: #44403c; border: 1px solid #d6d3d1; border-radius: 9px; padding: 9px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer;">
+                        ✏️ Edit Header Details
+                    </button>
+                    <button type="button" onclick="handleSyllabusOption('re_upload')" style="background: #f5f5f4; color: #44403c; border: 1px solid #d6d3d1; border-radius: 9px; padding: 9px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer;">
+                        📤 Re-upload Syllabus
+                    </button>
+                </div>
+            </div>
+        `;
+
+        refreshUnit3TopicsUI();
+    }
+
+    function refreshUnit3TopicsUI() {
+        const topics = syllabusState.unit3_topics || [];
+        const cutoff = syllabusState.unit3_cutoff_topic || (topics[0] || '');
+        const selectEl = document.getElementById('unit3-cutoff-select');
+        if (selectEl && selectEl.value !== cutoff) {
+            selectEl.value = cutoff;
+        }
+
+        const { cia1Topics, cia2Topics, cutoffIdx } = computeUnit3SplitPreview(topics, cutoff);
+
+        const chipsEl = document.getElementById('unit3-topic-chips');
+        if (chipsEl) {
+            chipsEl.innerHTML = '';
+            topics.forEach((t, idx) => {
+                const isInCia1 = idx <= cutoffIdx;
+                const isCutoff = idx === cutoffIdx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.style.padding = '5px 10px';
+                btn.style.borderRadius = '999px';
+                btn.style.fontSize = '11.5px';
+                btn.style.fontWeight = isCutoff ? '800' : '600';
+                btn.style.cursor = 'pointer';
+                btn.style.transition = 'all 0.15s ease';
+                if (isInCia1) {
+                    btn.style.background = isCutoff ? '#ea580c' : '#ffedd5';
+                    btn.style.color = isCutoff ? '#ffffff' : '#9a3412';
+                    btn.style.border = isCutoff ? '1.5px solid #c2410c' : '1px solid #fdba74';
+                } else {
+                    btn.style.background = '#eff6ff';
+                    btn.style.color = '#1d4ed8';
+                    btn.style.border = '1px solid #bfdbfe';
+                }
+                btn.textContent = `${idx + 1}. ${t}${isCutoff ? ' (CIA 1 Cutoff)' : ''}`;
+                btn.onclick = () => onUnit3CutoffChange(t);
+                chipsEl.appendChild(btn);
+            });
+        }
+
+        const previewEl = document.getElementById('unit3-split-preview');
+        if (previewEl) {
+            previewEl.innerHTML = `
+                <div style="margin-bottom: 4px;"><span style="display:inline-block; background:#ffedd5; color:#9a3412; font-weight:800; padding:1px 7px; border-radius:4px; font-size:11px; margin-right:6px;">CIA 1 (Q9–Q10, Q19–Q20)</span> <strong>Start → Selected Topic:</strong> ${cia1Topics.join(', ') || 'N/A'}</div>
+                <div><span style="display:inline-block; background:#eff6ff; color:#1d4ed8; font-weight:800; padding:1px 7px; border-radius:4px; font-size:11px; margin-right:6px;">CIA 2 (Q1–Q2, Q11–Q12)</span> <strong>Selected Cutoff → End of Unit 3:</strong> ${cia2Topics.join(', ') || 'N/A'}</div>
+            `;
+        }
+    }
+
+    function onExamTypeDropdownChange(newExamType) {
+        syllabusState.selectedExamType = newExamType;
+        const sec = document.getElementById('unit3-cutoff-section');
+        if (sec) {
+            sec.style.display = (newExamType === 'CIA1' || newExamType === 'CIA2') ? 'block' : 'none';
+        }
+    }
+
+    function onUnit3CutoffChange(newCutoffTopic) {
+        if (!newCutoffTopic) return;
+        persistUnit3CutoffTopic(newCutoffTopic);
+        refreshUnit3TopicsUI();
+    }
+
+    async function submitExamGenerationConfig() {
+        const selectEl = document.getElementById('exam-type-select');
+        const examType = selectEl ? selectEl.value : (syllabusState.selectedExamType || 'CIA1');
+        syllabusState.selectedExamType = examType;
+
+        if (examType === 'CIA1' || examType === 'CIA2') {
+            const cutoffEl = document.getElementById('unit3-cutoff-select');
+            const chosenCutoff = cutoffEl ? cutoffEl.value : syllabusState.unit3_cutoff_topic;
+            if (chosenCutoff) {
+                await persistUnit3CutoffTopic(chosenCutoff);
+            }
+            await generatePaper(examType, {
+                unit3_cutoff_topic: syllabusState.unit3_cutoff_topic,
+                unit3_end_topic: syllabusState.unit3_cutoff_topic,
+                unit3_start_topic: syllabusState.unit3_cutoff_topic
+            });
+        } else {
+            await generatePaper('SEM', {});
+        }
+    }
+
+    async function askUnit3Boundary(type) {
+        const targetExam = type === 'end' ? 'CIA1' : 'CIA2';
+        await showExamConfigForm(targetExam);
     }
 
     function handleBoundaryTopicPicked(topicText) {
-        optionsSyllabus.innerHTML = '';
+        persistUnit3CutoffTopic(topicText);
         if (syllabusState.pendingExamMode === 'end') {
-            generatePaper('CIA1', { unit3_end_topic: topicText });
+            generatePaper('CIA1', { unit3_cutoff_topic: topicText, unit3_end_topic: topicText });
         } else {
-            generatePaper('CIA2', { unit3_start_topic: topicText });
+            generatePaper('CIA2', { unit3_cutoff_topic: topicText, unit3_start_topic: topicText });
         }
     }
 
     async function generatePaper(examType, extraParams) {
         optionsSyllabus.innerHTML = '';
-        addBubble(chatSyllabus, `Generating full <strong>${examType}</strong> question paper with local Ollama... this will take ~3 seconds ⏳`, 'bot');
+        const examLabel = examType === 'CIA1' ? 'CIA 1' : (examType === 'CIA2' ? 'CIA 2' : 'Semester');
+        const cutoffNote = (examType === 'CIA1' || examType === 'CIA2') && syllabusState.unit3_cutoff_topic
+            ? ` (Unit 3 cutoff: <em>${syllabusState.unit3_cutoff_topic}</em>)`
+            : '';
+        const statusBubble = addBubble(
+            chatSyllabus,
+            `<span class="loading-spinner"></span>Generating official <strong>${examLabel}</strong> question paper (Part A Q1–Q10 &amp; Part B Q11–Q20)${cutoffNote} for <strong>${syllabusState.course_code || ''} – ${syllabusState.course_name || ''}</strong> (${syllabusState.semester || ''})...`,
+            'bot'
+        );
 
         try {
             const form = new FormData();
             form.append("course_id", syllabusState.course_id);
             form.append("exam_type", examType);
-            if (extraParams.unit3_end_topic) form.append("unit3_end_topic", extraParams.unit3_end_topic);
-            if (extraParams.unit3_start_topic) form.append("unit3_start_topic", extraParams.unit3_start_topic);
+            form.append("course_code", syllabusState.course_code || "");
+            form.append("course_name", syllabusState.course_name || "");
+            form.append("program", syllabusState.department || syllabusState.program || "");
+            form.append("department", syllabusState.department || syllabusState.program || "");
+            form.append("semester", syllabusState.semester || "");
+            const cutoffTopic = (extraParams && (extraParams.unit3_cutoff_topic || extraParams.unit3_end_topic || extraParams.unit3_start_topic)) || syllabusState.unit3_cutoff_topic || "";
+            if (cutoffTopic) {
+                form.append("unit3_cutoff_topic", cutoffTopic);
+                form.append("unit3_end_topic", cutoffTopic);
+                form.append("unit3_start_topic", cutoffTopic);
+            }
 
             const res = await fetch('/api/syllabus/generate', { method: 'POST', body: form });
             const data = await res.json();
 
             if (data.error) {
-                addBubble(chatSyllabus, "Error generating paper: " + data.error, 'bot');
+                statusBubble.innerHTML = "Error generating paper: " + data.error;
+                await showExamConfigForm(examType);
                 return;
             }
 
+            if (data.unit3_cutoff_topic) {
+                syllabusState.unit3_cutoff_topic = data.unit3_cutoff_topic;
+            }
             currentPaper = data;
-            addBubble(chatSyllabus, `✅ <strong>${examType}</strong> Paper generated! Scroll down to preview and edit questions.`, 'bot');
+            statusBubble.innerHTML = `✅ <strong>${examLabel}</strong> Paper generated! Scroll down to preview and edit questions, or switch the Exam Type dropdown below to generate another paper for this syllabus.`;
             renderPaper(data);
+            await showExamConfigForm(examType);
 
             if (typeof persistSyllabusHistory === 'function') {
-                try { await persistSyllabusHistory(); } catch(err) { console.warn('Syllabus history save warning:', err); }
+                persistSyllabusHistory().catch(err => console.warn('Syllabus history save warning:', err));
             }
         } catch (e) {
-            addBubble(chatSyllabus, "Network error generating paper: " + e, 'bot');
+            statusBubble.innerHTML = "Network error generating paper: " + e;
+            await showExamConfigForm(examType);
         }
     }
 
     // ============================================================
     // RENDER OFFICIAL EXAM PAPER & EDITING
     // ============================================================
+    let renderedQuestionControllers = {};
+
+    function collectExistingPaperQuestions(excludeText) {
+        if (!currentPaper || !Array.isArray(currentPaper.sections)) return [];
+        const ex = (excludeText || '').trim().toLowerCase();
+        const list = [];
+        currentPaper.sections.forEach(sec => {
+            (sec.two_mark_questions || []).forEach(q => {
+                if (q && q.text && q.text.trim().toLowerCase() !== ex) {
+                    list.push(q.text.trim());
+                }
+            });
+            (sec.sixteen_mark_pairs || []).forEach(pair => {
+                ['primary', 'or_alt'].forEach(side => {
+                    const branch = pair && pair[side];
+                    if (branch && Array.isArray(branch.parts)) {
+                        branch.parts.forEach(pt => {
+                            if (pt && pt.text && pt.text.trim().toLowerCase() !== ex) {
+                                list.push(pt.text.trim());
+                            }
+                        });
+                    }
+                });
+            });
+        });
+        return list;
+    }
+
+    async function submitPaperAiEditBar() {
+        const inputEl = document.getElementById('paper-ai-edit-input');
+        if (!inputEl) return;
+        const text = inputEl.value.trim();
+        if (!text) return;
+        await handlePaperAiEditInstruction(text);
+    }
+
+    async function handlePaperAiEditInstruction(instructionText) {
+        const statusEl = document.getElementById('paper-ai-edit-status');
+        const btnEl = document.getElementById('paper-ai-edit-btn');
+        const inputEl = document.getElementById('paper-ai-edit-input');
+
+        if (!currentPaper) {
+            if (statusEl) {
+                statusEl.style.display = 'block';
+                statusEl.style.color = '#dc2626';
+                statusEl.textContent = 'Please generate a question paper first.';
+            }
+            return;
+        }
+
+        // Parse question reference from instruction (e.g. "question 5", "q3", "11 a)", "15b")
+        const qMatch = instructionText.match(/(?:question\s*(?:no\.?|number)?\s*|q\.?\s*(?:no\.?)?\s*)(\d{1,2})\s*(?:\(?([ab])\)?)?/i)
+            || instructionText.match(/\b(\d{1,2})\s*(?:\(([ab])\)|([ab])\))/i);
+
+        let targetKey = '1';
+        if (qMatch) {
+            const qNum = qMatch[1];
+            const sub = (qMatch[2] || qMatch[3] || '').toLowerCase();
+            if (sub && renderedQuestionControllers[qNum + sub]) {
+                targetKey = qNum + sub;
+            } else if (renderedQuestionControllers[qNum]) {
+                targetKey = qNum;
+            } else if (renderedQuestionControllers[qNum + 'a']) {
+                targetKey = qNum + 'a';
+            }
+        }
+
+        const ctrl = renderedQuestionControllers[targetKey];
+        if (!ctrl || typeof ctrl.executeAiEdit !== 'function') {
+            if (statusEl) {
+                statusEl.style.display = 'block';
+                statusEl.style.color = '#dc2626';
+                statusEl.textContent = `Could not find Question ${targetKey} on the current paper.`;
+            }
+            return;
+        }
+
+        if (btnEl) {
+            btnEl.disabled = true;
+            btnEl.textContent = '✨ Editing with AI...';
+        }
+        if (statusEl) {
+            statusEl.style.display = 'block';
+            statusEl.style.color = '#9a3412';
+            statusEl.innerHTML = `<span class="loading-spinner"></span>Applying AI edit to <strong>Question ${ctrl.qLabelStr.replace(/\.$/, '')}</strong>: <em>"${instructionText}"</em>...`;
+        }
+
+        try {
+            const oldK = ctrl.getKLevel();
+            const result = await ctrl.executeAiEdit(instructionText);
+            if (result && result.revised_text) {
+                const newK = result.k_level || oldK;
+                const kBadgeChange = (oldK !== newK) ? ` (K${oldK} → K${newK})` : ` (K${newK})`;
+                if (statusEl) {
+                    statusEl.style.display = 'block';
+                    statusEl.style.color = '#15803d';
+                    statusEl.innerHTML = `✅ Updated <strong>Question ${ctrl.qLabelStr.replace(/\.$/, '')}${kBadgeChange}</strong>: "${result.revised_text}"`;
+                }
+                if (inputEl) inputEl.value = '';
+                if (ctrl.rowEl) {
+                    ctrl.rowEl.style.transition = 'background-color 0.4s ease';
+                    ctrl.rowEl.style.backgroundColor = '#fef3c7';
+                    ctrl.rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    setTimeout(() => {
+                        if (ctrl.rowEl) ctrl.rowEl.style.backgroundColor = '';
+                    }, 2200);
+                }
+            }
+        } catch (err) {
+            if (statusEl) {
+                statusEl.style.display = 'block';
+                statusEl.style.color = '#dc2626';
+                statusEl.textContent = 'Error editing question: ' + err;
+            }
+        } finally {
+            if (btnEl) {
+                btnEl.disabled = false;
+                btnEl.textContent = '✨ Edit with AI';
+            }
+        }
+    }
+
     function renderPaper(paper) {
         paperContainer.style.display = 'block';
         paperContainer.innerHTML = '';
+        renderedQuestionControllers = {};
 
-        const cCode = paper.course_code || '23ADR507';
-        const cName = (paper.course_name || 'Data Visualization').toUpperCase();
-        const examTitle = paper.exam_type === 'CIA1'
+        // Paper-level "Edit with AI" bar (hidden when printing via @media print)
+        const aiEditBar = document.createElement('div');
+        aiEditBar.id = 'paper-ai-edit-bar';
+        aiEditBar.style.cssText = 'background: #fff7ed; border: 1.5px solid #fdba74; border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(234, 88, 12, 0.08);';
+        aiEditBar.innerHTML = `
+            <div style="font-size: 13.5px; font-weight: 800; color: #9a3412; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between;">
+                <span>✨ Edit Question Paper with AI</span>
+                <span style="font-size: 11.5px; font-weight: 600; color: #7c2d12;">Or click "✏️ Edit" next to any individual question below</span>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+                <input
+                    id="paper-ai-edit-input"
+                    type="text"
+                    placeholder='Type an instruction (e.g., "make question 5 harder", "change question 3 to a numerical problem", "rephrase question 8", "change question 2 topic to Color Theory Models")'
+                    style="flex: 1; padding: 9px 12px; border: 1.5px solid #fdba74; border-radius: 8px; font-size: 13px; background: #fff; color: #1c1917;"
+                />
+                <button
+                    id="paper-ai-edit-btn"
+                    type="button"
+                    onclick="submitPaperAiEditBar()"
+                    style="background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; border: none; border-radius: 8px; padding: 9px 16px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;"
+                >
+                    ✨ Edit with AI
+                </button>
+            </div>
+            <div id="paper-ai-edit-status" style="display: none; margin-top: 8px; font-size: 12.5px; font-weight: 600; line-height: 1.4;"></div>
+        `;
+        paperContainer.appendChild(aiEditBar);
+        const barInput = aiEditBar.querySelector('#paper-ai-edit-input');
+        if (barInput) {
+            barInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    submitPaperAiEditBar();
+                }
+            });
+        }
+
+        // Use ONLY the user-typed fields exactly as typed (from paper response or syllabusState)
+        const cCode = (paper.course_code !== undefined && paper.course_code !== null && String(paper.course_code).trim() !== '')
+            ? String(paper.course_code).trim()
+            : ((syllabusState && syllabusState.course_code) || '');
+        const cName = (paper.course_name !== undefined && paper.course_name !== null && String(paper.course_name).trim() !== '')
+            ? String(paper.course_name).trim()
+            : ((syllabusState && syllabusState.course_name) || '');
+        const deptText = (paper.department !== undefined && paper.department !== null && String(paper.department).trim() !== '')
+            ? String(paper.department).trim()
+            : ((paper.program && String(paper.program).trim()) || (syllabusState && syllabusState.department) || '');
+        const semText = (paper.semester !== undefined && paper.semester !== null && String(paper.semester).trim() !== '')
+            ? String(paper.semester).trim()
+            : ((syllabusState && syllabusState.semester) || '');
+        const qpCode = paper.question_paper_code || (cCode ? `${cCode}-QP` : '-QP');
+        const examTitle = paper.exam_title || (paper.exam_type === 'CIA1'
             ? 'CONTINUOUS INTERNAL ASSESSMENT I – AUGUST 2026'
             : (paper.exam_type === 'CIA2'
                 ? 'CONTINUOUS INTERNAL ASSESSMENT II – OCTOBER 2026'
-                : 'END SEMESTER EXAMINATIONS – NOVEMBER 2026');
+                : 'END SEMESTER EXAMINATIONS – NOVEMBER 2026'));
 
         const header = document.createElement('div');
         header.className = 'paper-header-official';
         header.style.marginBottom = '24px';
         header.innerHTML = `
             <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 700; color: #1c1917; margin-bottom: 14px;">
-                <div>Register Number: ______________________</div>
-                <div>Question Paper Code: ${cCode}-QP</div>
+                <div>Register Number: ___________</div>
+                <div>Question Paper Code: ${qpCode}</div>
             </div>
             
             <div style="text-align: center; margin-bottom: 16px; line-height: 1.45;">
                 <img src="/static/images/kce_logo.png" alt="KCE Logo" style="height:54px; width:auto; display:inline-block; margin-bottom:4px;">
-                <div style="font-size: 13.5px; font-weight: 700; color: #333; font-style: italic;">(Autonomous)</div>
-                <div style="font-size: 12.5px; font-weight: 600; color: #444;">Coimbatore – 641 032</div>
-                
-                <div style="font-size: 15px; font-weight: 800; color: #000; margin-top: 8px; text-transform: uppercase; letter-spacing: 0.3px;">
+                <div style="font-size: 16px; font-weight: 800; color: #000; letter-spacing: 0.4px;">
+                    KARPAGAM COLLEGE OF ENGINEERING
+                </div>
+                <div style="font-size: 13px; font-weight: 700; color: #222;">
+                    (Autonomous)
+                </div>
+                <div style="font-size: 13px; font-weight: 700; color: #222; margin-bottom: 6px;">
+                    Coimbatore – 641 032
+                </div>
+                <div style="font-size: 15px; font-weight: 800; color: #000; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.3px;">
                     ${examTitle}
                 </div>
                 <div style="font-size: 13.5px; font-weight: 700; color: #222; margin-top: 3px;">
-                    B.E (AI &amp; DS) / B.TECH (IT) - Semester V
+                    ${deptText} - ${semText}
                 </div>
                 <div style="font-size: 14.5px; font-weight: 800; color: #000; margin-top: 3px; letter-spacing: 0.5px;">
                     ${cCode} – ${cName}
@@ -956,7 +1691,7 @@
 
             <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 14px; color: #000; border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 20px;">
                 <span>Time: 3 hrs</span>
-                <span>Max. Marks: 100</span>
+                <span>Max. Marks: ${paper.total_marks || 100}</span>
             </div>
         `;
         paperContainer.appendChild(header);
@@ -965,12 +1700,13 @@
 
         // PART A
         const partA = document.createElement('div');
-        partA.className = 'part-section';
+        partA.className = 'part-section part-a-section';
 
         const partAHeader = document.createElement('div');
+        partAHeader.className = 'part-banner';
         partAHeader.style.position = 'relative';
         partAHeader.style.textAlign = 'center';
-        partAHeader.style.marginBottom = '16px';
+        partAHeader.style.marginBottom = '12px';
         partAHeader.style.background = 'var(--primary)';
         partAHeader.style.color = '#ffffff';
         partAHeader.style.padding = '8px 14px';
@@ -980,27 +1716,70 @@
             <div style="font-size: 16px; font-weight: 900; letter-spacing: 1px; margin-top: 2px;">PART- A</div>
             <div style="position: absolute; right: 14px; top: 12px; font-size: 13.5px; font-weight: 800;">(10x2 = 20 marks)</div>
         `;
-        partA.appendChild(partAHeader);
+
+        const partAColumns = document.createElement('div');
+        partAColumns.className = 'q-col-header';
+        partAColumns.style.display = 'flex';
+        partAColumns.style.justifyContent = 'space-between';
+        partAColumns.style.alignItems = 'center';
+        partAColumns.style.fontSize = '12px';
+        partAColumns.style.fontWeight = '800';
+        partAColumns.style.color = 'var(--secondary)';
+        partAColumns.style.textTransform = 'uppercase';
+        partAColumns.style.letterSpacing = '0.5px';
+        partAColumns.style.padding = '6px 4px 8px 4px';
+        partAColumns.style.borderBottom = '2px solid var(--line)';
+        partAColumns.style.marginBottom = '12px';
+        partAColumns.innerHTML = `
+            <span style="min-width: 65px;">Q.No.</span>
+            <span style="flex: 1; padding-left: 6px;">Questions</span>
+            <span style="min-width: 48px; text-align: right; padding-right: 8px;">Marks</span>
+            <span style="min-width: 85px; text-align: center;">CO / RBT</span>
+        `;
+
+        const partALeadGroup = document.createElement('div');
+        partALeadGroup.className = 'part-lead-group part-a-lead-group';
+        partALeadGroup.appendChild(partAHeader);
+        partALeadGroup.appendChild(partAColumns);
+        partA.appendChild(partALeadGroup);
 
         (paper.sections || []).forEach(sec => {
             (sec.two_mark_questions || []).forEach(qObj => {
                 questionCounter++;
-                const dummyQ = { text: qObj.text, co: qObj.co, k_level: qObj.k_level };
-                const row = createQuestionRow(questionCounter, dummyQ, sec.unit_title, 2, true);
-                partA.appendChild(row);
+                const qNo = qObj.q_no || questionCounter;
+                const dummyQ = { text: qObj.text, co: qObj.co, k_level: qObj.k_level, topic: qObj.topic || '' };
+                const row = createQuestionRow(qNo + '.', dummyQ, sec.unit_title, 2, true, (newT, newK, newTopic) => {
+                    qObj.text = newT;
+                    if (newK) {
+                        qObj.k_level = newK;
+                        qObj.bloom = 'K' + newK;
+                    }
+                    if (newTopic) {
+                        qObj.topic = newTopic;
+                    }
+                }, String(qNo));
+                const qBlock = document.createElement('div');
+                qBlock.className = 'question-block two-mark-question-block';
+                qBlock.appendChild(row);
+                if (questionCounter === 1) {
+                    partALeadGroup.appendChild(qBlock);
+                } else {
+                    partA.appendChild(qBlock);
+                }
             });
         });
         paperContainer.appendChild(partA);
 
         // PART B
         const partB = document.createElement('div');
-        partB.className = 'part-section';
+        partB.className = 'part-section part-b-section';
         partB.style.marginTop = '24px';
 
         const partBHeader = document.createElement('div');
+        partBHeader.className = 'part-banner';
         partBHeader.style.position = 'relative';
         partBHeader.style.textAlign = 'center';
-        partBHeader.style.marginBottom = '20px';
+        partBHeader.style.marginBottom = '12px';
         partBHeader.style.background = 'var(--primary)';
         partBHeader.style.color = '#ffffff';
         partBHeader.style.padding = '8px 14px';
@@ -1010,15 +1789,41 @@
             <div style="font-size: 16px; font-weight: 900; letter-spacing: 1px; margin-top: 2px;">PART- B</div>
             <div style="position: absolute; right: 14px; top: 12px; font-size: 13.5px; font-weight: 800;">(5x16 = 80 marks)</div>
         `;
-        partB.appendChild(partBHeader);
 
+        const partBColumns = document.createElement('div');
+        partBColumns.className = 'q-col-header';
+        partBColumns.style.display = 'flex';
+        partBColumns.style.justifyContent = 'space-between';
+        partBColumns.style.alignItems = 'center';
+        partBColumns.style.fontSize = '12px';
+        partBColumns.style.fontWeight = '800';
+        partBColumns.style.color = 'var(--secondary)';
+        partBColumns.style.textTransform = 'uppercase';
+        partBColumns.style.letterSpacing = '0.5px';
+        partBColumns.style.padding = '6px 4px 8px 4px';
+        partBColumns.style.borderBottom = '2px solid var(--line)';
+        partBColumns.style.marginBottom = '14px';
+        partBColumns.innerHTML = `
+            <span style="min-width: 65px;">Q.No.</span>
+            <span style="flex: 1; padding-left: 6px;">Questions</span>
+            <span style="min-width: 48px; text-align: right; padding-right: 8px;">Marks</span>
+            <span style="min-width: 85px; text-align: center;">CO / RBT</span>
+        `;
+
+        let pairIdx = 0;
         (paper.sections || []).forEach(sec => {
             (sec.sixteen_mark_pairs || []).forEach(pairObj => {
-                questionCounter++;
-                const block = create16MarkQuestionRow(questionCounter, pairObj, sec.unit_title);
+                pairIdx++;
+                const defaultPrimaryQNo = 11 + (pairIdx - 1) * 2;
+                const leadEls = (pairIdx === 1) ? [partBHeader, partBColumns] : null;
+                const block = create16MarkQuestionRow(defaultPrimaryQNo, pairObj, sec.unit_title, leadEls);
                 partB.appendChild(block);
             });
         });
+        if (pairIdx === 0) {
+            partB.appendChild(partBHeader);
+            partB.appendChild(partBColumns);
+        }
         paperContainer.appendChild(partB);
 
         const printBtn = document.createElement('button');
@@ -1030,7 +1835,7 @@
         paperContainer.scrollIntoView({ behavior: 'smooth' });
     }
 
-    function createQuestionRow(qLabelStr, qObj, unitTitle, markVal, isTwoMark) {
+    function createQuestionRow(qLabelStr, qObj, unitTitle, markVal, isTwoMark, onUpdate, controllerKey) {
         const row = document.createElement('div');
         row.className = 'q-row';
         row.style.display = 'flex';
@@ -1038,24 +1843,23 @@
         row.style.justifyContent = 'space-between';
         row.style.gap = '12px';
         row.style.marginBottom = '10px';
-        row.style.paddingBottom = '4px';
+        row.style.paddingBottom = '6px';
 
-        const kl = qObj.k_level || (isTwoMark ? 1 : 3);
-        const tagText = `[CO${qObj.co} / K${kl}]`;
+        let kl = qObj.k_level || (isTwoMark ? 1 : 2);
+        const tagText = `CO${qObj.co} / K${kl}`;
+        const markText = markVal ? `(${markVal})` : (isTwoMark ? `(2)` : `(16)`);
 
         row.innerHTML = `
-            <div class="q-content" style="flex: 1;">
+            <div class="q-content" style="flex: 1; min-width: 0;">
                 <div class="q-display" style="display: flex; align-items: flex-start; gap: 8px;">
-                    <span style="font-weight: 700; min-width: 42px; text-align: left; font-size: 14.5px; color: var(--secondary);">${qLabelStr}</span>
-                    <div class="q-display-text" style="flex: 1; font-size: 14.5px; line-height: 1.5; color: var(--ink);">${qObj.text}</div>
-                    <button class="edit-icon-btn" title="Edit question" style="font-size: 12px; opacity: 0.8;">✏️ Edit</button>
+                    <span class="q-num" style="font-weight: 800; min-width: 65px; color: var(--secondary); flex-shrink: 0; padding-top: 2px;">${qLabelStr}</span>
+                    <span class="q-display-text" style="flex: 1; line-height: 1.5; color: var(--ink);">${qObj.text}</span>
+                    <button class="edit-icon-btn" title="Edit question" style="background: none; border: 1px solid var(--line); border-radius: 4px; padding: 2px 7px; font-size: 11px; cursor: pointer; color: var(--secondary); flex-shrink: 0;">✏️ Edit</button>
                 </div>
                 <div class="q-edit-panel">
-                    <textarea class="q-text">${qObj.text}</textarea>
-                    <div class="prompt-row">
-                        <input type="text" class="q-prompt" placeholder="Optional: tell AI how to modify this (e.g. 'make it harder')">
-                    </div>
-                    <div class="prompt-hint">Enter your instruction above then click "Regenerate with AI", or just edit text directly and click Save.</div>
+                    <textarea class="q-text" rows="3">${qObj.text}</textarea>
+                    <input type="text" class="q-prompt" placeholder="Type AI edit instruction (e.g., make harder, make easier, rephrase, change topic to ..., add a numerical example)..." />
+                    <div class="prompt-hint">Enter your instruction above then click "Regenerate with AI" (or press Enter), or edit text directly and click Save.</div>
                     <div class="edit-actions">
                         <button class="small-btn ghost cancel-btn">Cancel</button>
                         <button class="small-btn regen-btn">✨ Regenerate with AI</button>
@@ -1063,8 +1867,8 @@
                     </div>
                 </div>
             </div>
-            ${markVal && !isTwoMark ? `<div style="font-size: 14px; font-weight: 700; min-width: 36px; text-align: right; color: var(--ink); padding-right: 8px;">(${markVal})</div>` : ''}
-            <div class="q-tag" style="font-size: 11px; font-weight: 700; color: var(--secondary); background: var(--bg-section); border: 1px solid var(--line); padding: 2px 6px; border-radius: 4px;">${tagText}</div>
+            <div class="q-marks" style="font-size: 13.5px; font-weight: 700; min-width: 48px; text-align: right; color: var(--ink); padding-right: 8px; flex-shrink: 0; padding-top: 2px;">${markText}</div>
+            <div class="q-tag" style="font-size: 11.5px; font-weight: 800; min-width: 85px; text-align: center; color: var(--secondary); background: var(--bg-section); border: 1px solid var(--line); padding: 3px 6px; border-radius: 4px; flex-shrink: 0; margin-top: 2px;">${tagText}</div>
         `;
 
         const editBtn = row.querySelector('.edit-icon-btn');
@@ -1074,72 +1878,172 @@
         const regenBtn = row.querySelector('.regen-btn');
         const dispText = row.querySelector('.q-display-text');
         const textCtrl = row.querySelector('.q-text');
+        const promptInput = row.querySelector('.q-prompt');
+        const tagEl = row.querySelector('.q-tag');
 
-        editBtn.onclick = () => panel.classList.toggle('open');
+        editBtn.onclick = () => {
+            panel.classList.toggle('open');
+            if (panel.classList.contains('open')) {
+                textCtrl.value = qObj.text || dispText.textContent.trim();
+                if (promptInput) promptInput.focus();
+            }
+        };
         cancelBtn.onclick = () => panel.classList.remove('open');
 
-        saveBtn.onclick = () => {
-            const newT = textCtrl.value.trim();
-            if (newT) {
-                dispText.textContent = newT;
-                qObj.text = newT;
+        const applyText = (newT, newK, newTopic) => {
+            if (!newT) return;
+            dispText.textContent = newT;
+            textCtrl.value = newT;
+            qObj.text = newT;
+            if (newK) {
+                kl = newK;
+                qObj.k_level = newK;
+                if (tagEl) {
+                    tagEl.textContent = `CO${qObj.co} / K${newK}`;
+                }
             }
-            panel.classList.remove('open');
+            if (newTopic) {
+                qObj.topic = newTopic;
+            }
+            if (typeof onUpdate === 'function') {
+                onUpdate(newT, newK, newTopic);
+            }
         };
 
-        regenBtn.onclick = async () => {
-            const promptVal = row.querySelector('.q-prompt').value.trim();
+        const doRegenerate = async (overrideInstruction) => {
+            const promptVal = (overrideInstruction !== undefined && overrideInstruction !== null)
+                ? String(overrideInstruction).trim()
+                : (promptInput ? promptInput.value.trim() : '');
             regenBtn.disabled = true;
             regenBtn.textContent = "Regenerating…";
             try {
+                const currentText = qObj.text || textCtrl.value.trim();
+                const existingQuestions = collectExistingPaperQuestions(currentText);
                 const form = new FormData();
-                form.append("unit_title", unitTitle);
-                form.append("co_number", qObj.co);
+                form.append("unit_title", unitTitle || "");
+                form.append("co_number", qObj.co || 1);
                 form.append("k_level", kl);
-                form.append("original_text", qObj.text);
-                form.append("instruction", promptVal || "Make it clearer and more formal");
-                form.append("mark_type", markVal + " marks");
+                form.append("original_text", currentText);
+                form.append("topic", qObj.topic || "");
+                form.append("instruction", promptVal || "Rephrase this question with different wording while keeping the same K-level");
+                form.append("mark_type", (markVal || 16) + " marks");
                 form.append("is_two_mark", isTwoMark ? "true" : "false");
+                form.append("existing_questions", JSON.stringify(existingQuestions));
 
                 const res = await fetch('/api/syllabus/regenerate-question', { method: 'POST', body: form });
                 const data = await res.json();
                 if (data.revised_text) {
-                    qObj.text = data.revised_text;
-                    dispText.textContent = data.revised_text;
-                    textCtrl.value = data.revised_text;
+                    applyText(data.revised_text, data.k_level, data.topic);
+                    if (promptInput) promptInput.value = '';
                 }
+                return data;
             } catch(e) {
                 alert("Error regenerating question: " + e);
+                return null;
+            } finally {
+                regenBtn.disabled = false;
+                regenBtn.textContent = "✨ Regenerate with AI";
+                panel.classList.remove('open');
             }
-            regenBtn.disabled = false;
-            regenBtn.textContent = "✨ Regenerate with AI";
+        };
+
+        regenBtn.onclick = () => doRegenerate();
+        if (promptInput) {
+            promptInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    doRegenerate();
+                }
+            });
+        }
+
+        saveBtn.onclick = async () => {
+            const promptVal = promptInput ? promptInput.value.trim() : '';
+            const newT = textCtrl.value.trim();
+            if (promptVal && newT === (qObj.text || '').trim()) {
+                await doRegenerate();
+                return;
+            }
+            if (newT) {
+                applyText(newT);
+            }
             panel.classList.remove('open');
         };
+
+        if (controllerKey) {
+            const ctrlObj = {
+                qLabelStr,
+                qObj,
+                rowEl: row,
+                getKLevel: () => kl,
+                executeAiEdit: (inst) => doRegenerate(inst),
+            };
+            renderedQuestionControllers[controllerKey] = ctrlObj;
+            const baseNum = controllerKey.replace(/[ab]$/i, '');
+            if (!renderedQuestionControllers[baseNum]) {
+                renderedQuestionControllers[baseNum] = ctrlObj;
+            }
+        }
 
         return row;
     }
 
-    function create16MarkQuestionRow(qNum, pairObj, unitTitle) {
+    function create16MarkQuestionRow(defaultPrimaryQNo, pairObj, unitTitle, leadElements) {
         const wrap = document.createElement('div');
         wrap.className = 'sixteen-pair-block';
         wrap.style.marginBottom = '22px';
 
         const pObj = pairObj.primary || {};
         const oObj = pairObj.or_alt || {};
+        const pQNo = pObj.q_no || defaultPrimaryQNo;
+        const oQNo = oObj.q_no || (pQNo + 1);
 
-        // (a) Option
+        // Primary Question container (Q11, Q13, Q15, Q17, Q19) keeps subdivided (a)/(b) parts together
+        const primaryBlock = document.createElement('div');
+        primaryBlock.className = 'question-block primary-question-block';
+
         const partsA = pObj.parts || [];
         partsA.forEach((part, pIdx) => {
-            const dummyQ = { text: part.text, co: pObj.co, k_level: pObj.k_level };
-            let subLabel = `${qNum}. a)`;
+            const dummyQ = { text: part.text, co: pObj.co, k_level: part.k_level || pObj.k_level, topic: part.topic || '' };
+            let subLabel = `${pQNo}.`;
+            let ctrlKey = `${pQNo}`;
             if (partsA.length > 1) {
-                subLabel += ` ${part.label || (pIdx === 0 ? 'i)' : 'ii)')}`;
-            } else {
-                subLabel += ` i)`;
+                const partLbl = part.label || (pIdx === 0 ? 'a)' : 'b)');
+                subLabel = `${pQNo}. ${partLbl}`;
+                ctrlKey = `${pQNo}${pIdx === 0 ? 'a' : 'b'}`;
             }
-            const row = createQuestionRow(subLabel, dummyQ, unitTitle, part.marks, false);
-            wrap.appendChild(row);
+            const row = createQuestionRow(subLabel, dummyQ, unitTitle, part.marks, false, (newT, newK, newTopic) => {
+                part.text = newT;
+                if (newK) {
+                    part.k_level = newK;
+                    part.bloom = 'K' + newK;
+                    pObj.k_level = newK;
+                    pObj.bloom = 'K' + newK;
+                }
+                if (newTopic) {
+                    part.topic = newTopic;
+                }
+            }, ctrlKey);
+            primaryBlock.appendChild(row);
         });
+
+        // If this is Q11 (first 16-mark question), group Part B header + column header + Q11
+        // so Q11 either fits completely on Page 1 after Part A or pushes Part B + Q11 cleanly to Page 2
+        if (Array.isArray(leadElements) && leadElements.length > 0) {
+            const leadGroup = document.createElement('div');
+            leadGroup.className = 'part-lead-group part-b-lead-group';
+            leadElements.forEach(el => {
+                if (el) leadGroup.appendChild(el);
+            });
+            leadGroup.appendChild(primaryBlock);
+            wrap.appendChild(leadGroup);
+        } else {
+            wrap.appendChild(primaryBlock);
+        }
+
+        // OR Alternative Question container (Q12, Q14, Q16, Q18, Q20) keeps (OR) + subdivided (a)/(b) parts together
+        const orBlock = document.createElement('div');
+        orBlock.className = 'question-block or-question-block';
 
         // (OR) Divider
         const div = document.createElement('div');
@@ -1149,23 +2053,35 @@
         div.style.color = 'var(--secondary)';
         div.style.margin = '10px 0';
         div.style.fontSize = '14px';
-        div.textContent = '(OR)';
-        wrap.appendChild(div);
+        div.innerHTML = `<span style="background: var(--bg-page); padding: 0 16px; letter-spacing: 1.5px;">(OR)</span>`;
+        orBlock.appendChild(div);
 
-        // (b) Option
         const partsB = oObj.parts || [];
         partsB.forEach((part, pIdx) => {
-            const dummyQ = { text: part.text, co: oObj.co, k_level: oObj.k_level };
-            let subLabel = `b)`;
+            const dummyQ = { text: part.text, co: oObj.co, k_level: part.k_level || oObj.k_level, topic: part.topic || '' };
+            let subLabel = `${oQNo}.`;
+            let ctrlKey = `${oQNo}`;
             if (partsB.length > 1) {
-                subLabel += ` ${part.label || (pIdx === 0 ? 'i)' : 'ii)')}`;
-            } else {
-                subLabel += ` i)`;
+                const partLbl = part.label || (pIdx === 0 ? 'a)' : 'b)');
+                subLabel = `${oQNo}. ${partLbl}`;
+                ctrlKey = `${oQNo}${pIdx === 0 ? 'a' : 'b'}`;
             }
-            const row = createQuestionRow(subLabel, dummyQ, unitTitle, part.marks, false);
-            wrap.appendChild(row);
+            const row = createQuestionRow(subLabel, dummyQ, unitTitle, part.marks, false, (newT, newK, newTopic) => {
+                part.text = newT;
+                if (newK) {
+                    part.k_level = newK;
+                    part.bloom = 'K' + newK;
+                    oObj.k_level = newK;
+                    oObj.bloom = 'K' + newK;
+                }
+                if (newTopic) {
+                    part.topic = newTopic;
+                }
+            }, ctrlKey);
+            orBlock.appendChild(row);
         });
 
+        wrap.appendChild(orBlock);
         return wrap;
     }
 
@@ -1190,23 +2106,28 @@
             tests.forEach(t => {
                 const card = document.createElement('div');
                 card.className = 'test-card';
-                card.innerHTML = `<h4>${t.prompt || 'Untitled Test'}</h4>`;
+                const procDetails = Array.isArray(t.proctoring_details) ? t.proctoring_details : [];
+                const procLine = procDetails.length > 0
+                    ? `<div style="font-size:11.5px; color:var(--ink-muted); margin-bottom:8px;">🛡️ <strong>Proctoring (${procDetails.length}):</strong> ${procDetails.map(p => p.label).join(' • ')}</div>`
+                    : `<div style="font-size:11.5px; color:var(--ink-muted); margin-bottom:8px;">🛡️ <strong>Proctoring:</strong> Standard Mode (No extra restrictions)</div>`;
+                card.innerHTML = `<h4>${t.prompt || t.title || 'Untitled Test'}</h4>${procLine}`;
 
                 const attempts = t.attempts || [];
                 if (attempts.length === 0) {
-                    card.innerHTML += `<div class="no-attempts">No attempts submitted yet.</div>`;
+                    card.innerHTML += `<div class="no-attempts">Not submitted yet.</div>`;
                 } else {
                     attempts.forEach(a => {
-                        const dateStr = a.created_at ? new Date(a.created_at).toLocaleString() : '';
+                        const dateStr = (a.submitted_at || a.created_at) ? new Date(a.submitted_at || a.created_at).toLocaleString() : '';
                         const violationBadge = a.violation_reason ? `<span style="color:var(--danger); font-size:11.5px; font-weight:700; margin-left:6px;">[⚠ Auto-Submitted: ${a.violation_reason}]</span>` : '';
                         card.innerHTML += `
-                            <div class="attempt-row">
+                            <div class="attempt-row" style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #f1f5f9;">
                                 <div>
+                                    <span class="q-tag" style="background:#e0f2fe; color:#0369a1; font-weight:700; margin-right:8px; font-size:11px; padding:2px 8px; border-radius:6px;">Submitted</span>
                                     <strong>${a.respondent_name || 'Anonymous'}</strong>
                                     ${violationBadge}
                                     <br><span style="font-size:11px; color:var(--ink-muted);">${dateStr}</span>
                                 </div>
-                                <div class="attempt-score">${a.score} / ${a.total}</div>
+                                <div class="attempt-score" style="font-weight:700; font-size:16px; color:#16a34a;">Score: ${a.score} / ${a.total}</div>
                             </div>
                         `;
                     });

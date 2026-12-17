@@ -1,0 +1,12 @@
+{
+  "name": "kce-question-bot-generator",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Karpagam College of Engineering — AI Question Paper & Online Assessment Portal",
+  "scripts": {
+    "install:frontend": "npm --prefix frontend install",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "python run.py",
+    "dev": "npm --prefix frontend run dev"
+  }
+}

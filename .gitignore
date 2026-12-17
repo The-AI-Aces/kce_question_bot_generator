@@ -1,0 +1,28 @@
+# Python virtual environments & caches
+venv/
+app/venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Environment variables & secrets (NEVER commit real keys)
+.env
+app/.env
+backend/.env
+frontend/.env
+*.env.local
+
+# Node / Vite frontend artifacts
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# IDE, OS, temporary & archive files
+.DS_Store
+Thumbs.db
+*.zip
+scratch/
+*.log
+app/repos/

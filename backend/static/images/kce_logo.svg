@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" width="520" height="120">
+    <g transform="translate(10, 10)">
+        <!-- Iconic K Dots & Mark in Exact Brand Colors -->
+        <rect x="35" y="10" width="16" height="16" rx="4" fill="#1B3B4B" />
+        <rect x="10" y="35" width="16" height="16" rx="4" fill="#C1652E" />
+        <rect x="35" y="60" width="16" height="16" rx="4" fill="#1B3B4B" />
+        
+        <!-- Big K shape in Terracotta Orange -->
+        <path d="M 38 38 L 78 8 C 84 4, 90 12, 84 18 L 60 48 L 88 84 C 94 92, 84 98, 76 90 L 40 54 Z" fill="#C1652E" />
+    </g>
+
+    <!-- Text Group -->
+    <g transform="translate(110, 18)">
+        <!-- KARPAGAM in Deep Teal Navy -->
+        <text x="0" y="36" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="900" font-size="38" fill="#1B3B4B" letter-spacing="2">KARPAGAM</text>
+        <!-- COLLEGE OF ENGINEERING in Terracotta Orange -->
+        <text x="0" y="62" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="21" fill="#C1652E" letter-spacing="2.5">COLLEGE OF ENGINEERING</text>
+        <!-- Rediscover | Refine | Redefine -->
+        <text x="2" y="85" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="600" font-size="13.5" fill="#2B2B2B" letter-spacing="1.5">Rediscover &nbsp;|&nbsp; Refine &nbsp;|&nbsp; Redefine</text>
+    </g>
+</svg>
